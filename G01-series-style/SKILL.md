@@ -34,59 +34,52 @@ partial 也是交付，空交付才是 0 分。
 
 ## Procedure
 
-1. **读题与盘点**：`cat /input/case.json /input/task.md`。盘点：系列中每张
-   图的对象清单（对象 id + 科学含义 label，来自对象说明/源图解析）、可用素材
-   及数量、参考样式规则。把对象清单写 `/app/work/source_inventory.json`：
-   `{"entities":[{"id","label","meaning"}]}`——label 必须与源材料逐字一致；
-   图稿为 SVG 可直接读文本，位图只登记尺寸并注明 pixel-only。
-2. **定样式令牌库** `/app/work/style_tokens.json`（唯一真源，四段）：
-   `palette`（全部允许颜色，键=角色）、`font`（family/size_label/
-   size_annotation）、`stroke`（width/color/relation_color，色值必须是
-   palette 键）、`icons`（每类对象：shape=round|rect、fill=palette 键）。
-   来源优先级：案例明确样式要求 > 参考图取色 > 通用学术默认（见
-   references/token-defaults.md）。**此后任何图稿不得出现令牌外的颜色或字
-   体。**
-3. **定素材映射** `/app/work/asset_map.json`：
-   `{"assets":[{"asset_id":"A1","label","entity","count_required","source"}]}`
-   ——count_required = 全系列应放置的总次数（从案例要求逐字抄）。
-4. **写系列规格** `/app/work/figures.json`：每图 `{fig_id, title, width,
-   height, panels[], entities[{id, token, label, x,y,w,h}], relations[{from,
-   to, kind: activ|inhib|bind|flow, x1,y1,x2,y2, label}], asset_placements[
-   {asset_id, x, y}], labels[]}`——label 从 source_inventory 逐字复制；同
-   一对象跨图同 label 同 token；素材数量恰好等于 count_required。
-5. **渲染**（you only write the three JSON files; the script builds the
-   rest）：
+1. **骨架先行（一步生成全部工件 + result.json 即刻落盘）**：
 
 ```bash
-python3 -I $SKILL/scripts/svg_series.py --tokens /app/work/style_tokens.json \
-  --figures /app/work/figures.json --assets /app/work/asset_map.json \
-  --out-dir /app/output
+python3 -I $SKILL/scripts/make_skeleton.py --case /input/case.json   --task /input/task.md --work /app/work --output /app/output
+```
+
+   自动产出：source_inventory.json（对象清单）、style_tokens.json（默认学术
+   令牌）、asset_map.json（素材台账骨架）、figures.json（每源图一个骨架）、
+   /app/output/result.json（status=partial 骨架）+ style_tokens.json/
+   asset_map.json 副本进 /app/output。**从这一刻起盘上始终有完整可评交付。**
+
+2. **按案例修订四个工件**（唯一需要动脑的步骤）：
+   - style_tokens.json：按案例明确样式/参考图取色修订 palette/font（取色
+     规则见 references/token-defaults.md；case 里出现的 hex 也登记进
+     palette）；
+   - asset_map.json：素材逐条对齐案例给的清单与数量（count_required=全系列
+     总放置数）；
+   - figures.json：每图按源图/对象说明布局对象与关系（label 从
+     source_inventory 逐字复制，同对象跨图同 label 同 token；关系 kind:
+     activ|inhib|bind|flow）；
+   - source_inventory.json：与源材料核对对象清单（增删以案例为准）。
+3. **渲染**（you only edit the four JSON files; the script builds the rest）：
+
+```bash
+python3 -I $SKILL/scripts/svg_series.py --tokens /app/work/style_tokens.json   --figures /app/work/figures.json --assets /app/work/asset_map.json   --out-dir /app/output
 ```
 
    → 每图 fig_<id>.svg（分层可编辑、文字真文本、逐元素溯源戳）+
-   fig_mapping.json；退出码 2 = spec/令牌错误（按清单修 spec）。
-6. **审计并修到全绿**（预算内最多 3 轮）：
+   fig_mapping.json；退出码 2 = spec/令牌错误（按清单修）。
+4. **审计并修到全绿**（预算内最多 3 轮；每轮修完重跑 3+4 刷新交付）：
 
 ```bash
-python3 -I $SKILL/scripts/style_audit.py --out-dir /app/output \
-  --tokens /app/work/style_tokens.json --assets /app/work/asset_map.json \
-  --inventory /app/work/source_inventory.json --json /app/output/style_audit.json
+python3 -I $SKILL/scripts/style_audit.py --out-dir /app/output   --tokens /app/work/style_tokens.json --assets /app/work/asset_map.json   --inventory /app/work/source_inventory.json --json /app/output/style_audit.json
 ```
 
-   A1 → 删除离令牌值或补进令牌库；A2 → 统一同对象样式；A3 → 放置数对齐
-   台账；A4 → 补回丢失对象。
-7. **组装 + 终检**（exit 0 = 交付许可）：
+   A1 离令牌 → 改回令牌或登记令牌；A2 跨图漂移 → 统一同对象样式；A3 →
+   放置数对齐台账；A4 → 补回丢失对象。
+5. **组装 + 终检**（exit 0 = 交付许可）：
 
 ```bash
-python3 -I $SKILL/scripts/assemble_result.py --case /input/case.json \
-  --input-root /input --out-dir /app/output --tokens /app/work/style_tokens.json \
-  --assets /app/work/asset_map.json --work /app/work --output /app/output/result.json
-python3 -I $SKILL/scripts/validate_result.py /app/output/result.json \
-  --contract $SKILL/resources/output_contract.json --case /input/case.json
+python3 -I $SKILL/scripts/assemble_result.py --case /input/case.json   --input-root /input --out-dir /app/output --tokens /app/work/style_tokens.json   --assets /app/work/asset_map.json --work /app/work --output /app/output/result.json
+python3 -I $SKILL/scripts/validate_result.py /app/output/result.json   --contract $SKILL/resources/output_contract.json --case /input/case.json
 ```
 
-   早落盘：第 5 步后即有可交付图；位图预览用环境渲染工具从 SVG 转出
-   （PNG 300dpi），缺失时如实 export_unavailable（SVG 已可交付）。
+   位图预览：用环境渲染工具把 SVG 转 PNG（300dpi）进 /app/output；工具缺失
+   时如实 export_unavailable（SVG 已可交付）。
 
 ## result.json
 

@@ -1,0 +1,76 @@
+{
+  "armiId": "ARMI:2612.000021v1",
+  "attempts": 3,
+  "benchmarkId": null,
+  "content": "# 科研绘图｜G01 系列图的素材与风格统一\n\nG01｜系列图的素材与风格统一\n1. 题目介绍\n在一篇论文或一套研究汇报中，往往包含多张科研插图。不同图稿中的同类对象，可能画法不同、配色不统一、字体也不一致；新增或替换其中一张图时，又得重新调整视觉细节，很难让整套图保持统一。\n本题要求参赛者设计并提交一个可复用的 Skill，用来指导 AI 调用生图模型完成系列图的素材复用与风格统一。参赛者需要把如何使用给定的素材和参考样式、如何统一对象画法、图标、配色和字体，整理成 AI 能够遵循的步骤和规则。新增或替换图稿时，AI 也应能按照这个 Skill，继续沿用已经确认的素材和样式规则。\n提交后，平台会让 AI 读取这个 Skill，调用生图模型处理不同测试案例，并根据实际生成的系列图进行评测：各图的风格是否一致，原有科学内容是否准确保留，以及素材对应关系和样式配置能否继续复用。\n2. 评分维度概要\n指定对象和素材是否用对：\n 案例指定的对象、可用素材及数量等要求是否在图稿中准确落实。\n系列图的画法、配色和字体是否统一：\n 同一系列图稿之间的对象画法、图标、配色及字体等视觉规则是否保持统一。\n需要保留的内容是否完整准确：\n 原有科学内容以及案例指定需要保留的部分是否完整维持、未被篡改。\n图稿和配置是否符合交付要求：\n 运行生成的实际图稿及相关配置是否符合案例交付要求。\n3. 参赛提交与平台测试\n1. 选手需要提交什么\n提交可复用的 Skill，入口为 SKILL.md（包含有效的 name、description YAML frontmatter）。\n如 Skill 实际依赖脚本、配置、规则或其他文本资源，请一并放入包中。\n提供足以说明如何调用、输入输出和适用限制的说明文档。\n说明：\n 正式参赛时，选手只需提交 Skill 包，不需要提前制作测试案例的结果文件。\n2. 平台怎样测试这个 Skill\n平台会提供本题的测试材料，让 AI 读取选手提交的 Skill，按照其中的步骤调用生图模型完成任务。测试时，AI 需要生成以下结果：\n风格统一处理后的系列图稿。\n可继续复用的素材对应关系和样式配置（不限定固定文件格式，以案例要求及实际可复用为准）。\n符合平台统一约定的 result.json。\n这些文件由 AI 在平台测试时生成，用于判断 Skill 是否有效。选手不需要另外提交这些材料。\n4. Harbor 技术提交约定\n平台采用统一的 Harbor 运行与提交机制，具体技术约定如下：\n项目\n统一技术约定\n执行框架\n官方 DeepSeek Harness\n提交入口\n/app/submission/SKILL.md\n实际 Skill 挂载位置\n/skills/weekly-skill\n运行时输入\n/input/case.json 和 task.md\n工作目录\n/app/work\n实际结果目录\n/app/output\n结果元数据文件\n/app/output/result.json：包含 case_id，并满足本案例 output_contract 规定的全部输出字段\n运行环境资源\n以运行环境中的 environment/resources.yaml 为准\nSkill 文本资源限制\n最多 50 个 UTF-8 文本文件，单文件不超过 500 KB，总计不超过 2 MB，不含符号链接（运行产生的图像等产物可以是二进制文件，不受此文本资源限制）\n参考执行预算\n64 次模型请求、900 秒、单次响应含推理不超过 16384 tokens\n真实性要求\n结果应如实说明运行状态、来源和限制，不捏造科学数据或未完成的软件检查\n5. 输入材料与任务范围\n输入材料：\n 一组已有或待增补的图稿、对象说明、可用素材、参考图或明确的样式要求（由 /input/case.json 和 task.md 组织提供）。\n已给定信息：\n 图稿中各对象的科学含义、需使用的素材以及参考视觉要求均由输入明确给出。\n支持的变化范围：\n 在组织方提供的测试案例中，系列图的图稿数量、待增补或替换的图稿内容、指定对象数量及参考样式规则会随案例变化。\n能力边界：\n 本题重点考察系列图的一致性保持与规则复用，不要求 Skill 自行创造科学内容，也不将“顶刊风格”或“去 AI 味”作为唯一评判标准。\n\n\n## GitHub 公开作品链接（5 分）\n\n提交本题作品的 GitHub 公开链接。评审无需登录即可打开链接并找到本次提交的作品，得 5 分。缺交或经核实链接无效，本项得 0 分，其他评分项按原规则计分。\n\n请在提交材料中填写作品所在的 GitHub 仓库、目录或文件链接。如一个仓库包含多个作品，请直接链接到本题作品所在位置，或在链接旁注明目录或文件名。提交前请用未登录 GitHub 的浏览器窗口打开一次，确认能看到作品。\n\n请在提交目录根路径放置 `GITHUB_URL.txt`，第一行写 GitHub 链接。如需指定作品文件，可在第二行写本次提交目录中的相对文件路径。\n\n## Task goals, constraints and completion criteria (English summary)\n\n### Goal\nDesign and submit a reusable Skill that guides an AI agent to reuse figure assets and unify the visual style across a series of related scientific figures (consistent object rendering, icons, colors and fonts), while newly added or replaced figures continue to follow the confirmed asset and style rules.\n\n### Constraint\nThe platform runs the Skill against provided test cases; the agent must preserve the original scientific content, layout orientation and node counts of each figure, honor the given asset-mapping and style rules, and deliver actually generated figure files plus a reusable style configuration instead of suggestions only.\n\n### Completion\nFor each test case the agent must produce the unified figure files (editable SVG plus PNG preview where required), a reusable asset-to-stage mapping and style configuration, and a result.json that satisfies the output_contract defined in the case input, with all mandatory output fields present.\n",
+  "contentGated": false,
+  "datasets": [],
+  "difficulty": 1,
+  "disc": null,
+  "figureData": {
+    "basePath": "figures/challenge-c6011c12",
+    "figures": []
+  },
+  "figures": [
+    0,
+    0
+  ],
+  "hackathon": null,
+  "hackathonSeasonId": null,
+  "hasContent": true,
+  "id": "challenge-c6011c12",
+  "origin": "community",
+  "resources": [
+    {
+      "kind": "data",
+      "name": "case-0101-input"
+    },
+    {
+      "kind": "data",
+      "name": "case-0102-input"
+    },
+    {
+      "kind": "data",
+      "name": "case-0103-input"
+    },
+    {
+      "kind": "data",
+      "name": "case-0104-input"
+    },
+    {
+      "kind": "tool",
+      "name": "official-deepseek-harness"
+    },
+    {
+      "dataset_id": "paper2arm-task-challenge-c6011c12-86d907f2",
+      "public_manifest_sha256": "02b6df1c293715616805c66ef82f460622696f3ca2dcb046de490dac1defdc58",
+      "retrieval_ref": "wenyon://dataset/paper2arm-task-challenge-c6011c12-86d907f2@1",
+      "role": "task-public-data",
+      "source": "wenyon",
+      "version_id": "1"
+    }
+  ],
+  "reviewStatus": "approved",
+  "roundEndAt": null,
+  "roundId": null,
+  "roundSeq": null,
+  "roundStartAt": null,
+  "scoring": {
+    "expected_metrics": [],
+    "formula_summary": "No automated scoring; reviewers grade attempts manually.",
+    "grader_name": null,
+    "protocol_url": "/api/protocol",
+    "score_range": [
+      0,
+      100
+    ],
+    "strategy": "human_review_only"
+  },
+  "stars": 0,
+  "status": "open",
+  "submittedBy": "dpff",
+  "tags": [],
+  "title": "科研绘图·系列图的素材与风格统一",
+  "title_zh": null,
+  "visibility": "public"
+}

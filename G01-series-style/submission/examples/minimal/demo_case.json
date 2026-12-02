@@ -1,0 +1,1 @@
+{"case_id": "demo", "materials": {"对象": ["Receptor X", "Kinase B"], "素材": ["icon_receptor.svg", "icon_kinase.svg"], "figures": ["fig1", "fig2"]}, "output_contract": {"fields": ["figures", "style_config", "asset_mapping"]}}
