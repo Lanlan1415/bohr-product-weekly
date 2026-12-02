@@ -1,0 +1,27 @@
+{
+  "figures": [
+    {
+      "fig_id": "fig1", "title": "Pathway A (unified)", "width": 900, "height": 500,
+      "panels": [{"x": 20, "y": 20, "w": 560, "h": 300, "title": "Pathway A"}],
+      "entities": [
+        {"id": "e_receptor", "token": "receptor", "label": "Receptor X", "x": 60, "y": 120, "w": 120, "h": 50},
+        {"id": "e_kinase_a", "token": "kinase", "label": "Kinase B", "x": 240, "y": 120, "w": 120, "h": 50},
+        {"id": "e_kinase_b", "token": "kinase", "label": "Kinase B2", "x": 240, "y": 230, "w": 120, "h": 50}
+      ],
+      "relations": [{"id": "r1", "from": "e_receptor", "to": "e_kinase_a", "kind": "activ", "x1": 180, "y1": 145, "x2": 240, "y2": 145, "label": "activates"}],
+      "asset_placements": [{"asset_id": "A1", "x": 60, "y": 60, "w": 80, "h": 20}, {"asset_id": "A2", "x": 240, "y": 60, "w": 80, "h": 20}],
+      "labels": [{"x": 60, "y": 380, "text": "Cytosol"}]
+    },
+    {
+      "fig_id": "fig2", "title": "Pathway A zoom (unified)", "width": 900, "height": 500,
+      "panels": [{"x": 20, "y": 20, "w": 560, "h": 300, "title": "Zoom"}],
+      "entities": [
+        {"id": "e_receptor", "token": "receptor", "label": "Receptor X", "x": 100, "y": 130, "w": 120, "h": 50},
+        {"id": "e_product", "token": "product", "label": "Product P", "x": 320, "y": 130, "w": 120, "h": 50}
+      ],
+      "relations": [{"id": "r2", "from": "e_receptor", "to": "e_product", "kind": "flow", "x1": 220, "y1": 155, "x2": 320, "y2": 155, "label": "yields"}],
+      "asset_placements": [{"asset_id": "A1", "x": 100, "y": 70, "w": 80, "h": 20}],
+      "labels": []
+    }
+  ]
+}

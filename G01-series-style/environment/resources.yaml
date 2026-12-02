@@ -1,0 +1,24 @@
+# series-style-bind (科研绘图G01 系列图素材与风格统一) 资源清单
+# 入口约定：所有捆绑文件相对本目录（environment/ 的上级，即包根目录）。
+# 运行环境：Python >= 3.8，纯标准库；无网络访问；无第三方依赖。
+entry_point: submission/SKILL.md
+files:
+  - submission/SKILL.md                        # 主交付：双交付契约 + 6 步 Procedure + 字段 spec + gotchas
+  - submission/USAGE.md                        # 使用与方法说明
+  - submission/resources/output_contract.json  # result.json 契约形状
+  - submission/scripts/svg_series.py           # 令牌驱动确定性 SVG 系列渲染器（逐元素溯源戳）
+  - submission/scripts/style_audit.py          # 锋利审计：A1 离令牌 / A2 跨图漂移 / A3 素材账 / A4 内容保留
+  - submission/scripts/assemble_result.py      # 审计嵌入 + 契约镜像 → result.json
+  - submission/scripts/validate_result.py      # 信封+契约终检
+  - submission/scripts/run_example.py          # 玩具系列自检（3 负向全抓）
+  - submission/references/token-defaults.md    # 学术默认样式令牌建议值
+  - submission/examples/minimal/case.json      # 示例 case（EXAMPLE ONLY）
+  - submission/examples/minimal/tokens.json    # 示例令牌库
+  - submission/examples/minimal/asset_map.json # 示例素材映射
+  - submission/examples/minimal/figures.json   # 示例系列规格
+  - submission/examples/minimal/source_inventory.json # 示例源内容清单
+  - skills/series-style-bind/                  # 同内容镜像目录
+runtime:
+  python: ">=3.8"
+  stdlib_only: true
+  network: false

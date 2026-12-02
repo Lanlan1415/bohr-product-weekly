@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "asset_id": "A1",
+      "label": "Receptor X icon (from source fig1)",
+      "entity": "e_receptor",
+      "count_required": 2
+    },
+    {
+      "asset_id": "A2",
+      "label": "Kinase icon (from source fig1)",
+      "entity": "e_kinase",
+      "count_required": 1
+    }
+  ]
+}

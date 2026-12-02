@@ -1,0 +1,9 @@
+{
+  "required": [
+    "case_id", "figures", "style_config", "asset_mapping", "style_audit",
+    "reusable", "status", "status_reason", "sources", "uncertainty",
+    "change_records"
+  ],
+  "lists": ["figures", "sources", "uncertainty", "change_records", "limits"],
+  "notes": "figures[i] points at the delivered editable SVG; style_config = style_tokens.json (palette/font/stroke/icons); asset_mapping = asset_map.json (asset_id -> entity + count_required); style_audit embeds the machine verdict"
+}
