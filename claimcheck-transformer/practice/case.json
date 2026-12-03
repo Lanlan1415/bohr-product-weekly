@@ -1,0 +1,7 @@
+{
+  "case_id": "transformer-v7-claim-check",
+  "description": "Real claim-verification practice on arXiv:1706.03762v7 (Attention Is All You Need): abstract strong claims audited against the paper's own results artifacts",
+  "output_contract": ["case_id", "status", "checked", "audit_report", "evidence_bounds", "pending_review"],
+  "claims_workorder": "claims-to-verify.json",
+  "source_snapshot": "sources.json"
+}

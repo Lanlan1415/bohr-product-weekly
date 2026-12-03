@@ -1,0 +1,311 @@
+{
+ "claims": [
+  {
+   "claim_id": "C1",
+   "claim_text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+   "subclaims": [
+    {
+     "sub_id": "C1.1",
+     "kind": "fact",
+     "statement": "The model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+     "verdict": "supported",
+     "evidence_strength": "strong",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Table 2 row 'Transformer (big) 28.4 41.8' reports exactly 28.4 EN-DE, and section 6.1 prose repeats 'establishing a new state-of-the-art BLEU score of 28.4'. Two independent artifacts of the same paper state the same number."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R10",
+       "quote": "Transformer (big) 28.4 41.8",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-sec61",
+       "paragraph_id": "S1",
+       "quote": "establishing a new state-of-the-art BLEU score of 28.4",
+       "section": "6.1 Machine Translation"
+      }
+     ]
+    },
+    {
+     "sub_id": "C1.2",
+     "kind": "comparison",
+     "statement": "The 28.4 BLEU result improves over the existing best results, including ensembles, by more than 2.0 BLEU.",
+     "verdict": "supported",
+     "evidence_strength": "strong",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "aligned",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Best previous EN-DE result including ensembles is ConvS2S Ensemble 26.36 (Table 2). 28.4 minus 26.36 equals 2.04, which is more than 2.0, and section 6.1 prose independently states 'outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU'. Caveat for the reading note: the margin is only 0.04 BLEU, so 'by over 2 BLEU' is arithmetically true but is not a comfortable gap."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R8",
+       "quote": "ConvS2S Ensemble [9] 26.36 41.29",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R10",
+       "quote": "Transformer (big) 28.4 41.8",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-sec61",
+       "paragraph_id": "S1",
+       "quote": "outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU",
+       "section": "6.1 Machine Translation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "claim_text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8.",
+   "subclaims": [
+    {
+     "sub_id": "C2.1",
+     "kind": "fact",
+     "statement": "The big model's EN-FR BLEU is 41.8.",
+     "verdict": "partially_supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "mixed",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "alias",
+      "rationale": "Table 2 (the results artifact) reports Transformer (big) EN-FR = 41.8, matching the abstract. But the paper's own section 6.1 prose reports 41.0 for the same model and task ('our big model achieves a BLEU score of 41.0'). The paper contradicts itself on the exact number, so the abstract figure is only partially supported pending a human decision on which artifact is authoritative; the results table is the likelier candidate (it matches the abstract), but the discrepancy must be surfaced to the reader, not silently resolved."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R10",
+       "quote": "Transformer (big) 28.4 41.8",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-abstract",
+       "paragraph_id": "A1",
+       "quote": "establishes a new single-model state-of-the-art BLEU score of 41.8",
+       "section": "Abstract"
+      }
+     ],
+     "conflicts": [
+      {
+       "source_id": "v7-sec61",
+       "paragraph_id": "S3",
+       "quote": "our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models",
+       "section": "6.1 Machine Translation"
+      }
+     ],
+     "cross_document_consistency": "conflict",
+     "conflict_note": "Within the same paper, Table 2 says EN-FR 41.8 while section 6.1 prose says 41.0 for the same big model; the abstract agrees with the table. Both locations are cited; human review decides the authoritative figure for the reading note."
+    },
+    {
+     "sub_id": "C2.2",
+     "kind": "comparison",
+     "statement": "41.8 is a new single-model state of the art: it exceeds every previously published single-model BLEU on this benchmark in the paper's comparison table (best prior single-model row: MoE 40.56).",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "aligned",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "The claim is explicitly scoped to single models. Single-model rows in Table 2: Deep-Att + PosUnk 39.2, GNMT + RL 39.92, ConvS2S 40.46, MoE 40.56, all below 41.8. Ensemble rows (GNMT + RL Ensemble 41.16, ConvS2S Ensemble 41.29) are excluded by the declared single-model scope; note 41.29 would exceed 41.8 if the scope were dropped, which is exactly why the scope word matters when quoting this result."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R10",
+       "quote": "Transformer (big) 28.4 41.8",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R5",
+       "quote": "MoE [32] 26.03 40.56",
+       "section": "Table 2"
+      },
+      {
+       "source_id": "v7-table2",
+       "paragraph_id": "T-R8",
+       "quote": "ConvS2S Ensemble [9] 26.36 41.29",
+       "section": "Table 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "claim_text": "The model was trained for 3.5 days on eight GPUs.",
+   "subclaims": [
+    {
+     "sub_id": "C3.1",
+     "kind": "fact",
+     "statement": "The big model was trained for 3.5 days on 8 GPUs.",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Section 6.1 states verbatim 'Training took 3.5 days on 8 P100 GPUs', matching the abstract's duration (3.5 days) and device count (eight GPUs); P100 is the hardware detail behind 'GPUs'."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-sec61",
+       "paragraph_id": "S2",
+       "quote": "Training took 3.5 days on 8 P100 GPUs.",
+       "section": "6.1 Machine Translation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "claim_text": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+   "subclaims": [
+    {
+     "sub_id": "C4.1",
+     "kind": "fact",
+     "statement": "The Transformer (4 layers) was applied to English constituency parsing with large training data (WSJ only, discriminative) and scored 91.3 F1.",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Table 4 row reports 'Transformer (4 layers) WSJ only, discriminative 91.3'."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "T4-T1",
+       "quote": "Transformer (4 layers) WSJ only, discriminative 91.3",
+       "section": "Table 4"
+      }
+     ]
+    },
+    {
+     "sub_id": "C4.2",
+     "kind": "fact",
+     "statement": "The Transformer (4 layers) was applied with limited/semi-supervised training data and scored 92.7 F1.",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Table 4 row reports 'Transformer (4 layers) semi-supervised 92.7', and section 6.3 describes the semi-supervised setting (about 17M sentences)."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "T4-T2",
+       "quote": "Transformer (4 layers) semi-supervised 92.7",
+       "section": "Table 4"
+      }
+     ]
+    },
+    {
+     "sub_id": "C4.3",
+     "kind": "scope",
+     "statement": "The paper itself qualifies the parsing outcome: better results than all previously reported models with the exception of the Recurrent Neural Network Grammar.",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "not_applicable",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "Section 6.3 prose states exactly this concession, which shows how the paper's own framing of 'successfully' excludes one strong prior system."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "R1",
+       "quote": "yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar [8]",
+       "section": "6.3 English Constituency Parsing"
+      }
+     ]
+    },
+    {
+     "sub_id": "C4.4",
+     "kind": "comparison",
+     "statement": "In each of the two training-data regimes, at least one previously reported system in the paper's parsing comparison reports a higher F1 than the Transformer.",
+     "verdict": "supported",
+     "evidence_strength": "moderate",
+     "support_analysis": {
+      "polarity": "same",
+      "comparator": "aligned",
+      "modality": "same",
+      "significance": "not_applicable",
+      "scope": "aligned",
+      "causality": "not_applicable",
+      "endpoint": "exact",
+      "rationale": "WSJ-only: Dyer et al. 2016 (RNNG) 91.7 is higher than 91.3. Semi-supervised: Dyer et al. 2016 generative 93.3 and Luong et al. 2015 multi-task 93.0 are higher than 92.7. So in neither regime does the Transformer beat the strongest prior system; the abstract's 'successfully'/'well' overstates relative to the paper's own numbers, which is the atomic fact behind rating the parent claim only partially supported."
+     },
+     "evidence": [
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "T4-D1",
+       "quote": "Dyer et al. (2016) [8] WSJ only, discriminative 91.7",
+       "section": "Table 4"
+      },
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "T4-L1",
+       "quote": "Luong et al. (2015) [23] multi-task 93.0",
+       "section": "Table 4"
+      },
+      {
+       "source_id": "v7-sec63",
+       "paragraph_id": "T4-D2",
+       "quote": "Dyer et al. (2016) [8] generative 93.3",
+       "section": "Table 4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

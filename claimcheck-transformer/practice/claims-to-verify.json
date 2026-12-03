@@ -1,0 +1,28 @@
+{
+ "claims": [
+  {
+   "claim_id": "C1",
+   "claim_text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+   "kind": "comparison",
+   "source_location": "arXiv:1706.03762v7 Abstract"
+  },
+  {
+   "claim_id": "C2",
+   "claim_text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8.",
+   "kind": "fact",
+   "source_location": "arXiv:1706.03762v7 Abstract"
+  },
+  {
+   "claim_id": "C3",
+   "claim_text": "The model was trained for 3.5 days on eight GPUs.",
+   "kind": "fact",
+   "source_location": "arXiv:1706.03762v7 Abstract"
+  },
+  {
+   "claim_id": "C4",
+   "claim_text": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+   "kind": "comparison",
+   "source_location": "arXiv:1706.03762v7 Abstract"
+  }
+ ]
+}
