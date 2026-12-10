@@ -36,8 +36,25 @@ description: >
 
 ## 最小真实调用
 
-本包 `examples/make_example.py` 会即时创建一个**非官方**小型 SQLite 快照，不把二进制数据库
-塞进 Skill。假设安装前缀为 `/skills/weekly-skill`：
+BLQ 回归示例（EXAMPLE ONLY）展示 v2 的前置检查。`make_blq_example.py` 在运行时创建合成库，
+不把二进制数据库塞进 Skill：
+
+```bash
+python /skills/weekly-skill/examples/make_blq_example.py --out /app/work/blq-example
+# 直接聚合：exit 4 / blocked，并报告 data.source_mixed_storage_types
+python /skills/weekly-skill/scripts/dbquery.py \
+  --db /app/work/blq-example/blq_example.sqlite \
+  --spec /skills/weekly-skill/examples/spec_blq_direct.json \
+  --out /app/output/blq-direct
+# 显式用 typeof 分流：exit 3 / review；Treated n=2、numeric_n=1、mean=30.0、non_numeric_n=1
+python /skills/weekly-skill/scripts/dbquery.py \
+  --db /app/work/blq-example/blq_example.sqlite \
+  --spec /skills/weekly-skill/examples/spec_blq_guarded.json \
+  --out /app/output/blq-guarded
+```
+
+常规示例 `examples/make_example.py` 也会即时创建一个**非官方**小型 SQLite 快照。假设安装前缀为
+`/skills/weekly-skill`：
 
 ```bash
 python /skills/weekly-skill/examples/make_example.py --out /app/work/db-example
