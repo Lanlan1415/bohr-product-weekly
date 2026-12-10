@@ -2,12 +2,14 @@
 name: file-search
 description: >
   Search an actual research file tree with hard boolean/metadata filters,
-  Unicode-safe CJK tokenization, field-weighted BM25 and explainable
-  body+metadata rank fusion. Returns section/page/paragraph/character locators
-  with verbatim quotes, source/document hashes, rank reasons, duplicate-evidence
-  groups, top-tie ambiguity and diagnostic no-result states. Builds a real
-  coverage report for unindexed files; never invents OCR, synonyms, metadata or
-  relaxed filters. Supports raw directories, JSON corpora and saved indexes.
+  Unicode-safe CJK tokenization, NFKC/fullwidth/accent-insensitive literal
+  matching, field-weighted BM25 and explainable body+metadata rank fusion.
+  Returns section/page/paragraph/line/character locators with verbatim quotes,
+  source/document hashes, rank reasons, duplicate and declared-alias evidence
+  groups, top-tie ambiguity and diagnostic no-result states. Preserves DOCX
+  paragraphs and XLSX shared strings/rows. Writes an honest deliver-first
+  skeleton and preserves indexes/coverage on query failure. Supports raw
+  directories, JSON corpora, saved indexes and filter-only inventory queries.
   Use for in-library retrieval and evidence backlinks, not open-web discovery.
 ---
 
@@ -25,12 +27,16 @@ fusion → checkable evidence`.
 |---|---|
 | Full text + metadata | Body and headings form the body channel; title, source path and declared metadata form the metadata channel. Title and metadata-only hits are valid and carry `field_matches` |
 | CJK boundaries | Contiguous Unicode codepoint unigrams/bigrams for scoring; no grams cross punctuation, whitespace or latin text. Long bare Chinese queries also emit bigrams instead of becoming one impossible substring |
+| Literal recall | NFKC normalization handles fullwidth digits/Latin compatibility forms; Latin accent folding matches `cafe` to `Café` and `resume` to `Résumé`. Quotes/offsets always slice the original text. No fuzzy matching, stemming or invented synonyms |
+| Inventory queries | A structured query with only `filters` lists matching declared records; `no_result.reason` is `filters_match_no_document`. A bare empty query is still refused |
 | BM25 | `idf=ln(1+(N-n+0.5)/(n+0.5))`, `k1=1.2`, `b=0.75`, saturated term frequency and field-length normalization. Term/field contributions are emitted |
 | Hybrid fusion | Body rank weight 0.75 and metadata rank weight 0.25, merged by document id as `0.75/body_rank + 0.25/metadata_rank`. Equal scores share ranks; final ties keep corpus order |
 | Hard constraints | `all` terms must appear, `any` needs at least one, and every exact metadata filter must match. Documents missing a filter key never match; no ranking stage resurrects an excluded document |
-| Evidence | Hits include title/path/meta, document and optional original-file hashes, `matched_terms`, field matches, rank reasons and passages with physical page (form-feed convention), section, paragraph, `[start,end)` and verbatim quote |
+| Evidence | Hits include title/path/meta, document and optional original-file hashes, `matched_terms`, field matches, rank reasons and passages with physical page (form-feed convention), section, paragraph, one-based physical line, `[start,end)` and verbatim quote |
 | No hit and ambiguity | `no_result` distinguishes no term match from filters excluding term matches, lists pre-filter candidates and observed filter values. Exact top ties produce `ambiguity` instead of a silently chosen answer |
-| Duplicate evidence | Same-text ids are grouped, `independent_document_count` is reduced, and duplicate-copy warnings remain visible |
+| Duplicate/alias evidence | Same-text ids are grouped; declared `aliases` inherit the canonical record's metadata and form `alias_doc_id_sets`. Only the alias-copy leg is merged into its canonical source; distinct revisions remain independent. `independent_document_count` reflects both groups |
+| OOXML locators | DOCX paragraphs and PPTX shapes preserve line breaks; XLSX resolves shared strings and emits one row per worksheet row. This prevents a whole file collapsing into one unlocatable paragraph |
+| Failure artifacts | A readable case gets a truthful partial `result.json` before extraction. Root/corpus indexes are written before query validation, so a malformed query still leaves replayable `index.json` and `coverage.json`; refusal `operation_evidence` names them |
 | Extraction honesty | `coverage.json` records each file's role, size, full original SHA-256, backend/status/detail. Unsupported, failed and no-text files are not silently searched or described as indexed |
 
 `score` remains the backward-compatible number of distinct matched query terms.
@@ -92,6 +98,13 @@ python scripts/search_cli.py \
   --query-file examples/query_filters.json \
   --case examples/case.json --out ./out-filtered
 
+# Filter-only inventory and an explicit empty-result exit code:
+python scripts/search_cli.py --root examples/real_library \
+  --query-file examples/query_inventory.json --out ./out-inventory
+python scripts/search_cli.py --root examples/real_library \
+  --query "不存在的术语" --case examples/case_empty.json \
+  --empty-exit 3 --out ./out-empty
+
 # Existing corpus/index interfaces remain supported:
 python scripts/search_cli.py --corpus examples/corpus.json \
   --query-file examples/query.json --case examples/case.json --out ./out-corpus
@@ -123,14 +136,16 @@ Corpus records support `{id, text, title, path, source_sha256, meta}`. A
 
 | Exit | status | Meaning |
 |---|---|---|
-| 0 | ok | Query answered with full extraction/index coverage |
+| 0 | ok | Query answered with full extraction/index coverage (including valid zero hits by default) |
+| 3 | empty | Opt-in via `--empty-exit 3`: valid search completed with zero hits; still `ok:true` plus `no_result` diagnostics |
 | 4 | partial | Query answered, but corpus entries or actual files were skipped/failed and named |
 | 5 | undetermined | Bad query/corpus/index/case/root, invalid filters, no usable text or export failure; structured `refusal` written |
 | 2 | usage | Wrong argument combinations or invalid flags |
 
-**Deliver-first (highest priority)**: after reading the case and root, immediately write an
-honest partial `result.json` (case_id, contract fields, empty hits skeleton, limits), then
-update the deliverable in place after each indexing batch; if the budget is half gone with
+**Deliver-first (highest priority)**: after reading a valid case, the CLI immediately
+writes an honest partial `result.json` (`case_id`, contract fields, empty hits skeleton,
+limits) before extraction. Root/corpus indexes and coverage are persisted before query
+validation so failures remain diagnosable and replayable. If the budget is half gone with
 files unindexed, stop polishing and finalize the current state, naming skipped files.
 
 **Pre-delivery checklist (self-check each before finalize; unsatisfied items go to limits
@@ -183,9 +198,13 @@ engine is imported or modified.
   physical pages. A file without form feeds has `page: null`; printed-page
   reconciliation and two-column reading-order correction are not invented.
 - This is hybrid **lexical metadata** search, not dense semantic retrieval.
-  Alternative terms must be declared in `any`; range/nested geo/filter
-  expressions are not implemented. Metadata matching is exact (numeric/string
+  NFKC and Latin accent folding improve literal recall but do not supply concept
+  synonyms; alternative terms must be declared in `any`. Range/nested geo/filter
+  expressions are not implemented. Metadata matching remains exact (numeric/string
   forms compare transparently).
+- Declared aliases are evidence grouping hints, not a general entity-resolution
+  system. A bad sidecar alias can merge unrelated sources; review
+  `alias_doc_id_sets` against the declared metadata before citing.
 - No wall-clock fields or random scoring are used. Replaying the same unchanged
   index/query is byte-identical. A real-root rerun is deterministic when the
   input tree and output paths are unchanged.
@@ -195,7 +214,10 @@ engine is imported or modified.
 ```bash
 python -I -X utf8 scripts/bench_search.py         # legacy/boolean: 26 scenarios
 python -I -X utf8 scripts/bench_search_hybrid.py  # hybrid/real files: 10 scenarios
+python -I -X utf8 scripts/bench_search_v2.py      # v2 recall/locator/contracts: 10 scenarios
 ```
 
-Current local baseline: **36/36 scenarios pass** (26 + 10). Reports are
-`scripts/report_search.json` and `scripts/report_search_hybrid.json`.
+Current local verification: **46/46 scenarios pass** (26 + 10 + 10). Reports are
+`scripts/report_search.json`, `scripts/report_search_hybrid.json` and
+`scripts/report_search_v2.json`. These are author-side property tests, not
+official fixed-case scores.

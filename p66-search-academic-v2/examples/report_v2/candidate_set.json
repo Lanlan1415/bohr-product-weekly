@@ -1,0 +1,376 @@
+[
+  {
+    "record_id": "crossref-alphafold",
+    "work_id": "work-cab16a578fcd84",
+    "member_ids": [
+      "crossref-alphafold",
+      "crossref-alphafold-second-export"
+    ],
+    "duplicate_of": "crossref-alphafold",
+    "group_id": "work-cab16a578fcd84",
+    "metadata": {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "authors": [
+        "John Jumper",
+        "Richard Evans",
+        "Alexander Pritzel"
+      ],
+      "year": 2021,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-021-03819-2",
+      "doi_url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "pmid": null,
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "language": "en",
+      "publication_type": "journal-article",
+      "publication_status": "published journal article (Crossref supplied type)",
+      "version": null,
+      "publisher": "Springer Science and Business Media LLC",
+      "citation_count": null
+    },
+    "sources": [
+      {
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 0,
+        "declared_source": "Crossref supplied public metadata snapshot",
+        "query_id": null,
+        "material_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "url": "https://doi.org/10.1038/s41586-021-03819-2",
+        "remote_hit_count": null,
+        "access": null
+      },
+      {
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 2,
+        "declared_source": "Crossref supplied public metadata snapshot, repeated export fixture",
+        "query_id": null,
+        "material_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "url": "https://doi.org/10.1038/s41586-021-03819-2",
+        "remote_hit_count": null,
+        "access": null
+      }
+    ],
+    "metadata_completeness": {
+      "score": 1.0,
+      "missing_fields": [],
+      "note": "Presence/parse completeness only; not factual verification or research quality."
+    },
+    "source_quality": {
+      "score": 0.9,
+      "basis": "supplied Crossref response/export; bibliographic registry trace",
+      "scope": "provenance_only"
+    },
+    "dedup_status": "exact_doi_or_title_duplicate",
+    "retrieval_members": [
+      {
+        "record_id": "crossref-alphafold",
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 0,
+        "language": "en",
+        "year": 2021
+      },
+      {
+        "record_id": "crossref-alphafold-second-export",
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 2,
+        "language": "en",
+        "year": 2021
+      }
+    ],
+    "evidence": [
+      {
+        "record_id": "crossref-alphafold",
+        "work_id": "work-cab16a578fcd84",
+        "term": "protein folding",
+        "field": "abstract",
+        "locator": {
+          "source_path": "fields.abstract",
+          "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+          "dataset_row": 0,
+          "start": 735,
+          "end": 750
+        },
+        "quote": "protein folding",
+        "status": "verbatim"
+      },
+      {
+        "record_id": "crossref-alphafold",
+        "work_id": "work-cab16a578fcd84",
+        "term": "protein structure prediction",
+        "field": "title",
+        "locator": {
+          "source_path": "fields.title",
+          "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+          "dataset_row": 0,
+          "start": 16,
+          "end": 44
+        },
+        "quote": "protein structure prediction",
+        "status": "verbatim"
+      },
+      {
+        "record_id": "crossref-alphafold",
+        "work_id": "work-cab16a578fcd84",
+        "term": "protein structure prediction",
+        "field": "abstract",
+        "locator": {
+          "source_path": "fields.abstract",
+          "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+          "dataset_row": 0,
+          "start": 1277,
+          "end": 1305
+        },
+        "quote": "protein Structure Prediction",
+        "status": "verbatim"
+      }
+    ],
+    "relevance": {
+      "work_id": "work-cab16a578fcd84",
+      "facet_matches": [
+        {
+          "concept_id": "protein-structure-prediction",
+          "label": "蛋白质结构预测",
+          "role": "object",
+          "matched_terms": [
+            "protein folding",
+            "protein structure prediction"
+          ],
+          "matched": true
+        },
+        {
+          "concept_id": "attention",
+          "label": "注意力机制",
+          "role": "method",
+          "matched_terms": [],
+          "matched": false
+        }
+      ],
+      "facet_coverage": 1,
+      "required_facet_coverage": 1,
+      "bm25": 25.5086341,
+      "normalized_relevance": 0.86444645,
+      "matched_terms": [
+        "protein folding",
+        "protein structure prediction"
+      ],
+      "field_components": {
+        "title": 12.53362025,
+        "abstract": 12.97501384,
+        "keywords": 0.0,
+        "body": 0.0
+      },
+      "term_field_scores": [
+        {
+          "term": "protein folding",
+          "field": "abstract",
+          "tf": 8,
+          "score": 4.83144173,
+          "phrase_match": true
+        },
+        {
+          "term": "protein structure prediction",
+          "field": "title",
+          "tf": 3,
+          "score": 12.53362025,
+          "phrase_match": true
+        },
+        {
+          "term": "protein structure prediction",
+          "field": "abstract",
+          "tf": 17,
+          "score": 8.14357211,
+          "phrase_match": true
+        }
+      ],
+      "parameters": {
+        "k1": 1.2,
+        "b": 0.75,
+        "field_weights": {
+          "title": 4.0,
+          "abstract": 2.0,
+          "keywords": 2.5,
+          "body": 1.0
+        }
+      },
+      "rank": 1
+    },
+    "retrieved_by_query_ids": [
+      "QEXP"
+    ],
+    "relevance_explanation": {
+      "method": "hard query/boundary gates, then field-weighted BM25 over actually matched terms",
+      "separate_dimensions": {
+        "topical_relevance_normalized": 0.86444645,
+        "metadata_completeness": 1.0,
+        "source_trace_quality": 0.9
+      },
+      "not_inferred": [
+        "global recall",
+        "research quality",
+        "peer-review status",
+        "DOI existence beyond supplied metadata"
+      ]
+    },
+    "rank": 1,
+    "in_top_k": true
+  },
+  {
+    "record_id": "datacite-attention",
+    "work_id": "work-1f7f15ea6e1a3e",
+    "member_ids": [
+      "datacite-attention"
+    ],
+    "duplicate_of": "datacite-attention",
+    "group_id": "work-1f7f15ea6e1a3e",
+    "metadata": {
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "year": 2017,
+      "journal": null,
+      "doi": "10.48550/arxiv.1706.03762",
+      "doi_url": "https://doi.org/10.48550/arxiv.1706.03762",
+      "pmid": null,
+      "url": "https://doi.org/10.48550/arXiv.1706.03762",
+      "language": null,
+      "publication_type": "article",
+      "publication_status": "preprint",
+      "version": null,
+      "publisher": "arXiv",
+      "citation_count": null
+    },
+    "sources": [
+      {
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 1,
+        "declared_source": "DataCite-registered public metadata, supplied here without abstract",
+        "query_id": null,
+        "material_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "url": "https://doi.org/10.48550/arXiv.1706.03762",
+        "remote_hit_count": null,
+        "access": null
+      }
+    ],
+    "metadata_completeness": {
+      "score": 0.666667,
+      "missing_fields": [
+        "journal",
+        "abstract"
+      ],
+      "note": "Presence/parse completeness only; not factual verification or research quality."
+    },
+    "source_quality": {
+      "score": 0.65,
+      "basis": "named source supplied by case; registry/peer-review status not independently verified",
+      "scope": "provenance_only"
+    },
+    "dedup_status": "single",
+    "retrieval_members": [
+      {
+        "record_id": "datacite-attention",
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+        "dataset_row": 1,
+        "language": null,
+        "year": 2017
+      }
+    ],
+    "evidence": [
+      {
+        "record_id": "datacite-attention",
+        "work_id": "work-1f7f15ea6e1a3e",
+        "term": "attention",
+        "field": "title",
+        "locator": {
+          "source_path": "fields.title",
+          "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2\\examples\\records.json",
+          "dataset_row": 1,
+          "start": 0,
+          "end": 9
+        },
+        "quote": "Attention",
+        "status": "verbatim"
+      }
+    ],
+    "relevance": {
+      "work_id": "work-1f7f15ea6e1a3e",
+      "facet_matches": [
+        {
+          "concept_id": "protein-structure-prediction",
+          "label": "蛋白质结构预测",
+          "role": "object",
+          "matched_terms": [],
+          "matched": false
+        },
+        {
+          "concept_id": "attention",
+          "label": "注意力机制",
+          "role": "method",
+          "matched_terms": [
+            "attention"
+          ],
+          "matched": true
+        }
+      ],
+      "facet_coverage": 1,
+      "required_facet_coverage": 1,
+      "bm25": 3.01965108,
+      "normalized_relevance": 0.43017111,
+      "matched_terms": [
+        "attention"
+      ],
+      "field_components": {
+        "title": 3.01965108,
+        "abstract": 0.0,
+        "keywords": 0.0,
+        "body": 0.0
+      },
+      "term_field_scores": [
+        {
+          "term": "attention",
+          "field": "title",
+          "tf": 1,
+          "score": 3.01965108,
+          "phrase_match": true
+        }
+      ],
+      "parameters": {
+        "k1": 1.2,
+        "b": 0.75,
+        "field_weights": {
+          "title": 4.0,
+          "abstract": 2.0,
+          "keywords": 2.5,
+          "body": 1.0
+        }
+      },
+      "rank": 2
+    },
+    "retrieved_by_query_ids": [
+      "QEXP"
+    ],
+    "relevance_explanation": {
+      "method": "hard query/boundary gates, then field-weighted BM25 over actually matched terms",
+      "separate_dimensions": {
+        "topical_relevance_normalized": 0.43017111,
+        "metadata_completeness": 0.666667,
+        "source_trace_quality": 0.65
+      },
+      "not_inferred": [
+        "global recall",
+        "research quality",
+        "peer-review status",
+        "DOI existence beyond supplied metadata"
+      ]
+    },
+    "rank": 2,
+    "in_top_k": true
+  }
+]

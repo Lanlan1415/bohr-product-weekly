@@ -178,10 +178,16 @@ def _page_lines(doc: dict) -> dict[int, list[str]]:
 
 def _line_locator(doc: dict, page: int | None, start: int, end: int) -> dict:
     lines = _page_lines(doc).get(page or 1, [])
-    line = next((i for i, value in enumerate(lines, 1) if value.strip()), 1)
+    offset, line, line_end = 0, 1, 1
+    for index, value in enumerate(lines, 1):
+        if value.strip():
+            if offset <= start < offset + len(value):
+                line = line_end = index
+                break
+            offset += len(value) + 1
     # A PDF extractor may wrap one logical paragraph over physical lines. The
-    # character range remains authoritative; line is the first non-empty line.
-    return {"line": line, "line_end": line}
+    # character range remains authoritative; line identifies its first line.
+    return {"line": line, "line_end": line_end}
 
 
 def _normalize_text(value: str) -> str:
@@ -569,7 +575,7 @@ def _passages(doc: dict, terms: list, sections: dict,
                            "section": sections.get(i),
                            "start": s, "end": e,
                            "quote": para[s:e]}
-                locator.update(_line_locator(doc, page, s, e))
+                locator.update(_line_locator(doc, page, s + sum(len(p) + 1 for p in doc["paragraphs"][:i]), e))
                 out.append({"term": t, "locator": locator})
                 if len(out) >= max_passages:
                     return out
@@ -596,13 +602,31 @@ def _evidence_groups(index: dict, hits: list[dict]) -> list[dict]:
     groups: dict[str, list[str]] = {}
     for hit in hits:
         doc = index["documents"][hit["doc_id"]]
-        if doc.get("canonical_path") and doc.get("source_sha256"):
-            key = "alias:" + str(doc["canonical_path"])
-        else:
-            key = "text:" + str(doc.get("sha256", ""))
+        canonical = doc.get("canonical_path") or doc.get("path") or hit["doc_id"]
+        if canonical == hit["doc_id"]:
+            canonical = ""
+        key = "alias:" + str(canonical) if canonical else "text:" + str(doc.get("sha256", ""))
         groups.setdefault(key, []).append(hit["doc_id"])
-    return [{"key": key, "doc_ids": sorted(ids), "independent_count": 1}
-            for key, ids in sorted(groups.items()) if len(ids) > 1]
+    # A declared alias-copy leg joins its canonical source even if extraction
+    # text differs. Unrelated documents keep text-hash groups, so revisions do
+    # not collapse merely because both declare the same title/project.
+    merged: list[dict] = []
+    for key, ids in sorted(groups.items()):
+        if not key.startswith("alias:"):
+            continue
+        members = set(ids)
+        for hit in hits:
+            doc = index["documents"][hit["doc_id"]]
+            if doc.get("path") == key[6:]:
+                members.add(hit["doc_id"])
+        merged.append({"key": key, "doc_ids": sorted(members), "independent_count": 1})
+    for key, ids in sorted(groups.items()):
+        if key.startswith("alias:"):
+            continue
+        remaining = set(ids) - {member for group in merged for member in group["doc_ids"]}
+        if len(remaining) > 1:
+            merged.append({"key": key, "doc_ids": sorted(remaining), "independent_count": 1})
+    return sorted(merged, key=lambda group: group["key"])
 
 
 def run_query(index, query):

@@ -1,0 +1,59 @@
+{
+  "schema_version": "file-search-v2-bench/v2",
+  "scenarios": [
+    {
+      "scenario": "fullwidth_query",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "accent_query",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "filter_only",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "docx_paragraph_locator",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "xlsx_shared_strings",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "alias_source_group",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "distinct_revisions",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cli_empty_exit3",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cli_bad_query_keeps_index",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "bom_corpus",
+      "pass": true,
+      "why": ""
+    }
+  ],
+  "totals": {
+    "passed": 10,
+    "of": 10
+  }
+}

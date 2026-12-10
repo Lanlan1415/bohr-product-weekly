@@ -65,6 +65,18 @@ def _refused(out_dir: Path, rule: str, message: str, case: dict | None = None,
     return result
 
 
+def _skeleton(out_dir: Path, case: dict | None) -> dict:
+    """Deliver-first guard: write a truthful partial before expensive extraction."""
+    result = {"schema_version": search.SCHEMA_VERSION, "status": "partial",
+              "ok": False, "hits": [], "empty": None,
+              "limits": ["search has not completed; this is the deliver-first skeleton"],
+              "operation_evidence": {"wrote_index": str(out_dir / "index.json"),
+                                     "wrote_coverage": str(out_dir / "coverage.json")}}
+    _echo_contract(result, case)
+    _write_result(out_dir, result)
+    return result
+
+
 def _echo_contract(result: dict, case: dict, limits: list | None = None) -> None:
     """Case id + every contract key on success and structured refusals."""
     if not case:
@@ -90,6 +102,7 @@ def _echo_contract(result: dict, case: dict, limits: list | None = None) -> None
                 "operation_evidence": {"index_sha256": result.get("index_sha256"),
                                        "documents_indexed": result.get("documents_indexed"),
                                        "wrote_index": result.get("wrote_index"),
+                                       "wrote_coverage": result.get("wrote_coverage"),
                                        "coverage": result.get("coverage")},
                 "failure_recovery": {"findings": result.get("findings") or [],
                                      "refusal": result.get("refusal"),
@@ -122,7 +135,7 @@ def _echo_contract(result: dict, case: dict, limits: list | None = None) -> None
 
 
 def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
-              case_path=None, root_path=None, metadata=None) -> dict:
+              case_path=None, root_path=None, metadata=None, empty_exit: int = 0) -> dict:
     limits: list = []
     spec: dict = {}
     case = None
@@ -135,6 +148,8 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
         if not isinstance(case, dict):
             return _refused(out_dir, "search.case_unreadable",
                             "the case file is not a JSON object")
+    else:
+        _skeleton(out_dir, case)
     coverage = None
     issues = []
     index = None
@@ -198,9 +213,14 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
         try:
             spec["query"] = json.loads(Path(query_path).read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:
+            evidence = {"coverage": coverage, "extraction_issues": issues}
+            if root_path:
+                evidence.update({"wrote_index": str(out_dir / "index.json"),
+                                 "wrote_coverage": str(out_dir / "coverage.json"),
+                                 "documents_indexed": len(index.get("order", [])) if isinstance(index, dict) else 0,
+                                 "index_sha256": str(index.get("corpus_sha256", ""))[:16] if isinstance(index, dict) else None})
             return _refused(out_dir, "search.spec_unreadable",
-                            "the query file is not readable JSON: " + str(exc), case,
-                            {"coverage": coverage, "extraction_issues": issues})
+                            "the query file is not readable JSON: " + str(exc), case, evidence)
     elif query_str is not None:
         spec["query"] = query_str
     else:
@@ -208,7 +228,7 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
                         "no query was given (--query or --query-file)", case,
                         {"coverage": coverage, "extraction_issues": issues})
 
-    if index is not None:
+    if index is not None and built is None:
         spec["index"] = index
     index, result = search.search(spec)
     if index is None:
@@ -217,6 +237,10 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
                               "wrote_coverage": str(out_dir / "coverage.json")}
         else:
             coverage_extra = {"coverage": coverage, "extraction_issues": issues}
+        if root_path:
+            coverage_extra["wrote_index"] = str(out_dir / "index.json")
+            coverage_extra["documents_indexed"] = len(index.get("order", [])) if isinstance(index, dict) else 0
+            coverage_extra["index_sha256"] = str(index.get("corpus_sha256", ""))[:16] if isinstance(index, dict) else None
         return _refused(out_dir, result["refusal"]["rule"], result["refusal"]["message"],
                         case, coverage_extra)
     if coverage is not None:
@@ -232,13 +256,13 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
         if built and not (out_dir / "index.json").is_file():
             try:
                 _write_json(out_dir, "index.json", index)
-            if coverage is not None:
-                _write_json(out_dir, "coverage.json", {"files": coverage, "issues": issues})
-        except OSError as exc:
-            return _refused(out_dir, "search.export_failed",
-                            "the index could not be written (disk full or "
-                            "permission denied?): " + str(exc), case,
-                            {"coverage": coverage, "extraction_issues": issues})
+                if coverage is not None:
+                    _write_json(out_dir, "coverage.json", {"files": coverage, "issues": issues})
+            except OSError as exc:
+                return _refused(out_dir, "search.export_failed",
+                                "the index could not be written (disk full or "
+                                "permission denied?): " + str(exc), case,
+                                {"coverage": coverage, "extraction_issues": issues})
         result["wrote_index"] = str(out_dir / "index.json")
         if coverage is not None:
             result["wrote_coverage"] = str(out_dir / "coverage.json")
@@ -246,6 +270,7 @@ def run_files(corpus_path, index_path, query_path, query_str, out_dir: Path,
     if limits:
         result["limits"] = limits
     _write_result(out_dir, result)
+    result["_empty_exit"] = empty_exit
     return result
 
 
@@ -261,6 +286,8 @@ def main(argv=None) -> int:
                     help="query JSON ({all, any, filters} or a string)")
     ap.add_argument("--case", default=None,
                     help="case.json: echoes case_id and output_contract fields into result.json")
+    ap.add_argument("--empty-exit", type=int, choices=(0, 3), default=0,
+                    help="exit code for a valid search with zero hits (default 0 preserves v1; use 3 for pipelines)")
     ap.add_argument("--out", required=True, help="output directory")
     a = ap.parse_args(argv)
     if sum(bool(v) for v in (a.root, a.corpus, a.index)) != 1:
@@ -268,15 +295,17 @@ def main(argv=None) -> int:
                  "exactly one of --root / --corpus / --index must be given")
         return 5
     result = run_files(a.corpus, a.index, a.query_file, a.query, Path(a.out), a.case,
-                       root_path=a.root, metadata=a.metadata)
+                       root_path=a.root, metadata=a.metadata, empty_exit=a.empty_exit)
     print(json.dumps({"ok": result.get("ok", False),
                       "status": result.get("status"),
                       "empty": result.get("empty"),
                       "hits": len(result.get("hits") or []),
                       "refusal": result.get("refusal"),
                       "case_id": result.get("case_id")}, ensure_ascii=False))
-    # Exit codes: 0 ok, 4 partial, 5 undetermined (refusal), 2 usage.
+    # Exit codes: 0 ok, 3 empty (opt-in), 4 partial, 5 undetermined, 2 usage.
     if result.get("ok") is True:
+        if result.get("empty") and result.get("_empty_exit") == 3:
+            return 3
         return 4 if result.get("status") == "partial" else 0
     return 5
 

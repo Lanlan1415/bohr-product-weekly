@@ -1,0 +1,224 @@
+{
+  "schema_version": "academic-search-v2-improvements/v1",
+  "official_score": false,
+  "comparison": "identical cases through original p66-search-academic and copied v2 CLIs",
+  "baseline_package": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic",
+  "v2_package": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p66-search-academic-v2",
+  "scenarios": [
+    {
+      "scenario": "quoted_query_keeps_unquoted_terms",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=['q1']",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "latin_term_has_token_boundaries",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=['substring']",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "seed_translation_rejects_substring_noise",
+      "original": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "guard_no_regression"
+    },
+    {
+      "scenario": "member_only_abstract_recalls_group",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=[]",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 0
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "member_only_language_satisfies_scope",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=[]",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 0
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "member_evidence_points_to_source_row",
+      "original": {
+        "pass": false,
+        "why": "IndexError: list index out of range",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 0
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "member_year_can_satisfy_date_scope",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=[]",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "query_filter_cannot_widen_frozen_scope",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=['old']",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 4
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "malformed_query_object_refused",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=['one']",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 4
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "reversed_dates_refused",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=[]",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 4
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "malformed_language_list_refused",
+      "original": {
+        "pass": false,
+        "why": "exit=3, candidates=['one']",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 4
+      },
+      "effect": "fixed_in_v2"
+    },
+    {
+      "scenario": "early_partial_contract_status_synchronized",
+      "original": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "guard_no_regression"
+    },
+    {
+      "scenario": "clean_case_remains_clean",
+      "original": {
+        "pass": true,
+        "why": "",
+        "exit_code": 0
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 0
+      },
+      "effect": "guard_no_regression"
+    },
+    {
+      "scenario": "declared_translation_still_recalls",
+      "original": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "v2": {
+        "pass": true,
+        "why": "",
+        "exit_code": 3
+      },
+      "effect": "guard_no_regression"
+    },
+    {
+      "scenario": "refusal_replaces_prior_run_artifacts",
+      "effect": "fixed_in_v2",
+      "original": {
+        "pass": false,
+        "exit_code": 0
+      },
+      "v2": {
+        "pass": true,
+        "exit_code": 4
+      }
+    }
+  ],
+  "totals": {
+    "original_passed": 4,
+    "v2_passed": 15,
+    "of": 15,
+    "fixed_in_v2": 11,
+    "guards_no_regression": 4
+  }
+}

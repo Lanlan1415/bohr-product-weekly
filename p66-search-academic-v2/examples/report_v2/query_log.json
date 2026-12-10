@@ -1,0 +1,232 @@
+[
+  {
+    "query_id": "QBASE",
+    "round": "R01",
+    "purpose": "literal question baseline for explicit expansion comparison",
+    "execution_status": "fixed_snapshot_scanned",
+    "snapshot_scope": "only case-supplied records",
+    "search_date": "2026-11-24",
+    "time_boundary": {
+      "from": null,
+      "to": null
+    },
+    "language_boundary": [],
+    "fields": [
+      "title",
+      "abstract",
+      "keywords",
+      "body"
+    ],
+    "boolean_logic": {
+      "required_concept_groups_all": false,
+      "terms_within_a_concept": "OR",
+      "not_terms": []
+    },
+    "concepts": [
+      {
+        "concept_id": "QBASE",
+        "label": "literal question lexical probe",
+        "role": "query",
+        "terms": [
+          "transformer",
+          "与注",
+          "些应",
+          "制有",
+          "力机",
+          "应用",
+          "意力",
+          "有哪",
+          "机制",
+          "构预",
+          "注意",
+          "测中",
+          "白质",
+          "结构",
+          "蛋白",
+          "质结",
+          "预测"
+        ],
+        "synonyms": [],
+        "controlled_terms": [],
+        "all_terms": [
+          "transformer",
+          "与注",
+          "些应",
+          "制有",
+          "力机",
+          "应用",
+          "意力",
+          "有哪",
+          "机制",
+          "构预",
+          "注意",
+          "测中",
+          "白质",
+          "结构",
+          "蛋白",
+          "质结",
+          "预测"
+        ]
+      }
+    ],
+    "local_snapshot_hit_count": 0,
+    "local_snapshot_hit_work_ids": [],
+    "remote_hit_count": null,
+    "excluded_from_boundary_or_boolean": [],
+    "source_queries": [],
+    "empty_result": {
+      "status": "empty_within_fixed_snapshot",
+      "remote_hit_count": null,
+      "explanation": "No supplied record satisfied this query and the declared boundaries. This is not global absence or a failed remote query.",
+      "next_action": "A reviewer may execute the separate planned source queries or add a versioned synonym; neither has already been done by this run."
+    }
+  },
+  {
+    "query_id": "QEXP",
+    "round": "R02",
+    "purpose": "expand declared synonyms/translations within concept groups; OR across concepts for recall",
+    "execution_status": "fixed_snapshot_scanned",
+    "snapshot_scope": "only case-supplied records",
+    "search_date": "2026-11-24",
+    "time_boundary": {
+      "from": null,
+      "to": null
+    },
+    "language_boundary": [],
+    "fields": [
+      "title",
+      "abstract",
+      "keywords",
+      "body"
+    ],
+    "boolean_logic": {
+      "required_concept_groups_all": false,
+      "terms_within_a_concept": "OR",
+      "not_terms": []
+    },
+    "concepts": [
+      {
+        "concept_id": "protein-structure-prediction",
+        "label": "蛋白质结构预测",
+        "role": "object",
+        "terms": [
+          "蛋白质结构预测",
+          "蛋白结构预测",
+          "protein structure prediction",
+          "protein folding",
+          "蛋白质折叠"
+        ],
+        "synonyms": [],
+        "controlled_terms": [],
+        "all_terms": [
+          "蛋白质结构预测",
+          "蛋白结构预测",
+          "protein structure prediction",
+          "protein folding",
+          "蛋白质折叠"
+        ]
+      },
+      {
+        "concept_id": "attention",
+        "label": "注意力机制",
+        "role": "method",
+        "terms": [
+          "attention",
+          "self-attention",
+          "transformer",
+          "注意力",
+          "自注意力",
+          "transformers"
+        ],
+        "synonyms": [],
+        "controlled_terms": [],
+        "all_terms": [
+          "attention",
+          "self-attention",
+          "transformer",
+          "注意力",
+          "自注意力",
+          "transformers"
+        ]
+      }
+    ],
+    "local_snapshot_hit_count": 2,
+    "local_snapshot_hit_work_ids": [
+      "work-cab16a578fcd84",
+      "work-1f7f15ea6e1a3e"
+    ],
+    "remote_hit_count": null,
+    "excluded_from_boundary_or_boolean": [],
+    "source_queries": [
+      {
+        "source": "OpenAlex",
+        "execution_status": "planned_not_executed",
+        "http_method": "GET",
+        "request_url": "https://api.openalex.org/works?search=%28%22%E8%9B%8B%E7%99%BD%E8%B4%A8%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B%22+OR+%22%E8%9B%8B%E7%99%BD%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B%22+OR+%22protein+structure+prediction%22+OR+%22protein+folding%22+OR+%22%E8%9B%8B%E7%99%BD%E8%B4%A8%E6%8A%98%E5%8F%A0%22%29+AND+%28%22attention%22+OR+%22self-attention%22+OR+%22transformer%22+OR+%22%E6%B3%A8%E6%84%8F%E5%8A%9B%22+OR+%22%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%22+OR+%22transformers%22%29&select=id%2Cdoi%2Ctitle%2Cdisplay_name%2Cpublication_year%2Cauthorships%2Cprimary_location%2Cabstract_inverted_index%2Ctype&per-page=200&cursor=%2A",
+        "parameters": {
+          "search": "(\"蛋白质结构预测\" OR \"蛋白结构预测\" OR \"protein structure prediction\" OR \"protein folding\" OR \"蛋白质折叠\") AND (\"attention\" OR \"self-attention\" OR \"transformer\" OR \"注意力\" OR \"自注意力\" OR \"transformers\")",
+          "filter": "",
+          "select": "id,doi,title,display_name,publication_year,authorships,primary_location,abstract_inverted_index,type",
+          "per-page": 200,
+          "cursor": "*"
+        },
+        "boolean_local": "(\"蛋白质结构预测\" OR \"蛋白结构预测\" OR \"protein structure prediction\" OR \"protein folding\" OR \"蛋白质折叠\") AND (\"attention\" OR \"self-attention\" OR \"transformer\" OR \"注意力\" OR \"自注意力\" OR \"transformers\")",
+        "fields": [
+          "title",
+          "abstract"
+        ],
+        "time_boundary": {
+          "from": null,
+          "to": null
+        },
+        "remote_hit_count": null,
+        "note": "Reproducible request plan only. No remote request or remote result count was made."
+      },
+      {
+        "source": "Crossref",
+        "execution_status": "planned_not_executed",
+        "http_method": "GET",
+        "request_url": "https://api.crossref.org/works?query.bibliographic=%E8%9B%8B%E7%99%BD%E8%B4%A8%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B+%E8%9B%8B%E7%99%BD%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B+protein+structure+prediction+protein+folding+%E8%9B%8B%E7%99%BD%E8%B4%A8%E6%8A%98%E5%8F%A0+attention+self-attention+transformer+%E6%B3%A8%E6%84%8F%E5%8A%9B+%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B+transformers&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ccontainer-title%2Cabstract%2CURL%2Ctype%2Cpublisher&rows=100&cursor=%2A",
+        "parameters": {
+          "query.bibliographic": "蛋白质结构预测 蛋白结构预测 protein structure prediction protein folding 蛋白质折叠 attention self-attention transformer 注意力 自注意力 transformers",
+          "filter": "",
+          "select": "DOI,title,author,issued,container-title,abstract,URL,type,publisher",
+          "rows": 100,
+          "cursor": "*"
+        },
+        "boolean_local": "(\"蛋白质结构预测\" OR \"蛋白结构预测\" OR \"protein structure prediction\" OR \"protein folding\" OR \"蛋白质折叠\") AND (\"attention\" OR \"self-attention\" OR \"transformer\" OR \"注意力\" OR \"自注意力\" OR \"transformers\")",
+        "fields": [
+          "bibliographic metadata"
+        ],
+        "time_boundary": {
+          "from": null,
+          "to": null
+        },
+        "remote_hit_count": null,
+        "note": "Crossref uses query.bibliographic + filters; local Boolean gates are not represented as an unverified Crossref Boolean grammar."
+      },
+      {
+        "source": "Europe PMC",
+        "execution_status": "planned_not_executed",
+        "http_method": "GET",
+        "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22%E8%9B%8B%E7%99%BD%E8%B4%A8%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B%22+OR+%22%E8%9B%8B%E7%99%BD%E7%BB%93%E6%9E%84%E9%A2%84%E6%B5%8B%22+OR+%22protein+structure+prediction%22+OR+%22protein+folding%22+OR+%22%E8%9B%8B%E7%99%BD%E8%B4%A8%E6%8A%98%E5%8F%A0%22%29+AND+TITLE_ABS%3A%28%22attention%22+OR+%22self-attention%22+OR+%22transformer%22+OR+%22%E6%B3%A8%E6%84%8F%E5%8A%9B%22+OR+%22%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%22+OR+%22transformers%22%29&format=json&pageSize=100&cursorMark=%2A",
+        "parameters": {
+          "query": "TITLE_ABS:(\"蛋白质结构预测\" OR \"蛋白结构预测\" OR \"protein structure prediction\" OR \"protein folding\" OR \"蛋白质折叠\") AND TITLE_ABS:(\"attention\" OR \"self-attention\" OR \"transformer\" OR \"注意力\" OR \"自注意力\" OR \"transformers\")",
+          "format": "json",
+          "pageSize": 100,
+          "cursorMark": "*"
+        },
+        "boolean_local": "(\"蛋白质结构预测\" OR \"蛋白结构预测\" OR \"protein structure prediction\" OR \"protein folding\" OR \"蛋白质折叠\") AND (\"attention\" OR \"self-attention\" OR \"transformer\" OR \"注意力\" OR \"自注意力\" OR \"transformers\")",
+        "fields": [
+          "TITLE_ABS"
+        ],
+        "time_boundary": {
+          "from": null,
+          "to": null
+        },
+        "remote_hit_count": null,
+        "note": "TITLE_ABS/FIRST_PDATE plan only; candidate MeSH terms are not inserted without verification."
+      }
+    ]
+  }
+]

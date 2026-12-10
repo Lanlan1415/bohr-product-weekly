@@ -1,0 +1,4 @@
+﻿record_id,dataset_id,dataset_row,work_id,group_id,duplicate_of,dedup_status,accounting
+crossref-alphafold,C:\Users\lanlan\.zcode\workspace\1af5c7ed-669c-418e-b4a0-ea894ffa677f\p3work\stage\p66-search-academic-v2\examples\records.json,0,work-cab16a578fcd84,work-cab16a578fcd84,,exact_doi_or_title_duplicate,primary_export
+datacite-attention,C:\Users\lanlan\.zcode\workspace\1af5c7ed-669c-418e-b4a0-ea894ffa677f\p3work\stage\p66-search-academic-v2\examples\records.json,1,work-1f7f15ea6e1a3e,work-1f7f15ea6e1a3e,,single,primary_export
+crossref-alphafold-second-export,C:\Users\lanlan\.zcode\workspace\1af5c7ed-669c-418e-b4a0-ea894ffa677f\p3work\stage\p66-search-academic-v2\examples\records.json,2,work-cab16a578fcd84,work-cab16a578fcd84,crossref-alphafold,exact_doi_or_title_duplicate,retained_group_member_not_independent_evidence

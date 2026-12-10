@@ -1,0 +1,10 @@
+{
+  "case_id": "case-demo-54-empty",
+  "output_contract": {
+    "deliverable": "located search evidence",
+    "search_schema": "file-search/v2",
+    "search_result": {},
+    "operation_evidence": {},
+    "failure_recovery": {}
+  }
+}

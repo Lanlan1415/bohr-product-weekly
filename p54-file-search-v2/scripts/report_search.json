@@ -68,12 +68,12 @@
     },
     {
       "scenario": "cli_ok_writes",
-      "pass": false,
+      "pass": true,
       "why": ""
     },
     {
       "scenario": "cli_refusal_exit5",
-      "pass": false,
+      "pass": true,
       "why": ""
     },
     {
@@ -113,12 +113,12 @@
     },
     {
       "scenario": "cli_skipped_exit4",
-      "pass": false,
+      "pass": true,
       "why": ""
     },
     {
       "scenario": "cli_contract_passthrough",
-      "pass": false,
+      "pass": true,
       "why": ""
     },
     {
@@ -133,7 +133,7 @@
     }
   ],
   "totals": {
-    "passed": 22,
+    "passed": 26,
     "of": 26
   }
 }
