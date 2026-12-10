@@ -1,6 +1,17 @@
 {
-  "schema_version": "db-query-analysis/v1",
+  "schema_version": "db-query-analysis/v2",
   "status": "clean",
+  "summary": {
+    "usable_as_reported": true,
+    "decision": "usable",
+    "row_count": 2,
+    "truncated": false,
+    "snapshot_stable": true,
+    "independent_check_passed": true,
+    "high_severity_findings": [],
+    "review_findings": [],
+    "note": "Usable means the declared execution checks passed; it does not validate the scientific interpretation."
+  },
   "findings": [],
   "severity_counts": {
     "high": 0,
@@ -419,21 +430,21 @@
     "parameters": []
   },
   "artifacts": {
-    "query_sql": "<output>\\query.sql",
-    "database_snapshot": "<output>\\database_snapshot.sqlite",
-    "schema": "<output>\\schema.json",
-    "query_plan": "<output>\\query_plan.json",
-    "rows_json": "<output>\\rows.json",
-    "rows_csv": "<output>\\rows.csv",
-    "analysis_rows_json": "<output>\\analysis_rows.json",
-    "analysis_rows_csv": "<output>\\analysis_rows.csv",
-    "execution_log": "<output>\\execution_log.json"
+    "query_sql": "<output>/query.sql",
+    "database_snapshot": "<output>/database_snapshot.sqlite",
+    "schema": "<output>/schema.json",
+    "query_plan": "<output>/query_plan.json",
+    "rows_json": "<output>/rows.json",
+    "rows_csv": "<output>/rows.csv",
+    "analysis_rows_json": "<output>/analysis_rows.json",
+    "analysis_rows_csv": "<output>/analysis_rows.csv",
+    "execution_log": "<output>/execution_log.json"
   },
   "provenance": {
-    "engine": "sqlite-query-analysis/v1",
+    "engine": "sqlite-query-analysis/v2",
     "python_sqlite_module": null,
     "sqlite_runtime": "3.50.4",
-    "database_file": "<input>/example.sqlite",
+    "database_file": "<example.sqlite>",
     "database_sha256": "f09b6eba3910e27c93e37387e8b31524adb79e43b51912e7caec8ca59e374c81",
     "snapshot_metadata": {
       "user_version": 0,
@@ -446,5 +457,5 @@
   },
   "limits": [],
   "case_id": "demo-db-001",
-  "example_note": "Actual local run of make_example.py + dbquery.py; paths normalised. This is not an official case or a prepared official answer."
+  "example_note": "EXAMPLE ONLY: synthetic output from the v2 engine; paths are relative to this package."
 }

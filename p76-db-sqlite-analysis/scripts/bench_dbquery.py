@@ -36,6 +36,23 @@ DICTIONARY = {
 }
 
 
+def create_blq_fixture(path: Path) -> None:
+    if path.exists():
+        path.unlink()
+    connection = sqlite3.connect(path)
+    connection.executescript("""
+        CREATE TABLE experiments (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        CREATE TABLE measurements (
+            id INTEGER PRIMARY KEY, experiment_id INTEGER NOT NULL, value, note TEXT,
+            FOREIGN KEY (experiment_id) REFERENCES experiments(id));
+        INSERT INTO experiments VALUES (1, 'Control'), (2, 'Treated');
+        INSERT INTO measurements VALUES
+            (1, 1, 10.0, 'numeric'), (2, 1, 20.0, 'numeric'),
+            (3, 2, 30.0, 'numeric'), (4, 2, 'BLQ', 'below quantification limit');
+    """)
+    connection.close()
+
+
 def create_fixture(path: Path) -> None:
     if path.exists():
         path.unlink()
@@ -128,6 +145,27 @@ def check_duplicate_columns(r):
 
 def check_deterministic(r):
     assert r["execution"]["snapshot_stable"] is True
+
+
+BLQ_AGG_SQL = """
+SELECT e.name AS name, COUNT(m.id) AS n, AVG(m.value) AS mean_value
+FROM experiments e JOIN measurements m ON e.id=m.experiment_id
+GROUP BY e.name ORDER BY e.name
+""".strip()
+
+BLQ_GUARDED_SQL = """
+SELECT e.name AS name, COUNT(m.id) AS n,
+  SUM(CASE WHEN typeof(m.value) IN ('integer','real') THEN 1 ELSE 0 END) AS numeric_n,
+  AVG(CASE WHEN typeof(m.value) IN ('integer','real') THEN m.value END) AS mean_value,
+  SUM(CASE WHEN typeof(m.value) NOT IN ('integer','real') THEN 1 ELSE 0 END) AS non_numeric_n
+FROM experiments e JOIN measurements m ON e.id=m.experiment_id
+GROUP BY e.name ORDER BY e.name
+""".strip()
+
+BLQ_SPEC = {"case_id": "bench-blq-source-scan", "grain": ["name"],
+            "data_dictionary": {"measurements.value": {"description": "response", "semantic": "numeric"},
+                                "mean_value": {"description": "numeric-only mean", "semantic": "numeric"}},
+            "allowed_joins": [{"left": "experiments.id", "right": "measurements.experiment_id"}]}
 
 
 AGG_SQL = """
@@ -273,6 +311,36 @@ def main() -> int:
             rows.append({"scenario": name, "expected": [rule],
                          "fired": [f["rule"] for f in result["findings"]], "status": result["status"],
                          "exit_code": D.EXIT_CODES[result["status"]], "failures": failures, "pass": not failures})
+        # BLQ source-scan regressions: unguarded AVG must be blocked even when
+        # its result column contains only numbers; an explicit typeof guard is
+        # retained as a reviewable, correctly computed result.
+        blq_db = root / "blq-fixture"
+        create_blq_fixture(blq_db)
+        for name, sql, expected_status, expected_rules in (
+            ("blq_direct_avg_blocked", BLQ_AGG_SQL, "blocked", ["data.source_mixed_storage_types"]),
+            ("blq_guarded_review", BLQ_GUARDED_SQL, "review", ["data.source_mixed_storage_types"]),
+        ):
+            case_spec = spec(sql, **BLQ_SPEC)
+            out = root / name
+            result = D.run_analysis(blq_db, case_spec, out)
+            fired = {finding["rule"] for finding in result.get("findings", [])}
+            failures = [f"missing rule: {rule}" for rule in expected_rules if rule not in fired]
+            if result["status"] != expected_status:
+                failures.append(f"status {result['status']} != {expected_status}")
+            expected_usable = name == "blq_guarded_review"
+            if result.get("summary", {}).get("usable_as_reported") is not expected_usable:
+                failures.append("summary usability does not match the guarded/unguarded result")
+            if name == "blq_guarded_review":
+                treated = next(row for row in result.get("rows", []) if row.get("name") == "Treated")
+                if treated != {"name": "Treated", "n": 2, "numeric_n": 1,
+                               "mean_value": 30.0, "non_numeric_n": 1}:
+                    failures.append(f"guarded BLQ result wrong: {treated}")
+                finding = next((f for f in result["findings"] if f["rule"] == "data.source_mixed_storage_types"), {})
+                if finding.get("explicit_type_guard") is not True:
+                    failures.append("explicit typeof guard was not recorded")
+            rows.append({"scenario": name, "expected": expected_rules, "fired": sorted(fired),
+                         "status": result["status"], "exit_code": D.EXIT_CODES[result["status"]],
+                         "failures": failures, "pass": not failures})
         # Same output path and identical bytes: no timestamps or elapsed-time noise.
         deterministic_dir = root / "deterministic"
         first = D.run_analysis(db, spec("SELECT id, name FROM experiments ORDER BY id", expected_row_count=3), deterministic_dir)

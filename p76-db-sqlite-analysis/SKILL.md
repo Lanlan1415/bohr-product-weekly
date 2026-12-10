@@ -1,7 +1,7 @@
 ---
 name: db-sqlite-analysis
 description: >
-  科研数据库查询与分析：在授权的本地 SQLite 快照上真正执行一个只读 SELECT/WITH，交付
+  科研 SQLite 只读查询与复核：在授权快照上执行 SELECT/WITH，前置检查源列混合类型，交付
   schema、SQL、真实 EXPLAIN QUERY PLAN、结果行、字段字典解释、跨表连接键、聚合粒度、
   NULL/重复/混合类型/单位处理、行数与独立金标准校验、执行日志和快照哈希，而非只生成
   一段“像 SQL 的文本”。原生 authorizer 拒绝写入、ATTACH、PRAGMA、多语句与危险文件/
@@ -27,7 +27,7 @@ description: >
 | 1 定位快照 | 找到真实 `.sqlite/.db` 文件；非 SQLite 或缺执行环境时写 undetermined，不能假装连上 | 文件路径与驱动判断 |
 | 2 形成查询 | 依据实际库表与数据字典选择 SELECT/WITH、JOIN 键、GROUP BY、ORDER BY 和参数；指定结果 `grain` | 可解释的 spec.json |
 | 3 先跑一遍 | 调用下方 CLI；引擎同时发现 schema、执行计划并取回真实行 | SQL、schema、plan、rows、result 初版 |
-| 4 独立核对 | 对照行数/列、NULL、重复粒度、单位和独立复算；修正查询后重跑，不用返回值充当金标准 | expected_* / independent_check 结果 |
+| 4 独立核对 | 先看源列混合类型与重复粒度，再对照行数/列、NULL、单位和独立复算；修正查询后重跑，不用返回值充当金标准 | summary + source findings + expected_* |
 | 5 分析结论 | 只写与 SQL 行、质量检查和独立校验一致的结论；未覆盖与不确定性如实保留 | conclusions + field_interpretation |
 | 6 最终交付 | 检查 `case_id`、原契约每键、查询与计划、行列数、日志和 artifacts；blocked/refused 不谎称 clean | `/app/output/result.json` 与完整审计包 |
 
@@ -143,6 +143,18 @@ schema 不可读时通常是损坏/非 SQLite 文件，返回 undetermined，不
 复杂嵌套、引用带引号的表名或函数表达式时，文本提取可能不完整，必须结合 query_plan 和显式 grain；
 不能把启发式结果当完整 SQL AST 证明。
 
+### 源列前置扫描：不让 BLQ 静默变成 0
+
+v2 在执行聚合前，扫描查询引用表中具有数值亲和性或声明为 numeric/count 的源列，按
+`typeof(column)` 分组计数。发现数字与文本混存时写 `data.source_mixed_storage_types`：
+
+- 未显式防护的直接数值聚合为 **high / blocked**，即使聚合结果列只剩数字也不能通过；
+- SQL 对该列使用了 `typeof(...)` 显式分流时降为 **medium / review**，保留数值、文本计数和人工复核要求；
+- 扫描只读、受同一超时预算约束；无法完成时写入 `limits`，不宣称已经排除混合类型。
+
+这只检查 SQLite 存储类型，不自动判断 BLQ 的科学处理方式，也不把文本替换成 0。复杂 CTE、
+视图或无法从文本定位的源列仍须结合 `rows` 和 schema 人工确认。
+
 ### 聚合、NULL、重复与单位
 
 - GROUP BY 的简单结果字段（含带表名限定的列对应输出名和位置序号）用于推断 grain；实际重复组
@@ -175,6 +187,7 @@ schema 不可读时通常是损坏/非 SQLite 文件，返回 undetermined，不
 | 字段 | 内容 |
 |-|-|
 | `case_id` | 原样案例 ID；失败结果同样尽力回填可读 case/spec |
+| `summary` | 决策摘要：`usable_as_reported`、`decision`、行数、截断、快照稳定性、独立复算与高低严重度规则；先于详细证据供调用方判断 |
 | `analysis_result.rows` / `rows` | SQLite 原始结果行对象，NULL 保留；BLOB/非有限数用结构化标记，不伪造文本 |
 | `analysis_result.analysis_rows` / `analysis_rows` | 经显式单位规范化的独立行；无转换时等于原行 |
 | `analysis_result.summary`, `quality_report` | 实际复算汇总与每列质量 |
@@ -258,7 +271,8 @@ Python 必须使用支持 `mode=ro` URI、authorizer、query_only 的 SQLite 构
 python /skills/weekly-skill/scripts/bench_dbquery.py
 ```
 
-当前 32/32 场景通过。每次运行都在系统临时目录生成已知小库；涵盖真实 SELECT/JOIN/GROUP BY、
+当前 34/34 场景通过。每次运行都在系统临时目录生成已知小库；涵盖真实 SELECT/JOIN/GROUP BY、
 独立聚合金标准、NULL/not_null、重复粒度、单位与温度换算、查询计划、只读攻击、多语句、
-CTE 写、危险函数、重复输出列、截断、失败 SQL 留证、缺库/坏库/非 SQLite、契约直通和结果字节
-确定性。测试不会留下或提交二进制数据库。
+CTE 写、危险函数、重复输出列、截断、失败 SQL 留证、缺库/坏库/非 SQLite、契约直通、结果字节
+确定性，以及 BLQ 直接聚合被拦截和 `typeof()` 显式分流后保留复核两组合成回归。测试不会留下或
+提交二进制数据库。

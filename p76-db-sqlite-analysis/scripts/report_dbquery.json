@@ -1,8 +1,8 @@
 {
   "schema_version": "dbquery-bench/v1",
   "totals": {
-    "passed": 32,
-    "of": 32
+    "passed": 34,
+    "of": 34
   },
   "scenarios": [
     {
@@ -365,6 +365,32 @@
       ],
       "status": "undetermined",
       "exit_code": 5,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "scenario": "blq_direct_avg_blocked",
+      "expected": [
+        "data.source_mixed_storage_types"
+      ],
+      "fired": [
+        "data.source_mixed_storage_types"
+      ],
+      "status": "blocked",
+      "exit_code": 4,
+      "failures": [],
+      "pass": true
+    },
+    {
+      "scenario": "blq_guarded_review",
+      "expected": [
+        "data.source_mixed_storage_types"
+      ],
+      "fired": [
+        "data.source_mixed_storage_types"
+      ],
+      "status": "review",
+      "exit_code": 3,
       "failures": [],
       "pass": true
     },

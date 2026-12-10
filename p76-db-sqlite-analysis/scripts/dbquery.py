@@ -25,8 +25,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-ENGINE = "sqlite-query-analysis/v1"
-SCHEMA = "db-query-analysis/v1"
+ENGINE = "sqlite-query-analysis/v2"
+SCHEMA = "db-query-analysis/v2"
 EXIT_CODES = {"clean": 0, "review": 3, "blocked": 4, "refused": 5, "undetermined": 5}
 MAX_SQL_CHARS = 200_000
 MAX_ROWS_CAP = 100_000
@@ -677,13 +677,102 @@ def _counts(findings: list[dict]) -> dict:
     return counts
 
 
+def _source_column_scan(connection: sqlite3.Connection, masked_sql: str, schema: dict,
+                        dictionary: dict, deadline: float) -> tuple[list[dict], list[str]]:
+    """Check source storage classes before trusting a numeric aggregate.
+
+    SQLite's flexible typing lets one column hold both numbers and text.  Looking
+    only at AVG() output hides that fact, so inspect the source column itself.
+    The scan is read-only, timeout-bounded, and limited to columns referenced by
+    the query.  A failed scan is reported as a limit rather than silently passed.
+    """
+    references = []
+    pattern = r"\b(?:FROM|JOIN)\s+([\"`\[]?[\w.]+[\"`\]]?)(?:\s+(?:AS\s+)?([A-Za-z_]\w*))?"
+    for match in re.finditer(pattern, masked_sql, re.I):
+        table = match.group(1).strip('"`[]').split(".")[-1]
+        alias = match.group(2)
+        references.append((table, alias))
+    if not references:
+        return [], []
+    findings = []
+    limits = []
+    scan_state = {"denied": None, "reads": set()}
+    connection.set_authorizer(_authorizer(scan_state))
+    previous_handler = connection.set_progress_handler(
+        lambda: 1 if time.monotonic() > deadline else 0, 1000)
+    try:
+        for table, alias in references:
+            obj = schema["objects"].get(table)
+            if not obj or obj.get("type") != "table":
+                continue
+            for column in obj["columns"]:
+                name = column["name"]
+                names = {candidate for candidate in (alias, table, name) if candidate}
+                qualified = f"{table}.{name}".casefold()
+                if not any(re.search(r"(?<![\w])" + re.escape(candidate) + r"(?![\w])", masked_sql, re.I)
+                           for candidate in names):
+                    continue
+                meta = dictionary.get(qualified) or dictionary.get(name.casefold()) or {}
+                declared = str(column.get("type") or "").upper()
+                numeric_affinity = any(token in declared for token in ("INT", "REAL", "FLOA", "DOUB", "NUM", "DEC"))
+                if not numeric_affinity and str(meta.get("semantic") or "").casefold() not in ("numeric", "count"):
+                    continue
+                quoted_table, quoted_column = _quoted(table), _quoted(name)
+                groups = connection.execute(
+                    f"SELECT typeof({quoted_column}) AS storage_type, COUNT(*) AS n "
+                    f"FROM {quoted_table} GROUP BY typeof({quoted_column}) ORDER BY storage_type").fetchall()
+                details = [{"storage_type": row["storage_type"], "count": row["n"]} for row in groups]
+                types = sorted({row["storage_type"] for row in details if row["storage_type"] != "null"})
+                if len(types) > 1:
+                    column_pattern = r"(?:" + re.escape(table) + "|" + re.escape(alias or table) + r")\." + re.escape(name)
+                    protected = bool(re.search(r"\btypeof\s*\(\s*" + column_pattern + r"\s*\)", masked_sql, re.I))
+                    findings.append({"rule": "data.source_mixed_storage_types",
+                                     "severity": "medium" if protected else "high",
+                                     "message": "a referenced numeric source column mixes SQLite storage types; "
+                                                "direct numeric aggregates may silently coerce text",
+                                     "table": table, "column": name, "storage_types": types,
+                                     "groups": details, "explicit_type_guard": protected,
+                                     "action": "inspect raw rows and count non-numeric values before aggregating"})
+    except sqlite3.Error as exc:
+        if time.monotonic() > deadline:
+            limits.append("Source-column storage scan timed out; mixed source types were not ruled out.")
+        else:
+            limits.append(f"Source-column storage scan could not complete: {exc}")
+    finally:
+        connection.set_progress_handler(previous_handler, 1000)
+        connection.set_authorizer(None)
+    return findings, limits
+
+
+def _result_summary(result: dict) -> dict:
+    """Put the decision a caller needs first, ahead of the full evidence bundle."""
+    execution = result.get("execution") or {}
+    findings = result.get("findings") or []
+    independent = (result.get("conclusions") or {}).get("independent_check_passed")
+    usable = result.get("status") in ("clean", "review") and execution.get("status") != "not_completed"
+    return {"usable_as_reported": usable,
+            "decision": "use_with_review" if result.get("status") == "review" else
+                        "usable" if usable else "do_not_use",
+            "row_count": execution.get("row_count"),
+            "truncated": execution.get("truncated"),
+            "snapshot_stable": execution.get("snapshot_stable"),
+            "independent_check_passed": independent,
+            "high_severity_findings": [item["rule"] for item in findings if item.get("severity") == "high"],
+            "review_findings": [item["rule"] for item in findings if item.get("severity") != "high"],
+            "note": "Usable means the declared execution checks passed; it does not validate the scientific interpretation."}
+
+
 def _failure_result(out_dir: Path, failure: Failure, spec: dict, artifacts: dict | None = None) -> dict:
     result = {"schema_version": SCHEMA, "status": failure.status,
               "findings": [{"rule": failure.rule, "severity": "high", "message": failure.message, **failure.details}],
               "severity_counts": {"high": 1, "medium": 0, "low": 0},
               "artifacts": artifacts or {}, "limits": ["No successful query result is claimed for this failure."],
               "query": {"sql": spec.get("sql") or spec.get("query"), "parameters": _json_value(spec.get("parameters") or spec.get("params") or [])},
-              "execution": {"status": "not_completed", "row_count": None, "result_verified": False}}
+              "execution": {"status": "not_completed", "row_count": None, "result_verified": False},
+              "summary": {"usable_as_reported": False, "decision": "do_not_use", "row_count": None,
+                          "truncated": None, "snapshot_stable": None, "independent_check_passed": None,
+                          "high_severity_findings": [failure.rule], "review_findings": [],
+                          "note": "The query did not complete; no result may be used."}}
     _echo_contract(spec, result)
     _write_json(out_dir / "result.json", result)
     return result
@@ -735,6 +824,9 @@ def run_analysis(db_value, spec: dict, out_dir: Path, task_path: str | None = No
         schema = _schema(connection)
         _write_json(out_dir / "schema.json", schema)
         artifacts["schema"] = str(out_dir / "schema.json")
+        dictionary = _dictionary_index(spec)
+        source_findings, source_limits = _source_column_scan(
+            connection, masked, schema, dictionary, time.monotonic() + timeout)
         state = {"denied": None, "reads": set()}
         connection.set_authorizer(_authorizer(state))
         planned = _execute(connection, sql, parameters, state, max_rows, time.monotonic() + timeout, plan_only=True)
@@ -745,8 +837,8 @@ def run_analysis(db_value, spec: dict, out_dir: Path, task_path: str | None = No
 
         names, name_mapping = _unique_names(executed["column_names"])
         raw_rows = [dict(zip(names, [_json_value(value) for value in row])) for row in executed["rows"]]
-        findings = []
-        limits = []
+        findings = source_findings
+        limits = source_limits
         if any(source is None or not str(source).strip() for source, _ in name_mapping):
             findings.append({"rule": "query.unnamed_column", "severity": "medium",
                              "message": "unnamed result expressions were assigned deterministic names"})
@@ -786,7 +878,6 @@ def run_analysis(db_value, spec: dict, out_dir: Path, task_path: str | None = No
                                  "message": "NULL appears in a column declared not_null; it was not coerced to zero or blank text",
                                  "column": column, "null_count": quality["per_column"][column]["null_count"]})
 
-        dictionary = _dictionary_index(spec)
         if not dictionary:
             findings.append({"rule": "schema.data_dictionary_missing", "severity": "medium",
                              "message": "no data dictionary was supplied; field semantics remain limited to SQLite declarations"})
@@ -965,6 +1056,8 @@ def run_analysis(db_value, spec: dict, out_dir: Path, task_path: str | None = No
                        "trace": {"query_sha256": execution["query_sha256"], "rows_sha256": execution["rows_sha256"]}}
         findings_status = _status(findings)
         result = {"schema_version": SCHEMA, "status": findings_status,
+                  "summary": _result_summary({"status": findings_status, "execution": execution,
+                                               "findings": findings, "conclusions": conclusions}),
                   "findings": findings, "severity_counts": _counts(findings),
                   "analysis_result": {"rows": raw_rows, "analysis_rows": analysis_rows,
                                       "column_name_map": name_mapping, "summary": actual_summary},
