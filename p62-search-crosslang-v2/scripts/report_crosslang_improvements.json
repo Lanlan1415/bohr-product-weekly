@@ -1,0 +1,50 @@
+{
+  "schema_version": "crosslang-improvements-bench/v1",
+  "fixture": "synthetic_not_official",
+  "scenarios": [
+    {
+      "scenario": "opt_in_inflections_and_accent_folding",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "accent_fold_offsets_are_original",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "frequent_concept_cannot_hide_other_evidence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "source_not_in_targets_keeps_baseline_ranked",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "ambiguous_term_not_silently_collapsed",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "malformed_matching_policy_refuses",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "refusal_status_block_mirrors_undetermined",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "contract_upgrade_status_block",
+      "pass": true,
+      "why": ""
+    }
+  ],
+  "totals": {
+    "passed": 8,
+    "of": 8
+  }
+}

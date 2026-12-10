@@ -1,0 +1,7 @@
+{
+  "schema_version": "dataquality-v2-regression/v1",
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "pass": true
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "concept_id": "cell-death",
+    "language": "pt",
+    "terms": [
+      {
+        "term": "piroptose",
+        "kind": "disciplinary_preferred",
+        "provenance": "synthetic controlled glossary",
+        "expansion": null,
+        "translation_service": null,
+        "translation_version": null
+      },
+      {
+        "term": "morte celular inflamatória",
+        "kind": "descriptive_variant",
+        "provenance": "synthetic teaching glossary; not a live MT response",
+        "expansion": null,
+        "translation_service": null,
+        "translation_version": null
+      }
+    ],
+    "source": "synthetic teaching glossary; not a live MT response",
+    "translation_service": "human-curated synthetic terminology fixture",
+    "translation_version": "v1",
+    "license": "example data generated for package verification",
+    "matching": {
+      "accent_insensitive": false,
+      "inflections": false
+    }
+  },
+  {
+    "concept_id": "pore-protein",
+    "language": "pt",
+    "terms": [
+      {
+        "term": "gasdermina",
+        "kind": "variant",
+        "provenance": "synthetic teaching glossary",
+        "translation_service": null,
+        "translation_version": null
+      },
+      {
+        "term": "GSDM",
+        "kind": "variant",
+        "provenance": "synthetic teaching glossary",
+        "translation_service": null,
+        "translation_version": null
+      }
+    ],
+    "source": "synthetic teaching glossary",
+    "translation_service": null,
+    "translation_version": null,
+    "license": null,
+    "matching": {
+      "accent_insensitive": false,
+      "inflections": false
+    }
+  },
+  {
+    "concept_id": "cell-death",
+    "language": "en",
+    "terms": [
+      {
+        "term": "pyroptosis",
+        "kind": "disciplinary_preferred",
+        "provenance": "synthetic controlled glossary",
+        "expansion": null,
+        "translation_service": null,
+        "translation_version": null
+      },
+      {
+        "term": "pyroptotic cell death",
+        "kind": "spelling_variant",
+        "provenance": "synthetic teaching glossary; not a live MT response",
+        "expansion": null,
+        "translation_service": null,
+        "translation_version": null
+      }
+    ],
+    "source": "synthetic teaching glossary; not a live MT response",
+    "translation_service": "human-curated synthetic terminology fixture",
+    "translation_version": "v1",
+    "license": "example data generated for package verification",
+    "matching": {
+      "accent_insensitive": false,
+      "inflections": false
+    }
+  },
+  {
+    "concept_id": "pore-protein",
+    "language": "en",
+    "terms": [
+      {
+        "term": "gasdermin",
+        "kind": "variant",
+        "provenance": "synthetic teaching glossary",
+        "translation_service": null,
+        "translation_version": null
+      },
+      {
+        "term": "GSDM",
+        "kind": "variant",
+        "provenance": "synthetic teaching glossary",
+        "translation_service": null,
+        "translation_version": null
+      }
+    ],
+    "source": "synthetic teaching glossary",
+    "translation_service": null,
+    "translation_version": null,
+    "license": null,
+    "matching": {
+      "accent_insensitive": false,
+      "inflections": false
+    }
+  }
+]

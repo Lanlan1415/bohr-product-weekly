@@ -1,0 +1,137 @@
+{
+  "schema_version": "statscore-bench/v2",
+  "scenarios": [
+    {
+      "scenario": "mann_whitney_exact",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "multiplicity_anchors",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "paired_t_hand_anchor",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "wilcoxon_exact",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "kruskal_hand_anchor",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "anova_and_posthoc",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "cleaned_units_drive_statistics",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "correlation_and_causation",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "diagnostics",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "auto_and_degenerate",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "duplicate_design_guard",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "dictionary_inference_and_determinism",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "sqlite_and_read_only_refusal",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "broken_spec_contract",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "descriptive_scope_and_precision",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "alpha_and_interval_scope",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "partial_posthoc_preserves_nulls",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "claim_correction_conflict_and_alpha",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "perfect_and_near_perfect_correlation",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "duplicate_claims_do_not_bypass_guard",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "failure_archives_and_spec_fingerprint",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "json_safety_and_metadata_refusals",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "cli_exit_codes_and_partial_archives",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "shipped_examples_end_to_end",
+      "problems": [],
+      "pass": true
+    }
+  ],
+  "engine_schema": "stats-interp/v4",
+  "scratch_root": "C:\\Users\\lanlan\\AppData\\Local\\Temp\\stats-interp-v2-statscore-73am7etq",
+  "totals": {
+    "passed": 24,
+    "of": 24
+  },
+  "cross_checks": {
+    "paired_t": "differences [1,2,3] -> t=2*sqrt(3), df=2",
+    "mann_whitney": "U=4 for [1,2] vs [3,4] -> exact p=2/6",
+    "kruskal": "H=7.2, df=2 -> p=exp(-3.6)",
+    "holm": "[.01,.04,.03] -> [.03,.06,.06]"
+  }
+}

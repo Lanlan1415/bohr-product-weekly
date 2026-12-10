@@ -1,0 +1,2364 @@
+{
+  "schema_version": "systematic-review/v3",
+  "status": "clean",
+  "research_question": {
+    "population": "成人慢性腰痛或慢性颈痛，分比较组分析",
+    "intervention": "监督运动或数字化支持的居家运动",
+    "comparator": "常规照护或等待名单，按比较键分别处理",
+    "outcome": "12周疼痛与8周功能，跨组不直接合并"
+  },
+  "search_protocol": {
+    "status": "fixed_corpus",
+    "version": "sr-protocol-v1-frozen",
+    "start_date": "2019-01-01",
+    "end_date": "2026-11-24",
+    "languages": [
+      "English",
+      "Chinese"
+    ],
+    "inclusion_criteria": [
+      "成人慢性疼痛随机对照运动研究",
+      "可取全文并报告预设疼痛或功能结局"
+    ],
+    "exclusion_criteria": [
+      "EX-POP 非慢性疼痛人群",
+      "EX-DESIGN 非随机设计、综述或方案",
+      "NOT-RETRIEVED 无全文且无法取得原作者文本"
+    ],
+    "criterion_priority": "先重复与自动化移除，再题录人群/设计初筛，再全文设计与结局判定；任何阶段不得用后见标准改判",
+    "conflict_policy": "双人判断不一致时由第三人依据冻结条款裁决，保留原票、最终决定和理由",
+    "databases": [
+      {
+        "kind": "database",
+        "name": "OpenAlex snapshot",
+        "query": "TITLE_ABSTRACT:(exercise OR telerehabilitation) AND TITLE_ABSTRACT:(chronic pain) AND YEAR:2019-2026",
+        "fields": [
+          "title",
+          "abstract",
+          "publication_year"
+        ],
+        "controlled_terms": [
+          "Exercise Therapy",
+          "Chronic Pain"
+        ],
+        "synonyms": [
+          "exercise therapy",
+          "physical exercise",
+          "telerehabilitation"
+        ],
+        "filters": {
+          "language": [
+            "en",
+            "zh"
+          ],
+          "design": "randomised trial"
+        },
+        "coverage": "2019-2026 case-provided OpenAlex snapshot",
+        "search_date": "2026-11-24",
+        "status": "fixed_corpus",
+        "hit_count": null,
+        "records_supplied": 4
+      },
+      {
+        "kind": "database",
+        "name": "Semantic Scholar snapshot",
+        "query": "(\"chronic low back pain\" OR \"chronic neck pain\") AND (\"home exercise\" OR \"digital health\")",
+        "fields": [
+          "title",
+          "abstract",
+          "fieldsOfStudy",
+          "references"
+        ],
+        "controlled_terms": [
+          "Telerehabilitation",
+          "Exercise"
+        ],
+        "synonyms": [
+          "home-based exercise",
+          "remote exercise",
+          "wearable prompts"
+        ],
+        "filters": {
+          "year": "2019-2026",
+          "language": [
+            "en",
+            "zh"
+          ]
+        },
+        "coverage": "same frozen search plus supplied citation expansion",
+        "search_date": "2026-11-24",
+        "status": "fixed_corpus",
+        "hit_count": null,
+        "records_supplied": 4
+      }
+    ]
+  },
+  "search_log": [
+    {
+      "kind": "database",
+      "name": "OpenAlex snapshot",
+      "query": "TITLE_ABSTRACT:(exercise OR telerehabilitation) AND TITLE_ABSTRACT:(chronic pain) AND YEAR:2019-2026",
+      "fields": [
+        "title",
+        "abstract",
+        "publication_year"
+      ],
+      "controlled_terms": [
+        "Exercise Therapy",
+        "Chronic Pain"
+      ],
+      "synonyms": [
+        "exercise therapy",
+        "physical exercise",
+        "telerehabilitation"
+      ],
+      "filters": {
+        "language": [
+          "en",
+          "zh"
+        ],
+        "design": "randomised trial"
+      },
+      "coverage": "2019-2026 case-provided OpenAlex snapshot",
+      "search_date": "2026-11-24",
+      "status": "fixed_corpus",
+      "hit_count": null,
+      "records_supplied": 4
+    },
+    {
+      "kind": "database",
+      "name": "Semantic Scholar snapshot",
+      "query": "(\"chronic low back pain\" OR \"chronic neck pain\") AND (\"home exercise\" OR \"digital health\")",
+      "fields": [
+        "title",
+        "abstract",
+        "fieldsOfStudy",
+        "references"
+      ],
+      "controlled_terms": [
+        "Telerehabilitation",
+        "Exercise"
+      ],
+      "synonyms": [
+        "home-based exercise",
+        "remote exercise",
+        "wearable prompts"
+      ],
+      "filters": {
+        "year": "2019-2026",
+        "language": [
+          "en",
+          "zh"
+        ]
+      },
+      "coverage": "same frozen search plus supplied citation expansion",
+      "search_date": "2026-11-24",
+      "status": "fixed_corpus",
+      "hit_count": null,
+      "records_supplied": 4
+    }
+  ],
+  "screening_log": [
+    {
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "source_database": "OpenAlex snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R1",
+      "study_id": "S1",
+      "stage": "full_text",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "source_database": "OpenAlex snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R2",
+      "study_id": "S2",
+      "stage": "full_text",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "source_database": "OpenAlex snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R3",
+      "study_id": "S3",
+      "stage": "full_text",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "source_database": "Semantic Scholar snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "R4",
+      "study_id": "S4",
+      "stage": "full_text",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": [
+        {
+          "reviewer": "Reviewer A",
+          "decision": "include"
+        },
+        {
+          "reviewer": "Reviewer B",
+          "decision": "include"
+        }
+      ],
+      "adjudication": null
+    },
+    {
+      "report_id": "R1D",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A duplicate export",
+      "source_database": "OpenAlex snapshot",
+      "stage": "identification",
+      "computed_decision": "duplicate",
+      "reason_code": "DUP",
+      "reason": "duplicate of R1"
+    },
+    {
+      "report_id": "X1",
+      "study_id": "X1",
+      "title": "Synthetic Postoperative Pain Trial",
+      "source_database": "Semantic Scholar snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "exclude",
+      "reason_code": "EX-POP",
+      "reason": "术后急性疼痛人群，不符合慢性疼痛纳入条款",
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "X2",
+      "study_id": "X2",
+      "title": "Synthetic Observational Exercise Cohort",
+      "source_database": "Semantic Scholar snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "X2",
+      "study_id": "X2",
+      "stage": "full_text",
+      "computed_decision": "exclude",
+      "reason_code": "EX-DESIGN",
+      "reason": "非随机观察队列；冻结协议只纳入随机对照试验",
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "X3",
+      "study_id": "X3",
+      "title": "Synthetic Full Text Unavailable Trial",
+      "source_database": "Semantic Scholar snapshot",
+      "stage": "title_abstract",
+      "computed_decision": "include",
+      "reason_code": null,
+      "reason": null,
+      "reviewer": "Reviewer A",
+      "reviewers": null,
+      "adjudication": null
+    },
+    {
+      "report_id": "X3",
+      "study_id": "X3",
+      "stage": "retrieval",
+      "computed_decision": "not_retrieved",
+      "reason_code": "NOT-RETRIEVED",
+      "reason": "案例未提供全文且权限不足，不以摘要代替全文判定"
+    }
+  ],
+  "prisma_flow": {
+    "scope": "fixed_corpus",
+    "counts": {
+      "identified": 8,
+      "malformed": 0,
+      "duplicates": 1,
+      "automation_removed": 0,
+      "other_removed": 0,
+      "records_screened": 7,
+      "records_excluded": 1,
+      "records_undetermined": 0,
+      "reports_sought": 6,
+      "reports_not_retrieved": 1,
+      "reports_assessed": 5,
+      "reports_excluded": 1,
+      "fulltext_undetermined": 0,
+      "reports_included": 4,
+      "studies_included": 4
+    },
+    "checks": {
+      "identification_closes": true,
+      "title_abstract_closes": true,
+      "retrieval_closes": true,
+      "fulltext_closes": true,
+      "ta_exclusion_reasons_close": true,
+      "ft_exclusion_reasons_close": true
+    },
+    "complete": true,
+    "ta_exclusion_reason_counts": {
+      "EX-POP": 1
+    },
+    "ft_exclusion_reason_counts": {
+      "EX-DESIGN": 1
+    },
+    "included_report_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "included_study_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "duplicate_rows": [
+      {
+        "report_id": "R1D",
+        "duplicate_of": "R1",
+        "match_key": "synthetic-r1"
+      }
+    ],
+    "warning": "fixed_corpus counts describe supplied rows only; prospective nulls are not zero",
+    "rows": [
+      {
+        "data": "database_results",
+        "box": "box2",
+        "stage": "identification",
+        "substage": "identified",
+        "n": 8,
+        "unit": "reports/rows",
+        "detail": "OpenAlex snapshot, 4; Semantic Scholar snapshot, 4",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "duplicates",
+        "box": "box3",
+        "stage": "identification",
+        "substage": "duplicates",
+        "n": 1,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "excluded_automatic",
+        "box": "box3",
+        "stage": "identification",
+        "substage": "automation_removed",
+        "n": 0,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "excluded_other",
+        "box": "box3",
+        "stage": "identification",
+        "substage": "other_removed",
+        "n": 0,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "records_screened",
+        "box": "box4",
+        "stage": "screening",
+        "substage": "title_abstract",
+        "n": 7,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "records_excluded",
+        "box": "box5",
+        "stage": "screening",
+        "substage": "title_abstract_excluded",
+        "n": 1,
+        "unit": "reports",
+        "detail": "EX-POP, 1",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "dbr_sought_reports",
+        "box": "box6",
+        "stage": "screening",
+        "substage": "sought_for_retrieval",
+        "n": 6,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "dbr_notretrieved_reports",
+        "box": "box7",
+        "stage": "screening",
+        "substage": "not_retrieved",
+        "n": 1,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "dbr_assessed",
+        "box": "box8",
+        "stage": "screening",
+        "substage": "assessed_full_text",
+        "n": 5,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "dbr_excluded",
+        "box": "box9",
+        "stage": "screening",
+        "substage": "full_text_excluded",
+        "n": 1,
+        "unit": "reports",
+        "detail": "EX-DESIGN, 1",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "new_studies",
+        "box": "box10",
+        "stage": "included",
+        "substage": "new_studies",
+        "n": 4,
+        "unit": "studies",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "new_reports",
+        "box": "box10",
+        "stage": "included",
+        "substage": "new_reports",
+        "n": 4,
+        "unit": "reports",
+        "detail": "",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "total_studies",
+        "box": "box16",
+        "stage": "included",
+        "substage": "total_studies",
+        "n": 4,
+        "unit": "studies",
+        "detail": "no previous-review arm",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "total_reports",
+        "box": "box16",
+        "stage": "included",
+        "substage": "total_reports",
+        "n": 4,
+        "unit": "reports",
+        "detail": "no previous-review arm",
+        "source_scope": "fixed_corpus"
+      },
+      {
+        "data": "total_studies_ma",
+        "box": "box17",
+        "stage": "meta_analysis",
+        "substage": "computed_meta_groups",
+        "n": 4,
+        "unit": "studies",
+        "detail": "actual computed groups only",
+        "source_scope": "fixed_corpus"
+      }
+    ]
+  },
+  "evidence_matrix": [
+    {
+      "evidence_id": "R1:M",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "method",
+        "theme"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Participants received individualized strength and aerobic exercise for 12 weeks.",
+      "locator": "synthetic-A p.3 Methods ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:D",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "data"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Eighty-six adults with chronic low back pain were randomized at one centre.",
+      "locator": "synthetic-A p.3 Methods ¶2",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:O",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "metric"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The primary outcome was change in 0-10 numeric pain at 12 weeks with a 95% confidence interval.",
+      "locator": "synthetic-A p.4 Outcomes ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:R",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "conclusion",
+        "theme"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Pain decreased more in the exercise group than in usual care at 12 weeks.",
+      "locator": "synthetic-A p.5 Results ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:E",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "effect"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The mean difference was -1.20 with standard error 0.35.",
+      "locator": "synthetic-R1 results effect estimate",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:Q1",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Random sequence generation and allocation concealment were described.",
+      "locator": "synthetic-R1 methods bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R1:Q2",
+      "report_id": "R1",
+      "study_id": "S1",
+      "title": "Synthetic Supervised Exercise Trial A",
+      "doi": "synthetic-r1",
+      "year": 2022,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+      "locator": "synthetic-R1 outcomes bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:M",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "method",
+        "theme"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The intervention used a smartphone application to guide unsupervised home exercise for 12 weeks.",
+      "locator": "synthetic-B p.3 Methods ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:D",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "data"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "A total of 124 adults were randomized across centres, and 18% were lost by week 12.",
+      "locator": "synthetic-B p.4 Flow ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:O",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "metric"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The between-group difference in 0-10 pain change was estimated at 12 weeks.",
+      "locator": "synthetic-B p.4 Outcomes ¶2",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:R",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "conclusion",
+        "theme"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The pain difference did not reach the prespecified clinically important threshold.",
+      "locator": "synthetic-B p.6 Results ¶2",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:L",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "limitations",
+        "gap"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Follow-up beyond 12 weeks and adherence mechanisms remain unresolved.",
+      "locator": "synthetic-B p.7 Discussion ¶3",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:E",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "effect"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "The mean difference was 0.10 with standard error 0.45.",
+      "locator": "synthetic-R2 results effect estimate",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:Q1",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Random sequence generation and allocation concealment were described.",
+      "locator": "synthetic-R2 methods bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:Q2",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+      "locator": "synthetic-R2 outcomes bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R2:Q3",
+      "report_id": "R2",
+      "study_id": "S2",
+      "title": "Synthetic App Supported Exercise Trial B",
+      "doi": "synthetic-r2",
+      "year": 2023,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "quote": "Differential follow-up between arms was present among the 18% lost by week 12.",
+      "locator": "synthetic-R2 flow and missing-data analysis",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:M",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "method",
+        "theme"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Home functional training was supported by weekly video feedback for eight weeks.",
+      "locator": "synthetic-C p.2 Methods ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:D",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "data"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Sixty-four adults with chronic neck pain were recruited from two rehabilitation clinics.",
+      "locator": "synthetic-C p.2 Methods ¶3",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:O",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "metric"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Change in the disability index at eight weeks was estimated between groups with uncertainty intervals.",
+      "locator": "synthetic-C p.3 Outcomes ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:R",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "conclusion"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Function improved more with video-supported exercise than with waiting-list control.",
+      "locator": "synthetic-C p.4 Results ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:E",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "effect"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "The mean difference was 4.80 with standard error 0.90.",
+      "locator": "synthetic-R3 results effect estimate",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:Q1",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Random sequence generation and allocation concealment were described.",
+      "locator": "synthetic-R3 methods bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R3:Q2",
+      "report_id": "R3",
+      "study_id": "S3",
+      "title": "Synthetic Tele-Rehabilitation Trial C",
+      "doi": "synthetic-r3",
+      "year": 2021,
+      "source_database": "OpenAlex snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+      "locator": "synthetic-R3 outcomes bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:M",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "method",
+        "theme"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Participants received wearable activity prompts and asynchronous message feedback for eight weeks.",
+      "locator": "synthetic-D p.3 Methods ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:D",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "data"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Ninety-two adults with chronic neck pain were randomized with stratification by clinic.",
+      "locator": "synthetic-D p.3 Methods ¶4",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:O",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "metric",
+        "theme"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "The same disability index and the proportion reaching the minimal important difference were assessed at eight weeks.",
+      "locator": "synthetic-D p.4 Outcomes ¶1",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:R",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "conclusion"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Functional improvement favoured wearable support, although the responder estimate was imprecise.",
+      "locator": "synthetic-D p.5 Results ¶2",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:E",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "effect"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "The mean difference was 5.20 with standard error 1.00.",
+      "locator": "synthetic-R4 results effect estimate",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:Q1",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Random sequence generation and allocation concealment were described.",
+      "locator": "synthetic-R4 methods bias assessment",
+      "included": true
+    },
+    {
+      "evidence_id": "R4:Q2",
+      "report_id": "R4",
+      "study_id": "S4",
+      "title": "Synthetic Wearable Supported Trial D",
+      "doi": "synthetic-r4",
+      "year": 2024,
+      "source_database": "Semantic Scholar snapshot",
+      "fields": [
+        "quality"
+      ],
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+      "locator": "synthetic-R4 outcomes bias assessment",
+      "included": true
+    }
+  ],
+  "quality_appraisals": [
+    {
+      "study_id": "S1",
+      "tool": "ROB2",
+      "domains": [
+        {
+          "study_id": "S1",
+          "tool": "ROB2",
+          "domain": "D1",
+          "judgement": "low",
+          "evidence_refs": [
+            "R1:Q1"
+          ],
+          "rationale": "D1 synthetic domain decision tied to R1:Q1"
+        },
+        {
+          "study_id": "S1",
+          "tool": "ROB2",
+          "domain": "D2",
+          "judgement": "low",
+          "evidence_refs": [
+            "R1:Q2"
+          ],
+          "rationale": "D2 synthetic domain decision tied to R1:Q2"
+        },
+        {
+          "study_id": "S1",
+          "tool": "ROB2",
+          "domain": "D3",
+          "judgement": "low",
+          "evidence_refs": [
+            "R1:Q2"
+          ],
+          "rationale": "D3 synthetic domain decision tied to R1:Q2"
+        },
+        {
+          "study_id": "S1",
+          "tool": "ROB2",
+          "domain": "D4",
+          "judgement": "low",
+          "evidence_refs": [
+            "R1:Q2"
+          ],
+          "rationale": "D4 synthetic domain decision tied to R1:Q2"
+        },
+        {
+          "study_id": "S1",
+          "tool": "ROB2",
+          "domain": "D5",
+          "judgement": "low",
+          "evidence_refs": [
+            "R1:Q2"
+          ],
+          "rationale": "D5 synthetic domain decision tied to R1:Q2"
+        }
+      ],
+      "overall_computed": "low",
+      "overall_reported": "low",
+      "summary_weighting": "unweighted",
+      "citations": [
+        {
+          "evidence_id": "R1:Q1",
+          "report_id": "R1",
+          "study_id": "S1",
+          "title": "Synthetic Supervised Exercise Trial A",
+          "doi": "synthetic-r1",
+          "year": 2022,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Random sequence generation and allocation concealment were described.",
+          "locator": "synthetic-R1 methods bias assessment",
+          "included": true
+        },
+        {
+          "evidence_id": "R1:Q2",
+          "report_id": "R1",
+          "study_id": "S1",
+          "title": "Synthetic Supervised Exercise Trial A",
+          "doi": "synthetic-r1",
+          "year": 2022,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+          "locator": "synthetic-R1 outcomes bias assessment",
+          "included": true
+        }
+      ]
+    },
+    {
+      "study_id": "S2",
+      "tool": "ROB2",
+      "domains": [
+        {
+          "study_id": "S2",
+          "tool": "ROB2",
+          "domain": "D1",
+          "judgement": "low",
+          "evidence_refs": [
+            "R2:Q1"
+          ],
+          "rationale": "D1 synthetic domain decision tied to R2:Q1"
+        },
+        {
+          "study_id": "S2",
+          "tool": "ROB2",
+          "domain": "D2",
+          "judgement": "low",
+          "evidence_refs": [
+            "R2:Q2"
+          ],
+          "rationale": "D2 synthetic domain decision tied to R2:Q2"
+        },
+        {
+          "study_id": "S2",
+          "tool": "ROB2",
+          "domain": "D3",
+          "judgement": "high",
+          "evidence_refs": [
+            "R2:Q3"
+          ],
+          "rationale": "D3 synthetic domain decision tied to R2:Q3"
+        },
+        {
+          "study_id": "S2",
+          "tool": "ROB2",
+          "domain": "D4",
+          "judgement": "low",
+          "evidence_refs": [
+            "R2:Q2"
+          ],
+          "rationale": "D4 synthetic domain decision tied to R2:Q2"
+        },
+        {
+          "study_id": "S2",
+          "tool": "ROB2",
+          "domain": "D5",
+          "judgement": "low",
+          "evidence_refs": [
+            "R2:Q2"
+          ],
+          "rationale": "D5 synthetic domain decision tied to R2:Q2"
+        }
+      ],
+      "overall_computed": "high",
+      "overall_reported": "high",
+      "summary_weighting": "unweighted",
+      "citations": [
+        {
+          "evidence_id": "R2:Q1",
+          "report_id": "R2",
+          "study_id": "S2",
+          "title": "Synthetic App Supported Exercise Trial B",
+          "doi": "synthetic-r2",
+          "year": 2023,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Random sequence generation and allocation concealment were described.",
+          "locator": "synthetic-R2 methods bias assessment",
+          "included": true
+        },
+        {
+          "evidence_id": "R2:Q2",
+          "report_id": "R2",
+          "study_id": "S2",
+          "title": "Synthetic App Supported Exercise Trial B",
+          "doi": "synthetic-r2",
+          "year": 2023,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+          "locator": "synthetic-R2 outcomes bias assessment",
+          "included": true
+        },
+        {
+          "evidence_id": "R2:Q3",
+          "report_id": "R2",
+          "study_id": "S2",
+          "title": "Synthetic App Supported Exercise Trial B",
+          "doi": "synthetic-r2",
+          "year": 2023,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Differential follow-up between arms was present among the 18% lost by week 12.",
+          "locator": "synthetic-R2 flow and missing-data analysis",
+          "included": true
+        }
+      ]
+    },
+    {
+      "study_id": "S3",
+      "tool": "ROB2",
+      "domains": [
+        {
+          "study_id": "S3",
+          "tool": "ROB2",
+          "domain": "D1",
+          "judgement": "low",
+          "evidence_refs": [
+            "R3:Q1"
+          ],
+          "rationale": "D1 synthetic domain decision tied to R3:Q1"
+        },
+        {
+          "study_id": "S3",
+          "tool": "ROB2",
+          "domain": "D2",
+          "judgement": "some_concerns",
+          "evidence_refs": [
+            "R3:Q2"
+          ],
+          "rationale": "D2 synthetic domain decision tied to R3:Q2"
+        },
+        {
+          "study_id": "S3",
+          "tool": "ROB2",
+          "domain": "D3",
+          "judgement": "low",
+          "evidence_refs": [
+            "R3:Q2"
+          ],
+          "rationale": "D3 synthetic domain decision tied to R3:Q2"
+        },
+        {
+          "study_id": "S3",
+          "tool": "ROB2",
+          "domain": "D4",
+          "judgement": "low",
+          "evidence_refs": [
+            "R3:Q2"
+          ],
+          "rationale": "D4 synthetic domain decision tied to R3:Q2"
+        },
+        {
+          "study_id": "S3",
+          "tool": "ROB2",
+          "domain": "D5",
+          "judgement": "low",
+          "evidence_refs": [
+            "R3:Q2"
+          ],
+          "rationale": "D5 synthetic domain decision tied to R3:Q2"
+        }
+      ],
+      "overall_computed": "some_concerns",
+      "overall_reported": "some_concerns",
+      "summary_weighting": "unweighted",
+      "citations": [
+        {
+          "evidence_id": "R3:Q1",
+          "report_id": "R3",
+          "study_id": "S3",
+          "title": "Synthetic Tele-Rehabilitation Trial C",
+          "doi": "synthetic-r3",
+          "year": 2021,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Random sequence generation and allocation concealment were described.",
+          "locator": "synthetic-R3 methods bias assessment",
+          "included": true
+        },
+        {
+          "evidence_id": "R3:Q2",
+          "report_id": "R3",
+          "study_id": "S3",
+          "title": "Synthetic Tele-Rehabilitation Trial C",
+          "doi": "synthetic-r3",
+          "year": 2021,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+          "locator": "synthetic-R3 outcomes bias assessment",
+          "included": true
+        }
+      ]
+    },
+    {
+      "study_id": "S4",
+      "tool": "ROB2",
+      "domains": [
+        {
+          "study_id": "S4",
+          "tool": "ROB2",
+          "domain": "D1",
+          "judgement": "low",
+          "evidence_refs": [
+            "R4:Q1"
+          ],
+          "rationale": "D1 synthetic domain decision tied to R4:Q1"
+        },
+        {
+          "study_id": "S4",
+          "tool": "ROB2",
+          "domain": "D2",
+          "judgement": "low",
+          "evidence_refs": [
+            "R4:Q2"
+          ],
+          "rationale": "D2 synthetic domain decision tied to R4:Q2"
+        },
+        {
+          "study_id": "S4",
+          "tool": "ROB2",
+          "domain": "D3",
+          "judgement": "low",
+          "evidence_refs": [
+            "R4:Q2"
+          ],
+          "rationale": "D3 synthetic domain decision tied to R4:Q2"
+        },
+        {
+          "study_id": "S4",
+          "tool": "ROB2",
+          "domain": "D4",
+          "judgement": "low",
+          "evidence_refs": [
+            "R4:Q2"
+          ],
+          "rationale": "D4 synthetic domain decision tied to R4:Q2"
+        },
+        {
+          "study_id": "S4",
+          "tool": "ROB2",
+          "domain": "D5",
+          "judgement": "low",
+          "evidence_refs": [
+            "R4:Q2"
+          ],
+          "rationale": "D5 synthetic domain decision tied to R4:Q2"
+        }
+      ],
+      "overall_computed": "low",
+      "overall_reported": "low",
+      "summary_weighting": "unweighted",
+      "citations": [
+        {
+          "evidence_id": "R4:Q1",
+          "report_id": "R4",
+          "study_id": "S4",
+          "title": "Synthetic Wearable Supported Trial D",
+          "doi": "synthetic-r4",
+          "year": 2024,
+          "source_database": "Semantic Scholar snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Random sequence generation and allocation concealment were described.",
+          "locator": "synthetic-R4 methods bias assessment",
+          "included": true
+        },
+        {
+          "evidence_id": "R4:Q2",
+          "report_id": "R4",
+          "study_id": "S4",
+          "title": "Synthetic Wearable Supported Trial D",
+          "doi": "synthetic-r4",
+          "year": 2024,
+          "source_database": "Semantic Scholar snapshot",
+          "fields": [
+            "quality"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Outcome assessment followed a prespecified analysis with masked assessors.",
+          "locator": "synthetic-R4 outcomes bias assessment",
+          "included": true
+        }
+      ]
+    }
+  ],
+  "quality_summary": {
+    "weighting": "unweighted; every included study contributes one per domain",
+    "by_domain": [
+      {
+        "tool_domain": "ROB2:D1",
+        "counts": {
+          "low": 4
+        },
+        "n": 4,
+        "proportions": {
+          "low": 1.0
+        }
+      },
+      {
+        "tool_domain": "ROB2:D2",
+        "counts": {
+          "low": 3,
+          "some_concerns": 1
+        },
+        "n": 4,
+        "proportions": {
+          "low": 0.75,
+          "some_concerns": 0.25
+        }
+      },
+      {
+        "tool_domain": "ROB2:D3",
+        "counts": {
+          "low": 3,
+          "high": 1
+        },
+        "n": 4,
+        "proportions": {
+          "low": 0.75,
+          "high": 0.25
+        }
+      },
+      {
+        "tool_domain": "ROB2:D4",
+        "counts": {
+          "low": 4
+        },
+        "n": 4,
+        "proportions": {
+          "low": 1.0
+        }
+      },
+      {
+        "tool_domain": "ROB2:D5",
+        "counts": {
+          "low": 4
+        },
+        "n": 4,
+        "proportions": {
+          "low": 1.0
+        }
+      }
+    ],
+    "overall": {
+      "counts": {
+        "low": 2,
+        "high": 1,
+        "some_concerns": 1
+      },
+      "n": 4
+    }
+  },
+  "heterogeneity": [
+    {
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "study_ids": [
+        "S1",
+        "S2"
+      ],
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic low back pain"
+        ],
+        "intervention": [
+          "12周手机应用指导居家运动，对照为常规照护，无现场监督",
+          "12周监督下个体化力量与有氧训练，对照为常规照护"
+        ],
+        "comparator": [
+          "usual care"
+        ],
+        "outcome": [
+          "12周0-10疼痛数字评分变化与95%置信区间",
+          "12周0-10疼痛数字评分变化与组间差值"
+        ],
+        "followup": [
+          "12 weeks"
+        ],
+        "direction": [
+          "no_effect",
+          "positive"
+        ]
+      },
+      "risk_of_bias": [
+        "high",
+        "low"
+      ],
+      "effect_measures": [
+        "MD"
+      ],
+      "clinical_or_methodological_heterogeneity": true,
+      "direction_conflict": true,
+      "pooling_decision": "computed_but_exploratory",
+      "meta_analysis": {
+        "computed": true,
+        "reason": null,
+        "k": 2,
+        "effect_measure": "MD",
+        "study_ids": [
+          "S1",
+          "S2"
+        ],
+        "estimates": [
+          -1.2,
+          0.1
+        ],
+        "standard_errors": [
+          0.35,
+          0.45
+        ],
+        "fixed_effect": {
+          "estimate": -0.71,
+          "se": 0.27627327608171415,
+          "ci95": [
+            -1.2514956211201596,
+            -0.16850437887984027
+          ]
+        },
+        "random_effects_DL": {
+          "estimate": -0.5807692307692308,
+          "se": 0.6492713257474642,
+          "tau2": 0.6824999999999997,
+          "ci95": [
+            -1.8533410292342607,
+            0.691802567695799
+          ]
+        },
+        "Q": 5.199999999999999,
+        "df": 1,
+        "I2_percent": 80.76923076923077,
+        "interpretation": "exploratory_only_high_heterogeneity",
+        "headline_allowed": false,
+        "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+      },
+      "sensitivity_by_risk": {
+        "primary_study_ids": [
+          "S1"
+        ],
+        "excluded_from_primary_ids": [
+          "S2"
+        ],
+        "primary_pool": {
+          "computed": false,
+          "reason": "fewer than two independent primary studies",
+          "k": 1
+        }
+      }
+    },
+    {
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "study_ids": [
+        "S3",
+        "S4"
+      ],
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic neck pain"
+        ],
+        "intervention": [
+          "8周可穿戴活动提醒加异步消息反馈，对照为等待名单",
+          "8周每周视频反馈的居家功能训练，对照为等待名单"
+        ],
+        "comparator": [
+          "waiting-list control"
+        ],
+        "outcome": [
+          "8周功能障碍指数变化，报告组间估计与不确定性",
+          "8周同一功能障碍指数和最小临床重要差异达标率"
+        ],
+        "followup": [
+          "8 weeks"
+        ],
+        "direction": [
+          "positive"
+        ]
+      },
+      "risk_of_bias": [
+        "low",
+        "some_concerns"
+      ],
+      "effect_measures": [
+        "MD"
+      ],
+      "clinical_or_methodological_heterogeneity": true,
+      "direction_conflict": false,
+      "pooling_decision": "computed",
+      "meta_analysis": {
+        "computed": true,
+        "reason": null,
+        "k": 2,
+        "effect_measure": "MD",
+        "study_ids": [
+          "S3",
+          "S4"
+        ],
+        "estimates": [
+          4.8,
+          5.2
+        ],
+        "standard_errors": [
+          0.9,
+          1.0
+        ],
+        "fixed_effect": {
+          "estimate": 4.979005524861878,
+          "se": 0.6689647316224496,
+          "ci95": [
+            3.6678346508818773,
+            6.290176398841879
+          ]
+        },
+        "random_effects_DL": {
+          "estimate": 4.979005524861878,
+          "se": 0.6689647316224496,
+          "tau2": 0.0,
+          "ci95": [
+            3.6678346508818773,
+            6.290176398841879
+          ]
+        },
+        "Q": 0.08839779005524878,
+        "df": 1,
+        "I2_percent": 0.0,
+        "interpretation": "computed_summary_with_reported_heterogeneity",
+        "headline_allowed": true,
+        "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+      },
+      "sensitivity_by_risk": {
+        "primary_study_ids": [
+          "S3",
+          "S4"
+        ],
+        "excluded_from_primary_ids": [],
+        "primary_pool": null
+      }
+    }
+  ],
+  "meta_analysis": [
+    {
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "computed": true,
+      "reason": null,
+      "k": 2,
+      "effect_measure": "MD",
+      "study_ids": [
+        "S1",
+        "S2"
+      ],
+      "estimates": [
+        -1.2,
+        0.1
+      ],
+      "standard_errors": [
+        0.35,
+        0.45
+      ],
+      "fixed_effect": {
+        "estimate": -0.71,
+        "se": 0.27627327608171415,
+        "ci95": [
+          -1.2514956211201596,
+          -0.16850437887984027
+        ]
+      },
+      "random_effects_DL": {
+        "estimate": -0.5807692307692308,
+        "se": 0.6492713257474642,
+        "tau2": 0.6824999999999997,
+        "ci95": [
+          -1.8533410292342607,
+          0.691802567695799
+        ]
+      },
+      "Q": 5.199999999999999,
+      "df": 1,
+      "I2_percent": 80.76923076923077,
+      "interpretation": "exploratory_only_high_heterogeneity",
+      "headline_allowed": false,
+      "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+    },
+    {
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "computed": true,
+      "reason": null,
+      "k": 2,
+      "effect_measure": "MD",
+      "study_ids": [
+        "S3",
+        "S4"
+      ],
+      "estimates": [
+        4.8,
+        5.2
+      ],
+      "standard_errors": [
+        0.9,
+        1.0
+      ],
+      "fixed_effect": {
+        "estimate": 4.979005524861878,
+        "se": 0.6689647316224496,
+        "ci95": [
+          3.6678346508818773,
+          6.290176398841879
+        ]
+      },
+      "random_effects_DL": {
+        "estimate": 4.979005524861878,
+        "se": 0.6689647316224496,
+        "tau2": 0.0,
+        "ci95": [
+          3.6678346508818773,
+          6.290176398841879
+        ]
+      },
+      "Q": 0.08839779005524878,
+      "df": 1,
+      "I2_percent": 0.0,
+      "interpretation": "computed_summary_with_reported_heterogeneity",
+      "headline_allowed": true,
+      "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+    }
+  ],
+  "synthesis_claims": [
+    {
+      "claim_id": "C1",
+      "type": "contradiction",
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "statement": "12周运动对慢性疼痛的效果存在实质性分歧：监督个体化训练显示获益，而应用指导的无监督居家训练未达到临床重要阈值",
+      "computed_strength": "contested",
+      "support_evidence_refs": [
+        "R1:R"
+      ],
+      "contradicting_evidence_refs": [
+        "R2:R"
+      ],
+      "support_reports": [
+        "R1"
+      ],
+      "contradicting_reports": [
+        "R2"
+      ],
+      "omitted_opposing_reports": [],
+      "support_study_ids": [
+        "S1"
+      ],
+      "contradicting_study_ids": [
+        "S2"
+      ],
+      "direction_coverage": {
+        "no_effect": [
+          "S2"
+        ],
+        "positive": [
+          "S1"
+        ]
+      },
+      "all_study_ids": [
+        "S1",
+        "S2"
+      ],
+      "primary_study_ids_after_risk_filter": [
+        "S1"
+      ],
+      "sensitivity_changed": true,
+      "heterogeneity": {
+        "computed": true,
+        "reason": null,
+        "k": 2,
+        "effect_measure": "MD",
+        "study_ids": [
+          "S1",
+          "S2"
+        ],
+        "estimates": [
+          -1.2,
+          0.1
+        ],
+        "standard_errors": [
+          0.35,
+          0.45
+        ],
+        "fixed_effect": {
+          "estimate": -0.71,
+          "se": 0.27627327608171415,
+          "ci95": [
+            -1.2514956211201596,
+            -0.16850437887984027
+          ]
+        },
+        "random_effects_DL": {
+          "estimate": -0.5807692307692308,
+          "se": 0.6492713257474642,
+          "tau2": 0.6824999999999997,
+          "ci95": [
+            -1.8533410292342607,
+            0.691802567695799
+          ]
+        },
+        "Q": 5.199999999999999,
+        "df": 1,
+        "I2_percent": 80.76923076923077,
+        "interpretation": "exploratory_only_high_heterogeneity",
+        "headline_allowed": false,
+        "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+      },
+      "citations": [
+        {
+          "evidence_id": "R1:R",
+          "report_id": "R1",
+          "study_id": "S1",
+          "title": "Synthetic Supervised Exercise Trial A",
+          "doi": "synthetic-r1",
+          "year": 2022,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "conclusion",
+            "theme"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Pain decreased more in the exercise group than in usual care at 12 weeks.",
+          "locator": "synthetic-A p.5 Results ¶1",
+          "included": true
+        },
+        {
+          "evidence_id": "R2:R",
+          "report_id": "R2",
+          "study_id": "S2",
+          "title": "Synthetic App Supported Exercise Trial B",
+          "doi": "synthetic-r2",
+          "year": 2023,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "conclusion",
+            "theme"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "The pain difference did not reach the prespecified clinically important threshold.",
+          "locator": "synthetic-B p.6 Results ¶2",
+          "included": true
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "type": "consensus",
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "statement": "两项8周数字支持居家研究一致提示功能改善，但等待名单对照与反馈方式差异限制了对关注和依从性机制的解释",
+      "computed_strength": "established_within_scope",
+      "support_evidence_refs": [
+        "R3:R",
+        "R4:R"
+      ],
+      "contradicting_evidence_refs": [],
+      "support_reports": [
+        "R3",
+        "R4"
+      ],
+      "contradicting_reports": [],
+      "omitted_opposing_reports": [],
+      "support_study_ids": [
+        "S3",
+        "S4"
+      ],
+      "contradicting_study_ids": [],
+      "direction_coverage": {
+        "positive": [
+          "S3",
+          "S4"
+        ]
+      },
+      "all_study_ids": [
+        "S3",
+        "S4"
+      ],
+      "primary_study_ids_after_risk_filter": [
+        "S3",
+        "S4"
+      ],
+      "sensitivity_changed": false,
+      "heterogeneity": {
+        "computed": true,
+        "reason": null,
+        "k": 2,
+        "effect_measure": "MD",
+        "study_ids": [
+          "S3",
+          "S4"
+        ],
+        "estimates": [
+          4.8,
+          5.2
+        ],
+        "standard_errors": [
+          0.9,
+          1.0
+        ],
+        "fixed_effect": {
+          "estimate": 4.979005524861878,
+          "se": 0.6689647316224496,
+          "ci95": [
+            3.6678346508818773,
+            6.290176398841879
+          ]
+        },
+        "random_effects_DL": {
+          "estimate": 4.979005524861878,
+          "se": 0.6689647316224496,
+          "tau2": 0.0,
+          "ci95": [
+            3.6678346508818773,
+            6.290176398841879
+          ]
+        },
+        "Q": 0.08839779005524878,
+        "df": 1,
+        "I2_percent": 0.0,
+        "interpretation": "computed_summary_with_reported_heterogeneity",
+        "headline_allowed": true,
+        "method": "inverse variance; fixed effect and DerSimonian-Laird random effects; normal 95% CI"
+      },
+      "citations": [
+        {
+          "evidence_id": "R3:R",
+          "report_id": "R3",
+          "study_id": "S3",
+          "title": "Synthetic Tele-Rehabilitation Trial C",
+          "doi": "synthetic-r3",
+          "year": 2021,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "conclusion"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Function improved more with video-supported exercise than with waiting-list control.",
+          "locator": "synthetic-C p.4 Results ¶1",
+          "included": true
+        },
+        {
+          "evidence_id": "R4:R",
+          "report_id": "R4",
+          "study_id": "S4",
+          "title": "Synthetic Wearable Supported Trial D",
+          "doi": "synthetic-r4",
+          "year": 2024,
+          "source_database": "Semantic Scholar snapshot",
+          "fields": [
+            "conclusion"
+          ],
+          "comparison_key": "digital_home_vs_waitlist_function_8w",
+          "quote": "Functional improvement favoured wearable support, although the responder estimate was imprecise.",
+          "locator": "synthetic-D p.5 Results ¶2",
+          "included": true
+        }
+      ]
+    }
+  ],
+  "research_gaps": [
+    {
+      "gap_id": "G1",
+      "statement": "数字居家运动超过12周的依从性机制与持续效果证据不足",
+      "computed_status": "supported_bounded_gap",
+      "positive_evidence_refs": [
+        "R2:L"
+      ],
+      "scope_checks": [
+        {
+          "source": "fixed synthetic corpus and supplied citation graph",
+          "query": "(digital home exercise) AND (adherence OR follow-up) AND (beyond 12 weeks)",
+          "covered_years": "2021-2024 within the supplied snapshot",
+          "outcome": "no additional eligible longitudinal study was supplied; this is not a live database result",
+          "status": "fixed_corpus"
+        }
+      ],
+      "bounded_conclusion": "只可将该缺口表述为本固定语料内的长期证据不足，后续方案需测依从性过程和延长随访，不能声称全球无人研究。",
+      "citations": [
+        {
+          "evidence_id": "R2:L",
+          "report_id": "R2",
+          "study_id": "S2",
+          "title": "Synthetic App Supported Exercise Trial B",
+          "doi": "synthetic-r2",
+          "year": 2023,
+          "source_database": "OpenAlex snapshot",
+          "fields": [
+            "limitations",
+            "gap"
+          ],
+          "comparison_key": "exercise_vs_care_pain_12w",
+          "quote": "Follow-up beyond 12 weeks and adherence mechanisms remain unresolved.",
+          "locator": "synthetic-B p.7 Discussion ¶3",
+          "included": true
+        }
+      ]
+    }
+  ],
+  "citation_coverage": {
+    "included_reports": 4,
+    "cited_reports": 4,
+    "uncited_report_ids": [],
+    "claims": 2,
+    "claims_with_locators": 2,
+    "claims_with_both_sides": 1
+  },
+  "uncertainties": [
+    {
+      "kind": "heterogeneity",
+      "message": "比较组 exercise_vs_care_pain_12w 存在临床/方法或统计异质性，不能做无条件合并解释。",
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "I2_percent": 80.76923076923077,
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic low back pain"
+        ],
+        "intervention": [
+          "12周手机应用指导居家运动，对照为常规照护，无现场监督",
+          "12周监督下个体化力量与有氧训练，对照为常规照护"
+        ],
+        "comparator": [
+          "usual care"
+        ],
+        "outcome": [
+          "12周0-10疼痛数字评分变化与95%置信区间",
+          "12周0-10疼痛数字评分变化与组间差值"
+        ],
+        "followup": [
+          "12 weeks"
+        ],
+        "direction": [
+          "no_effect",
+          "positive"
+        ]
+      }
+    },
+    {
+      "kind": "heterogeneity",
+      "message": "比较组 digital_home_vs_waitlist_function_8w 存在临床/方法或统计异质性，不能做无条件合并解释。",
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "I2_percent": 0.0,
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic neck pain"
+        ],
+        "intervention": [
+          "8周可穿戴活动提醒加异步消息反馈，对照为等待名单",
+          "8周每周视频反馈的居家功能训练，对照为等待名单"
+        ],
+        "comparator": [
+          "waiting-list control"
+        ],
+        "outcome": [
+          "8周功能障碍指数变化，报告组间估计与不确定性",
+          "8周同一功能障碍指数和最小临床重要差异达标率"
+        ],
+        "followup": [
+          "8 weeks"
+        ],
+        "direction": [
+          "positive"
+        ]
+      }
+    },
+    {
+      "kind": "risk_sensitivity",
+      "message": "论断 C1 在排除高/不明确偏倚研究后证据基础改变，主结论必须降级。",
+      "claim_id": "C1",
+      "primary_study_ids": [
+        "S1"
+      ],
+      "all_study_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "kind": "clinical_heterogeneity",
+      "message": "R1/R2为慢性腰痛，R3/R4为慢性颈痛；不同疼痛部位和结局不跨比较组直接合并。"
+    },
+    {
+      "kind": "small_snapshot",
+      "message": "example has four included synthetic records and cannot estimate publication bias or real-world coverage."
+    },
+    {
+      "kind": "publication_and_selection_bias",
+      "message": "固定合成快照仅两个来源，不能估计完整数据库覆盖或排除发表偏倚；数字综合不代替分级证据评价。"
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "heterogeneity",
+      "message": "比较组 exercise_vs_care_pain_12w 存在临床/方法或统计异质性，不能做无条件合并解释。",
+      "comparison_key": "exercise_vs_care_pain_12w",
+      "I2_percent": 80.76923076923077,
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic low back pain"
+        ],
+        "intervention": [
+          "12周手机应用指导居家运动，对照为常规照护，无现场监督",
+          "12周监督下个体化力量与有氧训练，对照为常规照护"
+        ],
+        "comparator": [
+          "usual care"
+        ],
+        "outcome": [
+          "12周0-10疼痛数字评分变化与95%置信区间",
+          "12周0-10疼痛数字评分变化与组间差值"
+        ],
+        "followup": [
+          "12 weeks"
+        ],
+        "direction": [
+          "no_effect",
+          "positive"
+        ]
+      }
+    },
+    {
+      "kind": "heterogeneity",
+      "message": "比较组 digital_home_vs_waitlist_function_8w 存在临床/方法或统计异质性，不能做无条件合并解释。",
+      "comparison_key": "digital_home_vs_waitlist_function_8w",
+      "I2_percent": 0.0,
+      "variation": {
+        "design": [
+          "randomised trial"
+        ],
+        "population": [
+          "adults with chronic neck pain"
+        ],
+        "intervention": [
+          "8周可穿戴活动提醒加异步消息反馈，对照为等待名单",
+          "8周每周视频反馈的居家功能训练，对照为等待名单"
+        ],
+        "comparator": [
+          "waiting-list control"
+        ],
+        "outcome": [
+          "8周功能障碍指数变化，报告组间估计与不确定性",
+          "8周同一功能障碍指数和最小临床重要差异达标率"
+        ],
+        "followup": [
+          "8 weeks"
+        ],
+        "direction": [
+          "positive"
+        ]
+      }
+    },
+    {
+      "kind": "risk_sensitivity",
+      "message": "论断 C1 在排除高/不明确偏倚研究后证据基础改变，主结论必须降级。",
+      "claim_id": "C1",
+      "primary_study_ids": [
+        "S1"
+      ],
+      "all_study_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "kind": "clinical_heterogeneity",
+      "message": "R1/R2为慢性腰痛，R3/R4为慢性颈痛；不同疼痛部位和结局不跨比较组直接合并。"
+    },
+    {
+      "kind": "small_snapshot",
+      "message": "example has four included synthetic records and cannot estimate publication bias or real-world coverage."
+    },
+    {
+      "kind": "publication_and_selection_bias",
+      "message": "固定合成快照仅两个来源，不能估计完整数据库覆盖或排除发表偏倚；数字综合不代替分级证据评价。"
+    }
+  ],
+  "findings": [],
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "checked": {
+    "raw_records": 8,
+    "screened": 7,
+    "included_reports": 4,
+    "included_studies": 4,
+    "quality_studies": 4,
+    "evidence_rows": 30,
+    "heterogeneity_groups": 2
+  },
+  "limits": [
+    "No live database search is performed. Executed exports must reconcile exactly; fixed-corpus counts are snapshot-relative.",
+    "Narrative and quantitative synthesis require source-reading. I2/Q/tau2 do not alone prove or refute clinical poolability.",
+    "Overall risk is computed from supplied domain judgements; no causal or GRADE claim is made.",
+    "Prospective PRISMA counts remain null rather than fabricated zeroes."
+  ],
+  "change_records": [
+    {
+      "sequence": 1,
+      "action": "protocol_screen_appraise_synthesize",
+      "basis": "versioned protocol, two-stage log, exact evidence and sensitivity analysis"
+    }
+  ],
+  "case_id": "synthetic-sysrev-contract-001",
+  "evidence_matrix_file": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\evidence_matrix.csv",
+  "research_product": {
+    "report_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\systematic_review.md",
+    "format": "markdown",
+    "contains": [
+      "protocol",
+      "two_stage_screening",
+      "PRISMA",
+      "quality",
+      "heterogeneity",
+      "synthesis",
+      "gaps"
+    ]
+  },
+  "deliverables": [
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\systematic_review.md",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\search_protocol.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\screening_log.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\prisma_flow.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\quality_appraisal.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\evidence_matrix.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\evidence_synthesis.csv",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\heterogeneity.csv"
+  ],
+  "artifacts": [
+    {
+      "kind": "research_product",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\systematic_review.md",
+      "bytes": 15195,
+      "sha256": "a7fb9341c1bbc722397eac18bd7afcceb037136398b3bd030044c8fa6ea28a09"
+    },
+    {
+      "kind": "search_protocol",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\search_protocol.csv",
+      "bytes": 980,
+      "sha256": "9ead4393c76d412df17f5094fc269b764023101c79341d1ea17e9213c0e4fc02"
+    },
+    {
+      "kind": "screening_log",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\screening_log.csv",
+      "bytes": 1570,
+      "sha256": "72f2e0aa1829a8969750c04e30a13ae5ca338d61c4df1d4588daeea306b21068"
+    },
+    {
+      "kind": "prisma_flow",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\prisma_flow.csv",
+      "bytes": 1308,
+      "sha256": "1fea2a2cef200a505dee68f1979082ce4929b5ba9f987b13da70a525947d214e"
+    },
+    {
+      "kind": "quality_appraisal",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\quality_appraisal.csv",
+      "bytes": 2072,
+      "sha256": "ac237b7eb8397cfac82a2088389cec336d83d7956a84a0bf50d18548a9281ec1"
+    },
+    {
+      "kind": "evidence_matrix",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\evidence_matrix.csv",
+      "bytes": 7762,
+      "sha256": "8b45d8150fd65beabe24fe868926f45b8c3fa476dd0056ad4735f9fa9673f202"
+    },
+    {
+      "kind": "evidence_synthesis",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\evidence_synthesis.csv",
+      "bytes": 929,
+      "sha256": "6368db40f3c2803ef87541c65c76a31b7ed554f61f2b15e6f7596647b06a249a"
+    },
+    {
+      "kind": "heterogeneity",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p67-search-systematic-review-v2\\examples\\run-output\\heterogeneity.csv",
+      "bytes": 2226,
+      "sha256": "beff647e1488eebe2b844e511a85063ad619120d946ffe5d43fa05c80a023d5c"
+    }
+  ],
+  "output_contract": [
+    "research_product",
+    {
+      "field": "search_protocol"
+    },
+    {
+      "name": "prisma_flow"
+    },
+    {
+      "key": "screening_log"
+    },
+    "quality_appraisals",
+    "quality_summary",
+    "evidence_matrix",
+    "synthesis_claims",
+    "heterogeneity",
+    "meta_analysis",
+    "research_gaps",
+    "uncertainties",
+    "deliverables"
+  ],
+  "output_contract_fields": [
+    "research_product",
+    "search_protocol",
+    "prisma_flow",
+    "screening_log",
+    "quality_appraisals",
+    "quality_summary",
+    "evidence_matrix",
+    "synthesis_claims",
+    "heterogeneity",
+    "meta_analysis",
+    "research_gaps",
+    "uncertainties",
+    "deliverables"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "contract-bench/v1",
+  "scenarios": [
+    {
+      "scenario": "case_id_echo",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "bad_json",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "not_object",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "missing_spec_file",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "no_rows",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "table_path_error",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "idempotent_rerun",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "refusal_contract_from_case",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "case_merge_and_undo_cli",
+      "problems": [],
+      "pass": true
+    },
+    {
+      "scenario": "gb18030_and_duplicate_header",
+      "problems": [],
+      "pass": true
+    }
+  ],
+  "totals": {
+    "passed": 10,
+    "of": 10
+  }
+}
