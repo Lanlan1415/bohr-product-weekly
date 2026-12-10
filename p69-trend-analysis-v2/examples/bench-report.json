@@ -1,0 +1,37 @@
+{
+  "schema_version": "trend-analysis-verification/v2",
+  "package": "p69-trend-analysis",
+  "scope": "Author-side regression evidence only; not an official fixed-case score or prepared answer.",
+  "benches": [
+    {"bench": "scripts/bench_trend_engine.py", "passed": 69, "of": 69,
+     "coverage": "Every tr.* rule, clean baseline, statistical oracles, deterministic analysis, JSON/JSONL/CSV-style input handling and prospective screening guards."},
+    {"bench": "scripts/bench_trend.py", "passed": 24, "of": 24, "coverage": "Legacy results-discussion text-audit regression."},
+    {"bench": "scripts/bench_sections.py", "passed": 51, "of": 51, "coverage": "Legacy shared section regression and false-positive guards."}
+  ],
+  "hostile_probes": {"probe": "scripts/probe_hostile.py", "passed": 30, "of": 30},
+  "totals": {"benchmark_scenarios_passed": 144, "benchmark_scenarios": 144, "hostile_probes_passed": 30, "hostile_probes": 30},
+  "worked_example": {
+    "spec": "examples/spec-trend.json",
+    "case": "examples/case.json",
+    "python": "-I -X utf8",
+    "status": "clean",
+    "case_id": "trend-worked-001",
+    "records": 10,
+    "included": 9,
+    "excluded": 1,
+    "artifacts": 4,
+    "findings": 0,
+    "supported_change_points": [],
+    "synthetic": true
+  },
+  "semantic_checks": [
+    "Aliases normalize to canonical topics without creating zero-count alias topics.",
+    "Generic years are not imputed as online, print or preprint years.",
+    "A zero previous-year baseline yields null growth, not zero or infinity.",
+    "A strong discontinuity is detectable; a flat series produces no supported turning point.",
+    "Low-citation method-first works can be selected over highly cited reviews.",
+    "No gap candidates produces an honest empty assessment rather than an invented gap."
+  ],
+  "strict_gate": "G1-G7 passed together with p43-ppt-master.",
+  "github": "GITHUB_URL.txt points to the public repository and this package directory."
+}
