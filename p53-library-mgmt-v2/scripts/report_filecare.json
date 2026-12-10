@@ -1,0 +1,94 @@
+{
+  "schema_version": "library-filecare-bench/v1",
+  "scenarios": [
+    {
+      "scenario": "raw_hash_not_filename",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "sidecar_provenance_conflicts",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "attachment_links",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "plan_readonly_and_collisions",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "missing_metadata_never_invented",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "real_ooxml_extraction",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "retrieval_hit_and_miss",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cli_refusal_full_contract",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cli_deterministic_idempotent",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cli_missing_root_contract",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "version_lineage_diagnostics",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "version_difference_evidence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "source_and_search_locators",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "operation_log_and_contract",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "invalid_folder_falls_back_safely",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "collision_suffix_cannot_repeat",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "export_failure_recovery",
+      "pass": true,
+      "why": ""
+    }
+  ],
+  "totals": {
+    "passed": 17,
+    "of": 17
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "p71-experiment-optimize-v2-validation/v1",
+  "scope": "author-side synthetic regression and example verification; not official challenge scoring",
+  "source_package": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p71-experiment-optimize",
+  "v2_package": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p71-experiment-optimize-v2",
+  "checks": [
+    {
+      "check": "expanded_regression",
+      "status": "pass",
+      "detail": "31/31 scenarios"
+    },
+    {
+      "check": "documented_example_cli",
+      "status": "pass",
+      "exit_code": 3,
+      "meaning": "review/model-only, not experimental completion",
+      "recommended_parameters": {
+        "temperature": 90.0,
+        "pH": 8.0
+      },
+      "candidate_count": 16
+    },
+    {
+      "check": "repeat_run_byte_identical",
+      "status": "pass",
+      "sha256": "29070e14f5c89c278aed41bc1db0d7b14b592f256e953981f36f122c1398e9c4"
+    },
+    {
+      "check": "contract_fields",
+      "status": "pass",
+      "fields": [
+        "experiment_plan",
+        "evidence_and_risks",
+        "confirmation_items"
+      ]
+    },
+    {
+      "check": "v1_v2_same_standard_candidate_results",
+      "status": "pass",
+      "detail": "standard 16-evaluation baseline fixture; no numerical regression"
+    },
+    {
+      "check": "official_score",
+      "status": "not_run",
+      "detail": "No submission or platform evaluation requested/performed; score benefit cannot be claimed."
+    }
+  ],
+  "known_limitations": [
+    "Only synthetic fixtures tested locally; official fixed cases were not available.",
+    "Morris remains a local finite-grid screen.",
+    "Stricter validation intentionally refuses malformed inputs that v1 might partially accept."
+  ]
+}

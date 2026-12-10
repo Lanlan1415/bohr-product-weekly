@@ -1,0 +1,271 @@
+{
+  "schema_version": "library-filecare/v3",
+  "counts": {
+    "files": 3,
+    "readable": 3,
+    "text_extracted": 3,
+    "text_unavailable": 0,
+    "duplicate_sets": 1,
+    "missing_attachments": 0,
+    "orphan_files": 0,
+    "metadata_conflicts": 0,
+    "planned_moves": 3,
+    "executed_moves": 0
+  },
+  "documents": [
+    {
+      "id": "metadata.json",
+      "path": "metadata.json",
+      "title": "metadata",
+      "kind": "data",
+      "extension": ".json",
+      "bytes": 454,
+      "sha256": "1e9b7c2058e4d651febb624536bf9b0b84778bbd966346c8eead2fd73405c473",
+      "mode": "-rw-rw-rw-",
+      "readable": true,
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      },
+      "meta": {},
+      "meta_src": {},
+      "folder": "protocols/buffer",
+      "folder_cues": [
+        "缓冲液",
+        "Tris"
+      ],
+      "text_characters": 434,
+      "stat": {
+        "size": 454,
+        "mode": "-rw-rw-rw-",
+        "mtime_ns": 1796920710306263600,
+        "source_locator": "root:metadata.json#stat"
+      },
+      "meta_evidence": {},
+      "title_source": "filecare.display_fallback:metadata.json#stem",
+      "metadata_missing": [
+        "author",
+        "year",
+        "project",
+        "doi"
+      ]
+    },
+    {
+      "id": "protocol-copy.txt",
+      "path": "protocol-copy.txt",
+      "title": "Tris 缓冲液配制",
+      "kind": "text",
+      "extension": ".txt",
+      "bytes": 74,
+      "sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+      "mode": "-rw-rw-rw-",
+      "readable": true,
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      },
+      "meta": {
+        "title": "Tris 缓冲液配制",
+        "year": 2024
+      },
+      "meta_src": {
+        "title": "metadata.json#2:title",
+        "year": "metadata.json#2:year"
+      },
+      "folder": "protocols/buffer",
+      "folder_cues": [
+        "缓冲液",
+        "Tris"
+      ],
+      "text_characters": 42,
+      "stat": {
+        "size": 74,
+        "mode": "-rw-rw-rw-",
+        "mtime_ns": 1795456767908457400,
+        "source_locator": "root:protocol-copy.txt#stat"
+      },
+      "meta_evidence": {
+        "title": {
+          "source_locator": "metadata.json#2:title",
+          "value_sha256": "13ea4f2168c4dc684dbabec277ebbb849e547f2f9a4fec486b74dbbbbc59b3af"
+        },
+        "year": {
+          "source_locator": "metadata.json#2:year",
+          "value_sha256": "6557739a67283a8de383fc5c0997fbec7c5721a46f28f3235fc9607598d9016b"
+        }
+      },
+      "title_source": "metadata.json#2:title",
+      "metadata_missing": [
+        "author",
+        "project",
+        "doi"
+      ]
+    },
+    {
+      "id": "protocol.txt",
+      "path": "protocol.txt",
+      "title": "Tris 缓冲液配制",
+      "kind": "text",
+      "extension": ".txt",
+      "bytes": 74,
+      "sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+      "mode": "-rw-rw-rw-",
+      "readable": true,
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      },
+      "meta": {
+        "title": "Tris 缓冲液配制",
+        "author": "Example Researcher",
+        "year": 2024,
+        "project": "P01"
+      },
+      "meta_src": {
+        "title": "metadata.json#1:title",
+        "author": "metadata.json#1:author",
+        "year": "metadata.json#1:year",
+        "project": "metadata.json#1:project"
+      },
+      "folder": "protocols/buffer",
+      "folder_cues": [
+        "缓冲液",
+        "Tris"
+      ],
+      "text_characters": 42,
+      "stat": {
+        "size": 74,
+        "mode": "-rw-rw-rw-",
+        "mtime_ns": 1795456767841450800,
+        "source_locator": "root:protocol.txt#stat"
+      },
+      "meta_evidence": {
+        "author": {
+          "source_locator": "metadata.json#1:author",
+          "value_sha256": "3f63ec47254f600abf835e2f63db2b3a31211ba74e9328651b6aa0c723660bc1"
+        },
+        "project": {
+          "source_locator": "metadata.json#1:project",
+          "value_sha256": "2746a906e0d0c9732041510f462e2754fd8faa06ebbbb2326c7d8f710c2cebd8"
+        },
+        "title": {
+          "source_locator": "metadata.json#1:title",
+          "value_sha256": "13ea4f2168c4dc684dbabec277ebbb849e547f2f9a4fec486b74dbbbbc59b3af"
+        },
+        "year": {
+          "source_locator": "metadata.json#1:year",
+          "value_sha256": "6557739a67283a8de383fc5c0997fbec7c5721a46f28f3235fc9607598d9016b"
+        }
+      },
+      "title_source": "metadata.json#1:title",
+      "metadata_missing": [
+        "doi"
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+      "paths": [
+        "protocol-copy.txt",
+        "protocol.txt"
+      ],
+      "policy": "identical original bytes; keep every source, plan review only"
+    }
+  ],
+  "version_candidates": [],
+  "declared_version_links": [
+    {
+      "from": "protocol-copy.txt",
+      "to": "protocol.txt",
+      "reference": "buffer-protocol",
+      "basis": "declared:version_of",
+      "source_locator": "metadata.json#2",
+      "resolved": true,
+      "resolution": "unique"
+    }
+  ],
+  "attachments": {
+    "missing": [],
+    "conflicts": [],
+    "orphans": [],
+    "referenced_files": [
+      "protocol-copy.txt",
+      "protocol.txt"
+    ],
+    "sidecars": [
+      "metadata.json"
+    ]
+  },
+  "metadata_conflicts": [],
+  "operation_log": [
+    {
+      "operation_id": "op-48e2551ddf1ae1e0",
+      "action": "review_move",
+      "source": "metadata.json",
+      "target": "protocols/buffer/metadata.json",
+      "executed": false,
+      "reason": "original stem fallback; metadata insufficient",
+      "evidence": {
+        "source_sha256": "1e9b7c2058e4d651febb624536bf9b0b84778bbd966346c8eead2fd73405c473",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    },
+    {
+      "operation_id": "op-ef44cc812b010a13",
+      "action": "review_move",
+      "source": "protocol-copy.txt",
+      "target": "protocols/buffer/Tris-缓冲液配制.txt",
+      "executed": false,
+      "reason": "declared title only; missing fields not invented",
+      "evidence": {
+        "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    },
+    {
+      "operation_id": "op-311ff58607833d3e",
+      "action": "review_move",
+      "source": "protocol.txt",
+      "target": "protocols/buffer/Example-Researcher-2024-Tris-缓冲液配制.txt",
+      "executed": false,
+      "reason": "declared author-year-title metadata",
+      "evidence": {
+        "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "filecare.duplicate_content",
+      "severity": "low",
+      "count": 1,
+      "groups": [
+        {
+          "sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+          "paths": [
+            "protocol-copy.txt",
+            "protocol.txt"
+          ],
+          "policy": "identical original bytes; keep every source, plan review only"
+        }
+      ]
+    }
+  ]
+}

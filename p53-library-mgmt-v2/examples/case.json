@@ -1,0 +1,14 @@
+{
+  "case_id": "case-demo-53",
+  "output_contract": {
+    "deliverable": "library handover inventory",
+    "library_schema": "library/v1",
+    "library_result": {},
+    "operation_evidence": {},
+    "operation_log": {},
+    "changes": {},
+    "sources": {},
+    "uncertainty": {},
+    "failure_recovery": {}
+  }
+}

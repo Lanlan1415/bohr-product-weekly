@@ -1,0 +1,2818 @@
+{
+  "schema_version": "bounded-parameter-optimization/v2",
+  "status": "review",
+  "delivery_status": "partial",
+  "findings": [
+    {
+      "rule": "optimization.validation_required",
+      "severity": "low",
+      "message": "selected coordinates are computational candidates; verify against the supplied experimental protocol before execution"
+    },
+    {
+      "rule": "optimization.response_model_only",
+      "severity": "medium",
+      "message": "recommendations rely on explicit models, not completed real experiments"
+    }
+  ],
+  "severity_counts": {
+    "low": 1,
+    "medium": 1
+  },
+  "objective_declaration": [
+    {
+      "name": "yield",
+      "direction": "maximize",
+      "weight": 0.6,
+      "unit": "%",
+      "measurement": "explicit synthetic response equation",
+      "tolerance": {
+        "absolute": 0.5,
+        "source": "illustrative acceptance protocol"
+      }
+    },
+    {
+      "name": "total_cost",
+      "direction": "minimize",
+      "weight": 0.4,
+      "unit": "CNY",
+      "measurement": "explicit prospective cost arithmetic",
+      "tolerance": {
+        "absolute": 1.0,
+        "source": "illustrative budget protocol"
+      }
+    }
+  ],
+  "parameter_domains": [
+    {
+      "name": "temperature",
+      "kind": "continuous",
+      "unit": "C",
+      "source": "illustrative equipment range rev1",
+      "locator": "synthetic table 1",
+      "levels": [
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0
+      ],
+      "raw": {
+        "name": "temperature",
+        "kind": "continuous",
+        "values": [
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "unit": "C",
+        "source": "illustrative equipment range rev1",
+        "locator": "synthetic table 1"
+      }
+    },
+    {
+      "name": "pH",
+      "kind": "discrete",
+      "unit": "1",
+      "source": "illustrative protocol domain rev2",
+      "locator": "synthetic table 2",
+      "levels": [
+        6.0,
+        7.0,
+        8.0
+      ],
+      "raw": {
+        "name": "pH",
+        "kind": "discrete",
+        "values": [
+          6,
+          7,
+          8
+        ],
+        "unit": "1",
+        "source": "illustrative protocol domain rev2",
+        "locator": "synthetic table 2"
+      }
+    }
+  ],
+  "baseline_comparisons": {
+    "baseline_parameters": {
+      "temperature": 60,
+      "pH": 6
+    },
+    "candidate_gate_status": "feasible",
+    "responses": {
+      "yield": {
+        "baseline": 112.8,
+        "candidate": 122.6,
+        "delta": 9.799999999999997,
+        "relative_delta": 0.08687943262411345,
+        "measurement_tolerance": {
+          "absolute": 0.5,
+          "source": "illustrative acceptance protocol"
+        },
+        "conclusion": "model/observed arithmetic only; no causal or experimental evidence claim"
+      },
+      "total_cost": {
+        "baseline": 55.2,
+        "candidate": 67.6,
+        "delta": 12.399999999999991,
+        "relative_delta": 0.22463768115942012,
+        "measurement_tolerance": {
+          "absolute": 1.0,
+          "source": "illustrative budget protocol"
+        },
+        "conclusion": "model/observed arithmetic only; no causal or experimental evidence claim"
+      }
+    }
+  },
+  "candidate_evaluations": [
+    {
+      "parameters": {
+        "temperature": 60,
+        "pH": 6
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 112.8,
+          "statistics": {
+            "value": 112.80000000000001,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 55.2,
+          "statistics": {
+            "value": 55.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(27.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 55.2,
+        "total_time_hours": 5.2,
+        "total_samples": 24.0,
+        "response.yield": 112.8,
+        "response.total_cost": 55.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(27.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.6) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 60,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 55.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.2,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 1,
+      "strategy": "baseline",
+      "id": "candidate-0001",
+      "objective_scores": {
+        "yield": 0.0,
+        "total_cost": 1.0
+      },
+      "weighted_score": 0.4,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 15
+    },
+    {
+      "parameters": {
+        "temperature": 60.0,
+        "pH": 6.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 112.8,
+          "statistics": {
+            "value": 112.80000000000001,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 55.2,
+          "statistics": {
+            "value": 55.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(27.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 55.2,
+        "total_time_hours": 5.2,
+        "total_samples": 24.0,
+        "response.yield": 112.8,
+        "response.total_cost": 55.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(27.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.6) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 60.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 55.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.2,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 2,
+      "strategy": "full_grid",
+      "id": "candidate-0002",
+      "objective_scores": {
+        "yield": 0.0,
+        "total_cost": 1.0
+      },
+      "weighted_score": 0.4,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 16
+    },
+    {
+      "parameters": {
+        "temperature": 60.0,
+        "pH": 7.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 113.2,
+          "statistics": {
+            "value": 113.20000000000002,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 55.4,
+          "statistics": {
+            "value": 55.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(27.7) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 55.4,
+        "total_time_hours": 5.2,
+        "total_samples": 24.0,
+        "response.yield": 113.2,
+        "response.total_cost": 55.4
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(27.7) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.6) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 60.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 55.4,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.2,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 3,
+      "strategy": "full_grid",
+      "id": "candidate-0003",
+      "objective_scores": {
+        "yield": 0.038461538461538984,
+        "total_cost": 0.9878048780487807
+      },
+      "weighted_score": 0.4181988743,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 14
+    },
+    {
+      "parameters": {
+        "temperature": 60.0,
+        "pH": 8.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 113.6,
+          "statistics": {
+            "value": 113.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 55.6,
+          "statistics": {
+            "value": 55.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(27.8) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 55.6,
+        "total_time_hours": 5.2,
+        "total_samples": 24.0,
+        "response.yield": 113.6,
+        "response.total_cost": 55.6
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(27.8) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.6) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 60.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 55.6,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.2,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 4,
+      "strategy": "full_grid",
+      "id": "candidate-0004",
+      "objective_scores": {
+        "yield": 0.07692307692307661,
+        "total_cost": 0.9756097560975611
+      },
+      "weighted_score": 0.4363977486,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 13
+    },
+    {
+      "parameters": {
+        "temperature": 70.0,
+        "pH": 6.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 117.0,
+          "statistics": {
+            "value": 117.0,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 59.2,
+          "statistics": {
+            "value": 59.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(29.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 59.2,
+        "total_time_hours": 5.4,
+        "total_samples": 24.0,
+        "response.yield": 117.0,
+        "response.total_cost": 59.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(29.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.7) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 70.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 59.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.4,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 5,
+      "strategy": "full_grid",
+      "id": "candidate-0005",
+      "objective_scores": {
+        "yield": 0.4038461538461539,
+        "total_cost": 0.7560975609756097
+      },
+      "weighted_score": 0.5447467167,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 12
+    },
+    {
+      "parameters": {
+        "temperature": 70.0,
+        "pH": 7.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 117.4,
+          "statistics": {
+            "value": 117.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 59.4,
+          "statistics": {
+            "value": 59.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(29.7) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 59.4,
+        "total_time_hours": 5.4,
+        "total_samples": 24.0,
+        "response.yield": 117.4,
+        "response.total_cost": 59.4
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(29.7) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.7) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 70.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 59.4,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.4,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 6,
+      "strategy": "full_grid",
+      "id": "candidate-0006",
+      "objective_scores": {
+        "yield": 0.4423076923076929,
+        "total_cost": 0.7439024390243903
+      },
+      "weighted_score": 0.562945591,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 11
+    },
+    {
+      "parameters": {
+        "temperature": 70.0,
+        "pH": 8.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 117.8,
+          "statistics": {
+            "value": 117.79999999999998,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 59.6,
+          "statistics": {
+            "value": 59.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(29.8) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 59.6,
+        "total_time_hours": 5.4,
+        "total_samples": 24.0,
+        "response.yield": 117.8,
+        "response.total_cost": 59.6
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(29.8) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.7) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 70.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 59.6,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.4,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 7,
+      "strategy": "full_grid",
+      "id": "candidate-0007",
+      "objective_scores": {
+        "yield": 0.4807692307692305,
+        "total_cost": 0.7317073170731707
+      },
+      "weighted_score": 0.5811444653,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 9
+    },
+    {
+      "parameters": {
+        "temperature": 80.0,
+        "pH": 6.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 120.0,
+          "statistics": {
+            "value": 120.0,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 63.2,
+          "statistics": {
+            "value": 63.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(31.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 63.2,
+        "total_time_hours": 5.6,
+        "total_samples": 24.0,
+        "response.yield": 120.0,
+        "response.total_cost": 63.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(31.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.8) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 80.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 63.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.6,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 8,
+      "strategy": "full_grid",
+      "id": "candidate-0008",
+      "objective_scores": {
+        "yield": 0.6923076923076922,
+        "total_cost": 0.5121951219512193
+      },
+      "weighted_score": 0.6202626642,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 6
+    },
+    {
+      "parameters": {
+        "temperature": 80.0,
+        "pH": 7.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 120.4,
+          "statistics": {
+            "value": 120.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 63.4,
+          "statistics": {
+            "value": 63.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(31.7) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 63.4,
+        "total_time_hours": 5.6,
+        "total_samples": 24.0,
+        "response.yield": 120.4,
+        "response.total_cost": 63.4
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(31.7) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.8) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 80.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 63.4,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.6,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 9,
+      "strategy": "full_grid",
+      "id": "candidate-0009",
+      "objective_scores": {
+        "yield": 0.7307692307692312,
+        "total_cost": 0.5
+      },
+      "weighted_score": 0.6384615385,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 4
+    },
+    {
+      "parameters": {
+        "temperature": 80.0,
+        "pH": 8.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 120.8,
+          "statistics": {
+            "value": 120.79999999999998,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 63.6,
+          "statistics": {
+            "value": 63.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(31.8) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 63.6,
+        "total_time_hours": 5.6,
+        "total_samples": 24.0,
+        "response.yield": 120.8,
+        "response.total_cost": 63.6
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(31.8) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.8) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 80.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 63.6,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.6,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 10,
+      "strategy": "full_grid",
+      "id": "candidate-0010",
+      "objective_scores": {
+        "yield": 0.7692307692307688,
+        "total_cost": 0.4878048780487803
+      },
+      "weighted_score": 0.6566604128,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 2
+    },
+    {
+      "parameters": {
+        "temperature": 90.0,
+        "pH": 6.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 121.8,
+          "statistics": {
+            "value": 121.80000000000001,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 67.2,
+          "statistics": {
+            "value": 67.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(33.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 67.2,
+        "total_time_hours": 5.8,
+        "total_samples": 24.0,
+        "response.yield": 121.8,
+        "response.total_cost": 67.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(33.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.9) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 90.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 67.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.8,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 11,
+      "strategy": "full_grid",
+      "id": "candidate-0011",
+      "objective_scores": {
+        "yield": 0.8653846153846149,
+        "total_cost": 0.2682926829268289
+      },
+      "weighted_score": 0.6265478424,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 5
+    },
+    {
+      "parameters": {
+        "temperature": 90.0,
+        "pH": 7.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 122.2,
+          "statistics": {
+            "value": 122.20000000000002,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 67.4,
+          "statistics": {
+            "value": 67.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(33.7) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 67.4,
+        "total_time_hours": 5.8,
+        "total_samples": 24.0,
+        "response.yield": 122.2,
+        "response.total_cost": 67.4
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(33.7) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.9) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 90.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 67.4,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.8,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 12,
+      "strategy": "full_grid",
+      "id": "candidate-0012",
+      "objective_scores": {
+        "yield": 0.9038461538461539,
+        "total_cost": 0.2560975609756092
+      },
+      "weighted_score": 0.6447467167,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 3
+    },
+    {
+      "parameters": {
+        "temperature": 90.0,
+        "pH": 8.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 122.6,
+          "statistics": {
+            "value": 122.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 67.6,
+          "statistics": {
+            "value": 67.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(33.8) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 67.6,
+        "total_time_hours": 5.8,
+        "total_samples": 24.0,
+        "response.yield": 122.6,
+        "response.total_cost": 67.6
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(33.8) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(2.9) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 90.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 67.6,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 5.8,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 13,
+      "strategy": "full_grid",
+      "id": "candidate-0013",
+      "objective_scores": {
+        "yield": 0.9423076923076915,
+        "total_cost": 0.24390243902439038
+      },
+      "weighted_score": 0.662945591,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 1
+    },
+    {
+      "parameters": {
+        "temperature": 100.0,
+        "pH": 6.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 122.4,
+          "statistics": {
+            "value": 122.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 71.2,
+          "statistics": {
+            "value": 71.2,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(35.6) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 71.2,
+        "total_time_hours": 6.0,
+        "total_samples": 24.0,
+        "response.yield": 122.4,
+        "response.total_cost": 71.2
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(35.6) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(3.0) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 100.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 71.2,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 6.0,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 14,
+      "strategy": "full_grid",
+      "id": "candidate-0014",
+      "objective_scores": {
+        "yield": 0.9230769230769234,
+        "total_cost": 0.02439024390243852
+      },
+      "weighted_score": 0.5636022514,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 10
+    },
+    {
+      "parameters": {
+        "temperature": 100.0,
+        "pH": 7.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 122.8,
+          "statistics": {
+            "value": 122.80000000000001,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 71.4,
+          "statistics": {
+            "value": 71.4,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(35.7) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 71.4,
+        "total_time_hours": 6.0,
+        "total_samples": 24.0,
+        "response.yield": 122.8,
+        "response.total_cost": 71.4
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(35.7) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(3.0) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 100.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 71.4,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 6.0,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 15,
+      "strategy": "full_grid",
+      "id": "candidate-0015",
+      "objective_scores": {
+        "yield": 0.961538461538461,
+        "total_cost": 0.012195121951218826
+      },
+      "weighted_score": 0.5818011257,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 8
+    },
+    {
+      "parameters": {
+        "temperature": 100.0,
+        "pH": 8.0
+      },
+      "responses": {
+        "yield": {
+          "kind": "model_predicted",
+          "value": 123.2,
+          "statistics": {
+            "value": 123.19999999999999,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic calibration function; not measured evidence",
+          "locator": null,
+          "model_sd": null,
+          "limit": "not an experimentally validated response"
+        },
+        "total_cost": {
+          "kind": "deterministic_cost_model",
+          "value": 71.6,
+          "statistics": {
+            "value": 71.6,
+            "n_independent": 0
+          },
+          "source": "explicit synthetic prospective price formula",
+          "locator": null,
+          "formula": "per_point(35.8) * independent_replicates(2)",
+          "limit": "resource arithmetic prediction, not a completed experimental invoice"
+        }
+      },
+      "metrics": {
+        "total_cost": 71.6,
+        "total_time_hours": 6.0,
+        "total_samples": 24.0,
+        "response.yield": 123.2,
+        "response.total_cost": 71.6
+      },
+      "metric_formulas": {
+        "total_cost_formula": "per_evaluation(35.8) * independent_replicates(2)",
+        "total_time_hours_formula": "per_evaluation(3.0) * independent_replicates(2)",
+        "total_samples_formula": "per_evaluation(12.0) * independent_replicates(2)"
+      },
+      "gate": {
+        "checks": [
+          {
+            "constraint_id": "T-limit",
+            "metric": "parameter.temperature",
+            "actual_value": 100.0,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "C",
+            "source": "illustrative equipment manual",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "cost-limit",
+            "metric": "total_cost",
+            "actual_value": 71.6,
+            "operator": "<=",
+            "required_value": 100,
+            "unit": "CNY",
+            "source": "illustrative prospective budget contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "time-limit",
+            "metric": "total_time_hours",
+            "actual_value": 6.0,
+            "operator": "<=",
+            "required_value": 20,
+            "unit": null,
+            "source": "illustrative prospective booking contract",
+            "status": "pass",
+            "constraint_violation": 0.0
+          },
+          {
+            "constraint_id": "sample-limit",
+            "metric": "total_samples",
+            "actual_value": 24.0,
+            "operator": "<=",
+            "required_value": 24,
+            "unit": null,
+            "source": "illustrative sample allocation",
+            "status": "pass",
+            "constraint_violation": 0.0
+          }
+        ],
+        "status": "feasible",
+        "normalized_cv": 0.0,
+        "formula": "sum(max(0, violation)) / max(1, number_of_constraints); unknown is never CV=0"
+      },
+      "unknown_objective_values": [],
+      "selection_status": "eligible",
+      "response_basis": [
+        "declared explicit model only"
+      ],
+      "evaluation_index": 16,
+      "strategy": "full_grid",
+      "id": "candidate-0016",
+      "objective_scores": {
+        "yield": 1.0,
+        "total_cost": 0.0
+      },
+      "weighted_score": 0.6,
+      "scoring_formula": "sum(normalised_weight * minmax_score) over feasible complete-response candidates only",
+      "rank": 7
+    }
+  ],
+  "search_trace": [
+    {
+      "evaluation_index": 1,
+      "candidate_id": "candidate-0001",
+      "strategy": "baseline",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.0,
+        "total_cost": 1.0
+      },
+      "weighted_score": 0.4
+    },
+    {
+      "evaluation_index": 2,
+      "candidate_id": "candidate-0002",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.0,
+        "total_cost": 1.0
+      },
+      "weighted_score": 0.4
+    },
+    {
+      "evaluation_index": 3,
+      "candidate_id": "candidate-0003",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.038461538461538984,
+        "total_cost": 0.9878048780487807
+      },
+      "weighted_score": 0.4181988743
+    },
+    {
+      "evaluation_index": 4,
+      "candidate_id": "candidate-0004",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.07692307692307661,
+        "total_cost": 0.9756097560975611
+      },
+      "weighted_score": 0.4363977486
+    },
+    {
+      "evaluation_index": 5,
+      "candidate_id": "candidate-0005",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.4038461538461539,
+        "total_cost": 0.7560975609756097
+      },
+      "weighted_score": 0.5447467167
+    },
+    {
+      "evaluation_index": 6,
+      "candidate_id": "candidate-0006",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.4423076923076929,
+        "total_cost": 0.7439024390243903
+      },
+      "weighted_score": 0.562945591
+    },
+    {
+      "evaluation_index": 7,
+      "candidate_id": "candidate-0007",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.4807692307692305,
+        "total_cost": 0.7317073170731707
+      },
+      "weighted_score": 0.5811444653
+    },
+    {
+      "evaluation_index": 8,
+      "candidate_id": "candidate-0008",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.6923076923076922,
+        "total_cost": 0.5121951219512193
+      },
+      "weighted_score": 0.6202626642
+    },
+    {
+      "evaluation_index": 9,
+      "candidate_id": "candidate-0009",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.7307692307692312,
+        "total_cost": 0.5
+      },
+      "weighted_score": 0.6384615385
+    },
+    {
+      "evaluation_index": 10,
+      "candidate_id": "candidate-0010",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.7692307692307688,
+        "total_cost": 0.4878048780487803
+      },
+      "weighted_score": 0.6566604128
+    },
+    {
+      "evaluation_index": 11,
+      "candidate_id": "candidate-0011",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.8653846153846149,
+        "total_cost": 0.2682926829268289
+      },
+      "weighted_score": 0.6265478424
+    },
+    {
+      "evaluation_index": 12,
+      "candidate_id": "candidate-0012",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.9038461538461539,
+        "total_cost": 0.2560975609756092
+      },
+      "weighted_score": 0.6447467167
+    },
+    {
+      "evaluation_index": 13,
+      "candidate_id": "candidate-0013",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.9423076923076915,
+        "total_cost": 0.24390243902439038
+      },
+      "weighted_score": 0.662945591
+    },
+    {
+      "evaluation_index": 14,
+      "candidate_id": "candidate-0014",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.9230769230769234,
+        "total_cost": 0.02439024390243852
+      },
+      "weighted_score": 0.5636022514
+    },
+    {
+      "evaluation_index": 15,
+      "candidate_id": "candidate-0015",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 0.961538461538461,
+        "total_cost": 0.012195121951218826
+      },
+      "weighted_score": 0.5818011257
+    },
+    {
+      "evaluation_index": 16,
+      "candidate_id": "candidate-0016",
+      "strategy": "full_grid",
+      "gate_status": "feasible",
+      "objective_scores": {
+        "yield": 1.0,
+        "total_cost": 0.0
+      },
+      "weighted_score": 0.6
+    }
+  ],
+  "search_record": {
+    "full_grid_size": 15,
+    "evaluated": 16,
+    "max_evaluations": 16,
+    "seed": 42,
+    "lhs_initial_fraction": 0.5625,
+    "initial_method": "baseline if supplied + bounded grid prefix when small + seeded stratified LHS",
+    "local_method": "single-variable coordinate neighbours of the current eligible candidate",
+    "stop_rules": {
+      "budget_exhausted": true,
+      "patience_after_rounds": 2,
+      "improvement_tolerance": 0.001,
+      "exhausted_when_all_coordinate_points_seen": true
+    },
+    "actual_stop_reason": "evaluation budget exhausted",
+    "seed_explicitly_declared": true,
+    "budget_detail": "counts model/known-data evaluations only; experimental costs are separately gated",
+    "local_screen_paths": 1
+  },
+  "weight_sensitivity": {
+    "method": "one_at_a_time full re-ranking, each weight multiplied by 0.8 and 1.2 then renormalised",
+    "scenarios": [
+      {
+        "changed_objective": "yield",
+        "factor": 0.8,
+        "winner": {
+          "temperature": 80.0,
+          "pH": 8.0
+        },
+        "winner_changed": true,
+        "method": "same objective min-max scaling and all feasible candidates re-ranked"
+      },
+      {
+        "changed_objective": "yield",
+        "factor": 1.2,
+        "winner": {
+          "temperature": 90.0,
+          "pH": 8.0
+        },
+        "winner_changed": false,
+        "method": "same objective min-max scaling and all feasible candidates re-ranked"
+      },
+      {
+        "changed_objective": "total_cost",
+        "factor": 0.8,
+        "winner": {
+          "temperature": 90.0,
+          "pH": 8.0
+        },
+        "winner_changed": false,
+        "method": "same objective min-max scaling and all feasible candidates re-ranked"
+      },
+      {
+        "changed_objective": "total_cost",
+        "factor": 1.2,
+        "winner": {
+          "temperature": 80.0,
+          "pH": 8.0
+        },
+        "winner_changed": true,
+        "method": "same objective min-max scaling and all feasible candidates re-ranked"
+      }
+    ],
+    "stable_winner": false
+  },
+  "parameter_sensitivity": {
+    "method": "finite-grid Morris elementary effects",
+    "primary_objective": "yield",
+    "results": [
+      {
+        "parameter": "temperature",
+        "delta_levels": [
+          60.0,
+          80.0,
+          100.0
+        ],
+        "elementary_effects": [
+          0.2400000000000002,
+          0.36000000000000015,
+          0.12000000000000029
+        ],
+        "mu": 0.2400000000000002,
+        "mu_star": 0.2400000000000002,
+        "sigma": 0.11999999999999994,
+        "n_elementary_effects": 3,
+        "formula": "EE=(f(x_i+delta)-f(x_i))/delta; mu=mean(EE), mu_star=mean(|EE|), sigma=sample_sd(EE)",
+        "points": [
+          {
+            "value": 60.0,
+            "response": 113.6,
+            "gate_status": "feasible"
+          },
+          {
+            "value": 80.0,
+            "response": 120.8,
+            "gate_status": "feasible"
+          },
+          {
+            "value": 100.0,
+            "response": 123.2,
+            "gate_status": "feasible"
+          }
+        ],
+        "limit": "small finite-grid local screen; sigma with few paths is not an interaction significance test"
+      },
+      {
+        "parameter": "pH",
+        "delta_levels": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "elementary_effects": [
+          0.3999999999999986,
+          0.4000000000000057,
+          0.3999999999999915
+        ],
+        "mu": 0.3999999999999986,
+        "mu_star": 0.3999999999999986,
+        "sigma": 7.105427357601002e-15,
+        "n_elementary_effects": 3,
+        "formula": "EE=(f(x_i+delta)-f(x_i))/delta; mu=mean(EE), mu_star=mean(|EE|), sigma=sample_sd(EE)",
+        "points": [
+          {
+            "value": 6.0,
+            "response": 121.8,
+            "gate_status": "feasible"
+          },
+          {
+            "value": 7.0,
+            "response": 122.2,
+            "gate_status": "feasible"
+          },
+          {
+            "value": 8.0,
+            "response": 122.6,
+            "gate_status": "feasible"
+          }
+        ],
+        "limit": "small finite-grid local screen; sigma with few paths is not an interaction significance test"
+      }
+    ],
+    "reference": "https://github.com/SALib/SALib/blob/main/src/SALib/analyze/morris.py"
+  },
+  "source_and_evidence": [
+    {
+      "source": "illustrative equipment range rev1",
+      "locator": "synthetic table 1",
+      "parameter": "temperature"
+    },
+    {
+      "source": "illustrative protocol domain rev2",
+      "locator": "synthetic table 2",
+      "parameter": "pH"
+    },
+    {
+      "source": "explicit synthetic calibration function; not measured evidence",
+      "locator": null,
+      "model": "yield"
+    }
+  ],
+  "limits": [
+    "Predicted responses are not fabricated wet measurements. Real validation must use source units, approved ranges, and independent repeats.",
+    "max-min scaling uses the evaluated feasible pool, so ranking is not a universal clinical/physical optimum.",
+    "Morris screens are local to the selected point and finite grid, not global causal sensitivity.",
+    "Unmatched observations, units or constraints are kept unknown and cannot silently switch to predictions."
+  ],
+  "reproducibility": {
+    "engine": "scripts/bounded_optimize.py",
+    "seed": 42,
+    "domain_sha256": "821b9fda17b9bd0c00261ee266394c4e94f9c9c12eef0b494dc2c42ececc7c02",
+    "python": "3.9+ standard library",
+    "rerun": "python scripts/bounded_optimize.py --spec SPEC.json --case CASE.json --out OUTPUT_DIR"
+  },
+  "reference_methods": [
+    {
+      "name": "pymoo feasibility-first",
+      "source": "https://pymoo.org/constraints/index.html",
+      "implemented_here": "complete feasible candidates rank by weighted objective; violated candidates never promoted"
+    },
+    {
+      "name": "SciPy QMC LatinHypercube",
+      "source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html",
+      "implemented_here": "seeded stratification across finite domains, without numpy dependency; continuous random LHS requires a declared finite grid"
+    },
+    {
+      "name": "SALib Morris elementary effects",
+      "source": "https://github.com/SALib/SALib/blob/main/src/SALib/analyze/morris.py",
+      "implemented_here": "mu/mu_star/sigma of explicit local finite-grid elementary effects"
+    }
+  ],
+  "experiment_plan": {
+    "objective_declaration": [
+      {
+        "name": "yield",
+        "direction": "maximize",
+        "weight": 0.6,
+        "unit": "%",
+        "measurement": "explicit synthetic response equation",
+        "tolerance": {
+          "absolute": 0.5,
+          "source": "illustrative acceptance protocol"
+        }
+      },
+      {
+        "name": "total_cost",
+        "direction": "minimize",
+        "weight": 0.4,
+        "unit": "CNY",
+        "measurement": "explicit prospective cost arithmetic",
+        "tolerance": {
+          "absolute": 1.0,
+          "source": "illustrative budget protocol"
+        }
+      }
+    ],
+    "baseline": {
+      "temperature": 60,
+      "pH": 6
+    },
+    "variable_domains": [
+      {
+        "name": "temperature",
+        "levels": [
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "unit": "C"
+      },
+      {
+        "name": "pH",
+        "levels": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "unit": "1"
+      }
+    ],
+    "search_and_budget": {
+      "full_grid_size": 15,
+      "evaluated": 16,
+      "max_evaluations": 16,
+      "seed": 42,
+      "lhs_initial_fraction": 0.5625,
+      "initial_method": "baseline if supplied + bounded grid prefix when small + seeded stratified LHS",
+      "local_method": "single-variable coordinate neighbours of the current eligible candidate",
+      "stop_rules": {
+        "budget_exhausted": true,
+        "patience_after_rounds": 2,
+        "improvement_tolerance": 0.001,
+        "exhausted_when_all_coordinate_points_seen": true
+      },
+      "actual_stop_reason": "evaluation budget exhausted",
+      "seed_explicitly_declared": true,
+      "budget_detail": "counts model/known-data evaluations only; experimental costs are separately gated",
+      "local_screen_paths": 1
+    },
+    "stopping_rule": {
+      "budget_exhausted": true,
+      "patience_after_rounds": 2,
+      "improvement_tolerance": 0.001,
+      "exhausted_when_all_coordinate_points_seen": true
+    },
+    "validation": "recommended points require source-grounded approval and independent validation",
+    "hypothesis": "synthetic illustration: temperature and pH affect the declared yield response",
+    "controls": {
+      "type": "matched_baseline",
+      "parameters": {
+        "temperature": 60,
+        "pH": 6
+      },
+      "source": "illustrative baseline"
+    },
+    "steps": [
+      "confirm equipment and material approvals",
+      "randomise the declared independent runs",
+      "measure responses with the declared method",
+      "apply the predeclared acceptance rule"
+    ],
+    "resources": null,
+    "readout_and_acceptance": [
+      {
+        "objective": "yield",
+        "direction": "maximize",
+        "measurement": "explicit synthetic response equation",
+        "tolerance": {
+          "absolute": 0.5,
+          "source": "illustrative acceptance protocol"
+        }
+      },
+      {
+        "objective": "total_cost",
+        "direction": "minimize",
+        "measurement": "explicit prospective cost arithmetic",
+        "tolerance": {
+          "absolute": 1.0,
+          "source": "illustrative budget protocol"
+        }
+      }
+    ]
+  },
+  "evidence_and_risks": {
+    "sources": [
+      {
+        "source": "illustrative equipment range rev1",
+        "locator": "synthetic table 1",
+        "parameter": "temperature"
+      },
+      {
+        "source": "illustrative protocol domain rev2",
+        "locator": "synthetic table 2",
+        "parameter": "pH"
+      },
+      {
+        "source": "explicit synthetic calibration function; not measured evidence",
+        "locator": null,
+        "model": "yield"
+      }
+    ],
+    "baseline_comparisons": {
+      "baseline_parameters": {
+        "temperature": 60,
+        "pH": 6
+      },
+      "candidate_gate_status": "feasible",
+      "responses": {
+        "yield": {
+          "baseline": 112.8,
+          "candidate": 122.6,
+          "delta": 9.799999999999997,
+          "relative_delta": 0.08687943262411345,
+          "measurement_tolerance": {
+            "absolute": 0.5,
+            "source": "illustrative acceptance protocol"
+          },
+          "conclusion": "model/observed arithmetic only; no causal or experimental evidence claim"
+        },
+        "total_cost": {
+          "baseline": 55.2,
+          "candidate": 67.6,
+          "delta": 12.399999999999991,
+          "relative_delta": 0.22463768115942012,
+          "measurement_tolerance": {
+            "absolute": 1.0,
+            "source": "illustrative budget protocol"
+          },
+          "conclusion": "model/observed arithmetic only; no causal or experimental evidence claim"
+        }
+      }
+    },
+    "response_tolerances": [
+      {
+        "name": "yield",
+        "measurement": "explicit synthetic response equation",
+        "tolerance": {
+          "absolute": 0.5,
+          "source": "illustrative acceptance protocol"
+        }
+      },
+      {
+        "name": "total_cost",
+        "measurement": "explicit prospective cost arithmetic",
+        "tolerance": {
+          "absolute": 1.0,
+          "source": "illustrative budget protocol"
+        }
+      }
+    ],
+    "feasible_candidate_constraints": [
+      {
+        "constraint_id": "T-limit",
+        "metric": "parameter.temperature",
+        "actual_value": 90.0,
+        "operator": "<=",
+        "required_value": 100,
+        "unit": "C",
+        "source": "illustrative equipment manual",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "cost-limit",
+        "metric": "total_cost",
+        "actual_value": 67.6,
+        "operator": "<=",
+        "required_value": 100,
+        "unit": "CNY",
+        "source": "illustrative prospective budget contract",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "time-limit",
+        "metric": "total_time_hours",
+        "actual_value": 5.8,
+        "operator": "<=",
+        "required_value": 20,
+        "unit": null,
+        "source": "illustrative prospective booking contract",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "sample-limit",
+        "metric": "total_samples",
+        "actual_value": 24.0,
+        "operator": "<=",
+        "required_value": 24,
+        "unit": null,
+        "source": "illustrative sample allocation",
+        "status": "pass",
+        "constraint_violation": 0.0
+      }
+    ],
+    "sensitivity": {
+      "method": "finite-grid Morris elementary effects",
+      "primary_objective": "yield",
+      "results": [
+        {
+          "parameter": "temperature",
+          "delta_levels": [
+            60.0,
+            80.0,
+            100.0
+          ],
+          "elementary_effects": [
+            0.2400000000000002,
+            0.36000000000000015,
+            0.12000000000000029
+          ],
+          "mu": 0.2400000000000002,
+          "mu_star": 0.2400000000000002,
+          "sigma": 0.11999999999999994,
+          "n_elementary_effects": 3,
+          "formula": "EE=(f(x_i+delta)-f(x_i))/delta; mu=mean(EE), mu_star=mean(|EE|), sigma=sample_sd(EE)",
+          "points": [
+            {
+              "value": 60.0,
+              "response": 113.6,
+              "gate_status": "feasible"
+            },
+            {
+              "value": 80.0,
+              "response": 120.8,
+              "gate_status": "feasible"
+            },
+            {
+              "value": 100.0,
+              "response": 123.2,
+              "gate_status": "feasible"
+            }
+          ],
+          "limit": "small finite-grid local screen; sigma with few paths is not an interaction significance test"
+        },
+        {
+          "parameter": "pH",
+          "delta_levels": [
+            6.0,
+            7.0,
+            8.0
+          ],
+          "elementary_effects": [
+            0.3999999999999986,
+            0.4000000000000057,
+            0.3999999999999915
+          ],
+          "mu": 0.3999999999999986,
+          "mu_star": 0.3999999999999986,
+          "sigma": 7.105427357601002e-15,
+          "n_elementary_effects": 3,
+          "formula": "EE=(f(x_i+delta)-f(x_i))/delta; mu=mean(EE), mu_star=mean(|EE|), sigma=sample_sd(EE)",
+          "points": [
+            {
+              "value": 6.0,
+              "response": 121.8,
+              "gate_status": "feasible"
+            },
+            {
+              "value": 7.0,
+              "response": 122.2,
+              "gate_status": "feasible"
+            },
+            {
+              "value": 8.0,
+              "response": 122.6,
+              "gate_status": "feasible"
+            }
+          ],
+          "limit": "small finite-grid local screen; sigma with few paths is not an interaction significance test"
+        }
+      ],
+      "reference": "https://github.com/SALib/SALib/blob/main/src/SALib/analyze/morris.py"
+    }
+  },
+  "sources": [
+    {
+      "source": "illustrative equipment range rev1",
+      "locator": "synthetic table 1",
+      "parameter": "temperature"
+    },
+    {
+      "source": "illustrative protocol domain rev2",
+      "locator": "synthetic table 2",
+      "parameter": "pH"
+    },
+    {
+      "source": "explicit synthetic calibration function; not measured evidence",
+      "locator": null,
+      "model": "yield"
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "optimization.response_model_only",
+      "source": "finite evaluated pool; candidate rank may change with new domain levels",
+      "passed_constraints_only": [
+        {
+          "constraint_id": "T-limit",
+          "metric": "parameter.temperature",
+          "actual_value": 90.0,
+          "operator": "<=",
+          "required_value": 100,
+          "unit": "C",
+          "source": "illustrative equipment manual",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "cost-limit",
+          "metric": "total_cost",
+          "actual_value": 67.6,
+          "operator": "<=",
+          "required_value": 100,
+          "unit": "CNY",
+          "source": "illustrative prospective budget contract",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "time-limit",
+          "metric": "total_time_hours",
+          "actual_value": 5.8,
+          "operator": "<=",
+          "required_value": 20,
+          "unit": null,
+          "source": "illustrative prospective booking contract",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "sample-limit",
+          "metric": "total_samples",
+          "actual_value": 24.0,
+          "operator": "<=",
+          "required_value": 24,
+          "unit": null,
+          "source": "illustrative sample allocation",
+          "status": "pass",
+          "constraint_violation": 0.0
+        }
+      ]
+    },
+    {
+      "kind": "optimization.validation_required",
+      "source": "finite evaluated pool; candidate rank may change with new domain levels",
+      "passed_constraints_only": [
+        {
+          "constraint_id": "T-limit",
+          "metric": "parameter.temperature",
+          "actual_value": 90.0,
+          "operator": "<=",
+          "required_value": 100,
+          "unit": "C",
+          "source": "illustrative equipment manual",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "cost-limit",
+          "metric": "total_cost",
+          "actual_value": 67.6,
+          "operator": "<=",
+          "required_value": 100,
+          "unit": "CNY",
+          "source": "illustrative prospective budget contract",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "time-limit",
+          "metric": "total_time_hours",
+          "actual_value": 5.8,
+          "operator": "<=",
+          "required_value": 20,
+          "unit": null,
+          "source": "illustrative prospective booking contract",
+          "status": "pass",
+          "constraint_violation": 0.0
+        },
+        {
+          "constraint_id": "sample-limit",
+          "metric": "total_samples",
+          "actual_value": 24.0,
+          "operator": "<=",
+          "required_value": 24,
+          "unit": null,
+          "source": "illustrative sample allocation",
+          "status": "pass",
+          "constraint_violation": 0.0
+        }
+      ]
+    }
+  ],
+  "confirmation_items": [
+    {
+      "item_id": "safety-approval",
+      "category": "safety",
+      "item": "expert approval required before any real execution",
+      "status": "pending",
+      "source": "illustrative approval form",
+      "locator": null,
+      "basis": "explicitly declared in the case"
+    },
+    {
+      "item_id": "equipment-booking",
+      "category": "equipment",
+      "item": "confirm equipment availability and calibration status",
+      "status": "pending",
+      "source": "illustrative booking contract",
+      "locator": null,
+      "basis": "explicitly declared in the case"
+    }
+  ],
+  "recommended_parameters": {
+    "temperature": 90.0,
+    "pH": 8.0
+  },
+  "recommendation": {
+    "candidate_id": "candidate-0013",
+    "parameters": {
+      "temperature": 90.0,
+      "pH": 8.0
+    },
+    "candidate_evaluation_id": "candidate-0013",
+    "selected_candidate": {
+      "temperature": 90.0,
+      "pH": 8.0
+    },
+    "predicted_or_observed_responses": {
+      "yield": {
+        "kind": "model_predicted",
+        "value": 122.6,
+        "statistics": {
+          "value": 122.6,
+          "n_independent": 0
+        },
+        "source": "explicit synthetic calibration function; not measured evidence",
+        "locator": null,
+        "model_sd": null,
+        "limit": "not an experimentally validated response"
+      },
+      "total_cost": {
+        "kind": "deterministic_cost_model",
+        "value": 67.6,
+        "statistics": {
+          "value": 67.6,
+          "n_independent": 0
+        },
+        "source": "explicit synthetic prospective price formula",
+        "locator": null,
+        "formula": "per_point(33.8) * independent_replicates(2)",
+        "limit": "resource arithmetic prediction, not a completed experimental invoice"
+      }
+    },
+    "cost_and_resource_metrics": {
+      "total_cost": 67.6,
+      "total_time_hours": 5.8,
+      "total_samples": 24.0,
+      "response.yield": 122.6,
+      "response.total_cost": 67.6
+    },
+    "constraint_results": [
+      {
+        "constraint_id": "T-limit",
+        "metric": "parameter.temperature",
+        "actual_value": 90.0,
+        "operator": "<=",
+        "required_value": 100,
+        "unit": "C",
+        "source": "illustrative equipment manual",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "cost-limit",
+        "metric": "total_cost",
+        "actual_value": 67.6,
+        "operator": "<=",
+        "required_value": 100,
+        "unit": "CNY",
+        "source": "illustrative prospective budget contract",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "time-limit",
+        "metric": "total_time_hours",
+        "actual_value": 5.8,
+        "operator": "<=",
+        "required_value": 20,
+        "unit": null,
+        "source": "illustrative prospective booking contract",
+        "status": "pass",
+        "constraint_violation": 0.0
+      },
+      {
+        "constraint_id": "sample-limit",
+        "metric": "total_samples",
+        "actual_value": 24.0,
+        "operator": "<=",
+        "required_value": 24,
+        "unit": null,
+        "source": "illustrative sample allocation",
+        "status": "pass",
+        "constraint_violation": 0.0
+      }
+    ],
+    "weighted_score": 0.662945591,
+    "basis": "feasible best candidate under supplied objectives and pool",
+    "pending_validation": true,
+    "replicate_and_acceptance_plan": {
+      "independent_replicates": 2,
+      "do_not_call_technical_repeats_independent": true,
+      "report": [
+        "mean",
+        "sample_sd",
+        "standard_error",
+        "mean_ci95",
+        "source_data_rows"
+      ],
+      "acceptance": "predeclare objective tolerance and hard constraints; do not substitute model uncertainty for experimental uncertainty"
+    }
+  },
+  "case_id": "illustrative-bounded-optimization"
+}

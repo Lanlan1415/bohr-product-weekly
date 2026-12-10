@@ -1,0 +1,5 @@
+{
+  "case_id": "synthetic-locator-v2-demo",
+  "output_contract": ["case_id", "claims", "evidence_cards", "result_state", "sources", "custom_note"],
+  "custom_note": "Synthetic example only; not an official case or prepared answer."
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "library-filecare/v3",
+  "source_mode": "read_only",
+  "executed_moves": 0,
+  "plan": [
+    {
+      "operation_id": "op-48e2551ddf1ae1e0",
+      "source": "metadata.json",
+      "recommended_path": "protocols/buffer/metadata.json",
+      "action": "review_move",
+      "executed": false,
+      "source_sha256": "1e9b7c2058e4d651febb624536bf9b0b84778bbd966346c8eead2fd73405c473",
+      "name_basis": "original stem fallback; metadata insufficient",
+      "folder_evidence": [
+        "缓冲液",
+        "Tris"
+      ],
+      "requires_human_approval": true,
+      "preconditions": [
+        "approve the plan",
+        "verify source_sha256 before applying",
+        "verify recommended_path does not exist"
+      ],
+      "rollback": "if later applied, move recommended_path back to source after hash verification",
+      "rollback_sha256": "1e9b7c2058e4d651febb624536bf9b0b84778bbd966346c8eead2fd73405c473"
+    },
+    {
+      "operation_id": "op-ef44cc812b010a13",
+      "source": "protocol-copy.txt",
+      "recommended_path": "protocols/buffer/Tris-缓冲液配制.txt",
+      "action": "review_move",
+      "executed": false,
+      "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+      "name_basis": "declared title only; missing fields not invented",
+      "folder_evidence": [
+        "缓冲液",
+        "Tris"
+      ],
+      "requires_human_approval": true,
+      "preconditions": [
+        "approve the plan",
+        "verify source_sha256 before applying",
+        "verify recommended_path does not exist"
+      ],
+      "rollback": "if later applied, move recommended_path back to source after hash verification",
+      "rollback_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b"
+    },
+    {
+      "operation_id": "op-311ff58607833d3e",
+      "source": "protocol.txt",
+      "recommended_path": "protocols/buffer/Example-Researcher-2024-Tris-缓冲液配制.txt",
+      "action": "review_move",
+      "executed": false,
+      "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+      "name_basis": "declared author-year-title metadata",
+      "folder_evidence": [
+        "缓冲液",
+        "Tris"
+      ],
+      "requires_human_approval": true,
+      "preconditions": [
+        "approve the plan",
+        "verify source_sha256 before applying",
+        "verify recommended_path does not exist"
+      ],
+      "rollback": "if later applied, move recommended_path back to source after hash verification",
+      "rollback_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b"
+    }
+  ],
+  "log": [
+    {
+      "operation_id": "op-48e2551ddf1ae1e0",
+      "action": "review_move",
+      "source": "metadata.json",
+      "target": "protocols/buffer/metadata.json",
+      "executed": false,
+      "reason": "original stem fallback; metadata insufficient",
+      "evidence": {
+        "source_sha256": "1e9b7c2058e4d651febb624536bf9b0b84778bbd966346c8eead2fd73405c473",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    },
+    {
+      "operation_id": "op-ef44cc812b010a13",
+      "action": "review_move",
+      "source": "protocol-copy.txt",
+      "target": "protocols/buffer/Tris-缓冲液配制.txt",
+      "executed": false,
+      "reason": "declared title only; missing fields not invented",
+      "evidence": {
+        "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    },
+    {
+      "operation_id": "op-311ff58607833d3e",
+      "action": "review_move",
+      "source": "protocol.txt",
+      "target": "protocols/buffer/Example-Researcher-2024-Tris-缓冲液配制.txt",
+      "executed": false,
+      "reason": "declared author-year-title metadata",
+      "evidence": {
+        "source_sha256": "fd1410779593e8db2fbb8abea9a77772d30834e415aa6511fcab89e2b391b73b",
+        "folder_cues": [
+          "缓冲液",
+          "Tris"
+        ]
+      },
+      "result": "planned_not_executed"
+    }
+  ]
+}
