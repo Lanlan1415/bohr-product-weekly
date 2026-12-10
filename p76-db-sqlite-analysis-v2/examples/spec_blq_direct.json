@@ -1,0 +1,14 @@
+{
+  "case_id": "example-blq-source-scan",
+  "example_only": true,
+  "grain": ["name"],
+  "sql": "SELECT e.name AS name, COUNT(m.id) AS n, AVG(m.value) AS mean_value FROM experiments e JOIN measurements m ON e.id=m.experiment_id GROUP BY e.name ORDER BY e.name",
+  "data_dictionary": {
+    "experiments.name": {"description": "experimental arm", "semantic": "categorical"},
+    "measurements.value": {"description": "response; may contain BLQ text", "unit": "AU", "semantic": "numeric"},
+    "n": {"description": "measurement count", "semantic": "count"},
+    "mean_value": {"description": "arithmetic mean response", "unit": "AU", "semantic": "numeric"}
+  },
+  "allowed_joins": [{"left": "experiments.id", "right": "measurements.experiment_id"}],
+  "expected_row_count": 2
+}
