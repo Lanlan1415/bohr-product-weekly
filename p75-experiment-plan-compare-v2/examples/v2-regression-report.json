@@ -1,0 +1,124 @@
+{
+  "suite": "v2-score-impact-regressions/v1",
+  "engine_schema": "experiment-plan-compare/v1",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "v2 keeps clean baseline and original ranking/scores",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 keeps all 15 evidence cells located",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "score interpretation is explicit, not a probability",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit invalid scale refused: reversed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit invalid scale refused: equal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit invalid scale refused: wrong type",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit invalid scale refused: nan endpoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit invalid scale refused: three values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "incomparable threshold is unknown, not failed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bool versus numeric equality is unknown, not failed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "!= interval containing excluded value becomes unknown",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "!= interval wholly outside excluded value stays passed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "unsupported operator is visible high finding and unknown gates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "source without locator is not complete evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "blank locator is not complete evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ineligible fallback target rejected and removed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no numeric observations cannot resolve an undeclared scale",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "nested comparison fields beat outer envelope defaults",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown outer metadata is retained for contract passthrough",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "generated arithmetic locators still satisfy evidence rule",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "CLI invalid scale is structured exit 5 without traceback",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "CLI unlocated evidence exits 4 and appears in human report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "documented CLI works under isolated Python outside package cwd",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
