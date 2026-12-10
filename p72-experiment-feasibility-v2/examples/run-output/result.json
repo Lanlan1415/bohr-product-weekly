@@ -1,0 +1,463 @@
+{
+  "schema_version": "versioned-feasibility/v2",
+  "engine_version": "2.0",
+  "status": "clean",
+  "delivery_status": "done",
+  "findings": [],
+  "severity_counts": {},
+  "version_reviews": [
+    {
+      "plan_id": "illustrative-v2",
+      "source_version": "plan@2",
+      "source_locator": "example plan section 4",
+      "derived_metrics": {
+        "total_samples": 12.0,
+        "device_hours": 2.0,
+        "person_hours": 2.0,
+        "waiting_hours": 4.0,
+        "elapsed_hours": 6.0,
+        "total_cost": 200.0
+      },
+      "derived_metric_arithmetic": {
+        "steps": [
+          {
+            "step": "measure",
+            "independent_runs": 2.0,
+            "sample_units": 6,
+            "device_hours": 1,
+            "person_hours": 1,
+            "waiting_hours": 2,
+            "elapsed_hours": 3
+          }
+        ],
+        "cost": {
+          "formula": "sum(quantity*unit_price*parallel_runs)",
+          "terms": [
+            {
+              "step": "measure",
+              "quantity": 1.0,
+              "unit_price": 100.0,
+              "parallel_runs": 2.0,
+              "cost": 200.0
+            }
+          ],
+          "currencies": [
+            "CNY"
+          ],
+          "reason": null
+        },
+        "unknown_arithmetic_inputs": [],
+        "note": "Arithmetic uses declared units; repeated readings are not independent samples."
+      },
+      "constraint_results": [
+        {
+          "constraint_id": "sample-limit",
+          "category": null,
+          "metric": "total_samples",
+          "actual_value": 12.0,
+          "operator": "<=",
+          "required_value": 24,
+          "expected_unit": "samples",
+          "actual_unit": "samples",
+          "source": "illustrative protocol constraint",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "budget-limit",
+          "category": null,
+          "metric": "total_cost",
+          "actual_value": 200.0,
+          "operator": "<=",
+          "required_value": 1000,
+          "expected_unit": null,
+          "actual_unit": "CNY",
+          "source": "illustrative budget contract",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "temperature",
+          "category": null,
+          "metric": "parameter.temperature",
+          "actual_value": 80,
+          "operator": "<=",
+          "required_value": 100,
+          "expected_unit": "C",
+          "actual_unit": "C",
+          "source": "illustrative equipment manual rev2",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "equipment.oven-X40",
+          "category": "equipment_materials",
+          "source": "illustrative protocol section 3",
+          "locator": null,
+          "resource_id": "oven-X40",
+          "inventory_status": "present",
+          "inventory_source": "illustrative equipment record rev2",
+          "capability": "max_temperature",
+          "status": "passed",
+          "detail": "required 100.0 C; inventory 120.0 C"
+        },
+        {
+          "constraint_id": "material.matrix-A",
+          "category": "equipment_materials",
+          "resource_id": "matrix-A",
+          "source": "illustrative protocol section 3",
+          "locator": null,
+          "requirement_rows": [
+            0
+          ],
+          "status": "passed",
+          "inventory_source": "illustrative prospective material contract rev1",
+          "inventory_status": "external_confirmed",
+          "available_quantity": 4.0,
+          "required_quantity": 2.0,
+          "lead_time_hours": 48.0,
+          "unit": "bottle",
+          "because": "planning-only confirmed source or sufficient stock; no vendor delivery guarantee"
+        },
+        {
+          "constraint_id": "parameter_domain.temperature",
+          "category": "parameter_ranges",
+          "metric": "parameter.temperature",
+          "actual_value": 80,
+          "required_value": [
+            60,
+            80,
+            100
+          ],
+          "source": "plan@2",
+          "locator": "example plan section 4",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "schedule.latest_required_lead_time",
+          "category": "time_samples",
+          "metric": "start_deadline_hours",
+          "actual_value": 48.0,
+          "operator": "<=",
+          "required_value": 72.0,
+          "expected_unit": "hours",
+          "actual_unit": "hours",
+          "source": "plan@2",
+          "locator": "example plan section 4",
+          "status": "passed",
+          "because": null
+        }
+      ],
+      "seven_category_coverage": [
+        {
+          "category": "hypotheses_variables",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "controls",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "equipment_materials",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "time_samples",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "parameter_ranges",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "risks_anomalies",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        },
+        {
+          "category": "ethics_safety",
+          "status": "reported",
+          "missing_or_unreported": [],
+          "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+        }
+      ],
+      "verdict": "feasible",
+      "status": "clean",
+      "blocking_conditions": [],
+      "unresolved_conditions": [],
+      "remedies": [],
+      "findings": [],
+      "assumptions": [],
+      "evidence_boundary": "prospective planning declaration only; not a laboratory/vendor/approval audit"
+    }
+  ],
+  "overall_feasibility": {
+    "feasible_version_ids": [
+      "illustrative-v2"
+    ],
+    "conditional_version_ids": [],
+    "infeasible_version_ids": [],
+    "selection": "all versions reported; no assumption that latest version is best",
+    "conclusion_level": "feasible"
+  },
+  "sources": {
+    "scenario": "synthetic prospective planning example; not a real laboratory or vendor quote"
+  },
+  "uncertainty": [
+    "unknown and prospective entries remain conditions, not evidence of availability"
+  ],
+  "limits": [
+    "Arithmetic covers declared terms only; no hidden costs, biological variability, sensor accuracy, procurement ETA or approval is inferred.",
+    "A conditional plan must not be executed until required evidence and controls are confirmed.",
+    "One version must not silently replace another source version."
+  ],
+  "reproducibility": {
+    "engine": "scripts/feasibility.py",
+    "deterministic": true,
+    "domain_sha256": "e356b9a8575fb8a7d0576f617fd5bf118394745b6b9ff71218a02108a3fdfb7c",
+    "rerun": "python scripts/feasibility.py --spec SPEC.json --out OUTPUT_DIR"
+  },
+  "reference_methods": [
+    {
+      "name": "pymoo feasibility-first constraints",
+      "source": "https://pymoo.org/constraints/index.html",
+      "implemented_here": "violated -> infeasible; unknown -> conditional; no penalty value can outweigh a hard constraint"
+    },
+    {
+      "name": "explicit resource arithmetic and separate seven-category coverage",
+      "source": "local feasibility engine (standard library)",
+      "implemented_here": "sample, time, and money calculations retain units/evidence and unknown terms"
+    }
+  ],
+  "change_records": [
+    {
+      "action": "evaluate",
+      "plan_id": "illustrative-v2",
+      "source_version_before": "plan@2",
+      "resource_values_changed": 0
+    }
+  ],
+  "feasibility_review": {
+    "conclusion_level": "feasible",
+    "version_verdicts": [
+      {
+        "plan_id": "illustrative-v2",
+        "source_version": "plan@2",
+        "verdict": "feasible",
+        "blocking_conditions": [],
+        "unresolved_conditions": [],
+        "seven_categories": [
+          {
+            "category": "hypotheses_variables",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "controls",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "equipment_materials",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "time_samples",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "parameter_ranges",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "risks_anomalies",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          },
+          {
+            "category": "ethics_safety",
+            "status": "reported",
+            "missing_or_unreported": [],
+            "requirement": "explicitly report a scope, its basis, and unknowns; absence is never pass"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_and_risks": {
+    "evidence_boundary": "declared sources only; no missing file is treated as approval or availability",
+    "resource_and_constraint_checks": {
+      "illustrative-v2": [
+        {
+          "constraint_id": "sample-limit",
+          "category": null,
+          "metric": "total_samples",
+          "actual_value": 12.0,
+          "operator": "<=",
+          "required_value": 24,
+          "expected_unit": "samples",
+          "actual_unit": "samples",
+          "source": "illustrative protocol constraint",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "budget-limit",
+          "category": null,
+          "metric": "total_cost",
+          "actual_value": 200.0,
+          "operator": "<=",
+          "required_value": 1000,
+          "expected_unit": null,
+          "actual_unit": "CNY",
+          "source": "illustrative budget contract",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "temperature",
+          "category": null,
+          "metric": "parameter.temperature",
+          "actual_value": 80,
+          "operator": "<=",
+          "required_value": 100,
+          "expected_unit": "C",
+          "actual_unit": "C",
+          "source": "illustrative equipment manual rev2",
+          "locator": null,
+          "evidence_class": "declared_constraint",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "equipment.oven-X40",
+          "category": "equipment_materials",
+          "source": "illustrative protocol section 3",
+          "locator": null,
+          "resource_id": "oven-X40",
+          "inventory_status": "present",
+          "inventory_source": "illustrative equipment record rev2",
+          "capability": "max_temperature",
+          "status": "passed",
+          "detail": "required 100.0 C; inventory 120.0 C"
+        },
+        {
+          "constraint_id": "material.matrix-A",
+          "category": "equipment_materials",
+          "resource_id": "matrix-A",
+          "source": "illustrative protocol section 3",
+          "locator": null,
+          "requirement_rows": [
+            0
+          ],
+          "status": "passed",
+          "inventory_source": "illustrative prospective material contract rev1",
+          "inventory_status": "external_confirmed",
+          "available_quantity": 4.0,
+          "required_quantity": 2.0,
+          "lead_time_hours": 48.0,
+          "unit": "bottle",
+          "because": "planning-only confirmed source or sufficient stock; no vendor delivery guarantee"
+        },
+        {
+          "constraint_id": "parameter_domain.temperature",
+          "category": "parameter_ranges",
+          "metric": "parameter.temperature",
+          "actual_value": 80,
+          "required_value": [
+            60,
+            80,
+            100
+          ],
+          "source": "plan@2",
+          "locator": "example plan section 4",
+          "status": "passed",
+          "because": null
+        },
+        {
+          "constraint_id": "schedule.latest_required_lead_time",
+          "category": "time_samples",
+          "metric": "start_deadline_hours",
+          "actual_value": 48.0,
+          "operator": "<=",
+          "required_value": 72.0,
+          "expected_unit": "hours",
+          "actual_unit": "hours",
+          "source": "plan@2",
+          "locator": "example plan section 4",
+          "status": "passed",
+          "because": null
+        }
+      ]
+    },
+    "arithmetic": {
+      "illustrative-v2": {
+        "steps": [
+          {
+            "step": "measure",
+            "independent_runs": 2.0,
+            "sample_units": 6,
+            "device_hours": 1,
+            "person_hours": 1,
+            "waiting_hours": 2,
+            "elapsed_hours": 3
+          }
+        ],
+        "cost": {
+          "formula": "sum(quantity*unit_price*parallel_runs)",
+          "terms": [
+            {
+              "step": "measure",
+              "quantity": 1.0,
+              "unit_price": 100.0,
+              "parallel_runs": 2.0,
+              "cost": 200.0
+            }
+          ],
+          "currencies": [
+            "CNY"
+          ],
+          "reason": null
+        },
+        "unknown_arithmetic_inputs": [],
+        "note": "Arithmetic uses declared units; repeated readings are not independent samples."
+      }
+    },
+    "risks_and_remedies": {
+      "illustrative-v2": []
+    }
+  },
+  "confirmation_items": [],
+  "case_id": "illustrative-feasibility-input"
+}

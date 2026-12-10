@@ -1,0 +1,175 @@
+{
+  "case_id": "compliance-v2-risk-example",
+  "status": "blocked",
+  "checked": {
+    "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+    "manuscript_chars": 2239,
+    "sentences": 36,
+    "full_manuscript": true,
+    "subject_mode": "human",
+    "original_data_detected": true,
+    "study_code_detected": true,
+    "ai_assistance_detected": false,
+    "facets": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "problem",
+        "finding_ids": [
+          "F002"
+        ],
+        "evidence": [
+          {
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ],
+        "funding_checks": [
+          {
+            "funder": "Example Research Council",
+            "award_id": "ERC-2024-17",
+            "funder_reported": false,
+            "award_reported": false,
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ]
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "problem",
+        "finding_ids": [
+          "F001"
+        ],
+        "evidence": [
+          {
+            "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+          }
+        ],
+        "citation_reconciliation": [
+          {
+            "citation_key": "2",
+            "citation_count": 1,
+            "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+            "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "reference_found": false
+          },
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "problem",
+        "finding_ids": [
+          "F003"
+        ],
+        "evidence": [
+          {
+            "quote": "patient interviews",
+            "locator": "restricted_data[1]"
+          }
+        ],
+        "restricted_data_checks": [
+          {
+            "kind": "patient interviews",
+            "locator": "restricted_data[1]",
+            "basis_reported": false,
+            "basis_matches_authority_terms": false
+          }
+        ]
+      },
+      "copyright_license": {
+        "status": "problem",
+        "finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "evidence": [
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          },
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          }
+        ]
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "change_records": [
+    {
+      "stage": "declarations",
+      "action": "locate explicit declaration evidence and search scope"
+    },
+    {
+      "stage": "risk_rules",
+      "action": "bind each finding to quote, locator, severity and coverage facet"
+    },
+    {
+      "stage": "coverage",
+      "action": "separate checked/problem/not_applicable/not_checked",
+      "values_fabricated": false
+    }
+  ],
+  "deterministic": true,
+  "network_metadata_refresh": false
+}

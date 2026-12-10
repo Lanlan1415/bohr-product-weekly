@@ -1,0 +1,227 @@
+{
+  "schema_version": "scicode-bench/v1",
+  "synthetic_inputs": true,
+  "totals": {
+    "passed": 24,
+    "of": 24
+  },
+  "scenarios": [
+    {
+      "scenario": "clean_baseline",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "generate_only_never_claims_execution",
+      "pass": true,
+      "status": "generated",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "missing_is_not_zero",
+      "pass": true,
+      "status": "review",
+      "exit_code": 3,
+      "fired": [
+        "data.missing_values"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "unparsed_numeric_named",
+      "pass": true,
+      "status": "review",
+      "exit_code": 3,
+      "fired": [
+        "data.unparsed_values"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "duplicates_kept_by_default",
+      "pass": true,
+      "status": "review",
+      "exit_code": 3,
+      "fired": [
+        "data.duplicate_rows"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "duplicates_explicitly_dropped",
+      "pass": true,
+      "status": "review",
+      "exit_code": 3,
+      "fired": [
+        "data.duplicate_rows"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "group_summaries",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "welch_small_sample_advisory",
+      "pass": true,
+      "status": "review",
+      "exit_code": 3,
+      "fired": [
+        "stats.small_sample"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "welch_numeric_anchor",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "welch_zero_variance_refused",
+      "pass": true,
+      "status": "blocked",
+      "exit_code": 4,
+      "fired": [
+        "stats.zero_variance"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "paired_correlation",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "golden_mismatch_blocks",
+      "pass": true,
+      "status": "blocked",
+      "exit_code": 4,
+      "fired": [
+        "validation.golden.0"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "expected_rows_mismatch_blocks",
+      "pass": true,
+      "status": "blocked",
+      "exit_code": 4,
+      "fired": [
+        "validation.expected_rows"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "histogram_svg",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "scatter_svg_row_trace",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "json_rows",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "tsv_rows",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "sqlite_read_only_query",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "sqlite_empty_query",
+      "pass": true,
+      "status": "undetermined",
+      "exit_code": 5,
+      "fired": [
+        "input.no_rows",
+        "validation.expected_rows",
+        "validation.golden.0",
+        "validation.input_sha256"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "sqlite_write_refused_before_execution",
+      "pass": true,
+      "status": "undetermined",
+      "exit_code": 5,
+      "fired": [
+        "query.not_read_only"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "cjk_end_to_end",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "exact_row_cap_not_truncated",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "row_cap_truncation_blocks",
+      "pass": true,
+      "status": "blocked",
+      "exit_code": 4,
+      "fired": [
+        "input.row_limit"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "engine_wins_case_values_pass",
+      "pass": true,
+      "status": "clean",
+      "exit_code": 0,
+      "fired": [],
+      "errors": []
+    }
+  ]
+}

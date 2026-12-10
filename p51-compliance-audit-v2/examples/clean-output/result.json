@@ -1,0 +1,980 @@
+{
+  "case_id": "compliance-clean-smoke",
+  "schema_version": "source-review/v1",
+  "status": "clean",
+  "ok": true,
+  "audit_report": [],
+  "findings": [],
+  "compliance_matrix": {
+    "text_reuse": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+    },
+    "data_image_integrity": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+    },
+    "authorship": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "conflicts_of_interest": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "ethics_approval": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "informed_consent": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "data_availability": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "code_availability": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "duplicate_publication": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no supplied prior-publication corpus"
+    },
+    "ai_use_disclosure": {
+      "status": "not_applicable_unless_policy_requires",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+    },
+    "citation_integrity": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": [],
+      "citation_reconciliation": [
+        {
+          "citation_key": "1",
+          "reference_found": true,
+          "citation_count": 0,
+          "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+          "reference_quote": "[1] Example, A. (2020).",
+          "status": "not_cited_requires_human_check"
+        }
+      ]
+    },
+    "privacy": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "copyright_license": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "journal_requirements": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no target guideline supplied; no requirements were invented"
+    }
+  },
+  "declarations": {
+    "authorship": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0030",
+          "start": 1920,
+          "end": 2024,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+      }
+    },
+    "conflicts_of_interest": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Competing interests: The authors declare no competing interests.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0031",
+          "start": 2025,
+          "end": 2089,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+      }
+    },
+    "ethics_approval": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+          "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+          "page": 1,
+          "paragraph": 8,
+          "sentence_id": "S0017",
+          "start": 1038,
+          "end": 1139,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+      }
+    },
+    "informed_consent": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "All participants provided written informed consent before enrolment.",
+          "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+          "page": 1,
+          "paragraph": 8,
+          "sentence_id": "S0018",
+          "start": 1140,
+          "end": 1208,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+      }
+    },
+    "data_availability": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0028",
+          "start": 1709,
+          "end": 1826,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+      }
+    },
+    "code_availability": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0029",
+          "start": 1827,
+          "end": 1919,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+      }
+    },
+    "ai_use_disclosure": {
+      "reported": false,
+      "evidence": [],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+      }
+    },
+    "funding": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Funding: The study received no external funding.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0032",
+          "start": 2090,
+          "end": 2138,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+        "sentences": 36,
+        "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+      }
+    }
+  },
+  "text_reuse_checks": [],
+  "duplicate_publication_checks": [],
+  "guideline_checks": [],
+  "citation_reconciliation": [
+    {
+      "citation_key": "1",
+      "reference_found": true,
+      "citation_count": 0,
+      "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+      "reference_quote": "[1] Example, A. (2020).",
+      "status": "not_cited_requires_human_check"
+    }
+  ],
+  "restricted_data_checks": [],
+  "funding_checks": [],
+  "evidence_bounds": {
+    "manuscript_quotes": [],
+    "declarations": {
+      "authorship": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0030",
+            "start": 1920,
+            "end": 2024,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+        }
+      },
+      "conflicts_of_interest": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Competing interests: The authors declare no competing interests.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0031",
+            "start": 2025,
+            "end": 2089,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+        }
+      },
+      "ethics_approval": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+            "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0017",
+            "start": 1038,
+            "end": 1139,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+        }
+      },
+      "informed_consent": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "All participants provided written informed consent before enrolment.",
+            "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0018",
+            "start": 1140,
+            "end": 1208,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+        }
+      },
+      "data_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0028",
+            "start": 1709,
+            "end": 1826,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+        }
+      },
+      "code_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0029",
+            "start": 1827,
+            "end": 1919,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+        }
+      },
+      "ai_use_disclosure": {
+        "reported": false,
+        "evidence": [],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+        }
+      },
+      "funding": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0032",
+            "start": 2090,
+            "end": 2138,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+        }
+      }
+    },
+    "comparison_evidence": [],
+    "citation_reconciliation": [
+      {
+        "citation_key": "1",
+        "reference_found": true,
+        "citation_count": 0,
+        "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+        "reference_quote": "[1] Example, A. (2020).",
+        "status": "not_cited_requires_human_check"
+      }
+    ],
+    "restricted_data_checks": [],
+    "funding_checks": [],
+    "pending_review": [],
+    "coverage_matrix": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": [],
+        "citation_reconciliation": [
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "copyright_license": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "uncertainty": [],
+  "result_state": {
+    "passed": [
+      "authorship",
+      "code_availability",
+      "conflicts_of_interest",
+      "data_availability",
+      "ethics_approval",
+      "informed_consent",
+      "reference_not_cited_requires_human_check:1",
+      "reference_screened:1"
+    ],
+    "problems": [],
+    "pending_review": [],
+    "not_checked": [
+      "text_reuse: no supplied comparison corpus; plagiarism cannot be determined",
+      "data_image_integrity: no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose",
+      "duplicate_publication: no supplied prior-publication corpus",
+      "journal_requirements: no target guideline supplied; no requirements were invented"
+    ]
+  },
+  "severity_counts": {},
+  "sources": [
+    {
+      "name": "case manuscript",
+      "role": "manuscript",
+      "path": null,
+      "sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+      "chars": 2235
+    }
+  ],
+  "checked": {
+    "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+    "manuscript_chars": 2235,
+    "sentences": 36,
+    "full_manuscript": true,
+    "subject_mode": "human",
+    "original_data_detected": true,
+    "study_code_detected": true,
+    "ai_assistance_detected": false,
+    "facets": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": [],
+        "citation_reconciliation": [
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "copyright_license": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "limits": [
+    "Absence findings mean 'not reported in the supplied version', not proof of misconduct or absence of approval.",
+    "Plagiarism, fabrication, falsification and redundant publication require external/original evidence; overlap and identical hashes are investigation signals only.",
+    "Authorship roles, funding truth, licence validity and ethics approval authenticity require human/source-document verification.",
+    "No journal clause or AI policy is assumed when a target guideline is absent.",
+    "output_contract field 'custom_missing' remains null: no evidenced value from this run"
+  ],
+  "change_records": [
+    {
+      "stage": "declarations",
+      "action": "locate explicit declaration evidence and search scope"
+    },
+    {
+      "stage": "risk_rules",
+      "action": "bind each finding to quote, locator, severity and coverage facet"
+    },
+    {
+      "stage": "coverage",
+      "action": "separate checked/problem/not_applicable/not_checked",
+      "values_fabricated": false
+    }
+  ],
+  "output_contract": {
+    "case_id": null,
+    "status": null,
+    "审查报告": null,
+    "依据与边界": null,
+    "结果状态": null,
+    "custom_missing": null
+  },
+  "output_contract_fields": [
+    "case_id",
+    "status",
+    "审查报告",
+    "依据与边界",
+    "结果状态",
+    "custom_missing"
+  ],
+  "审查报告": [],
+  "依据与边界": {
+    "manuscript_quotes": [],
+    "declarations": {
+      "authorship": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0030",
+            "start": 1920,
+            "end": 2024,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+        }
+      },
+      "conflicts_of_interest": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Competing interests: The authors declare no competing interests.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0031",
+            "start": 2025,
+            "end": 2089,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+        }
+      },
+      "ethics_approval": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+            "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0017",
+            "start": 1038,
+            "end": 1139,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+        }
+      },
+      "informed_consent": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "All participants provided written informed consent before enrolment.",
+            "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0018",
+            "start": 1140,
+            "end": 1208,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+        }
+      },
+      "data_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0028",
+            "start": 1709,
+            "end": 1826,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+        }
+      },
+      "code_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0029",
+            "start": 1827,
+            "end": 1919,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+        }
+      },
+      "ai_use_disclosure": {
+        "reported": false,
+        "evidence": [],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+        }
+      },
+      "funding": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0032",
+            "start": 2090,
+            "end": 2138,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "aeb4dc9b74e557856e1679e6c4b4f645b4abdc02cd6e9ea0cece7a1f0c8e5f0a",
+          "sentences": 36,
+          "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+        }
+      }
+    },
+    "comparison_evidence": [],
+    "citation_reconciliation": [
+      {
+        "citation_key": "1",
+        "reference_found": true,
+        "citation_count": 0,
+        "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+        "reference_quote": "[1] Example, A. (2020).",
+        "status": "not_cited_requires_human_check"
+      }
+    ],
+    "restricted_data_checks": [],
+    "funding_checks": [],
+    "pending_review": [],
+    "coverage_matrix": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": [],
+        "citation_reconciliation": [
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "copyright_license": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "结果状态": {
+    "passed": [
+      "authorship",
+      "code_availability",
+      "conflicts_of_interest",
+      "data_availability",
+      "ethics_approval",
+      "informed_consent",
+      "reference_not_cited_requires_human_check:1",
+      "reference_screened:1"
+    ],
+    "problems": [],
+    "pending_review": [],
+    "not_checked": [
+      "text_reuse: no supplied comparison corpus; plagiarism cannot be determined",
+      "data_image_integrity: no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose",
+      "duplicate_publication: no supplied prior-publication corpus",
+      "journal_requirements: no target guideline supplied; no requirements were invented"
+    ]
+  },
+  "custom_missing": null
+}

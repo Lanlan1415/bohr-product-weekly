@@ -1,0 +1,1539 @@
+{
+  "case_id": "compliance-v2-risk-example",
+  "schema_version": "source-review/v1",
+  "status": "blocked",
+  "ok": true,
+  "audit_report": [
+    {
+      "rule": "compliance.citation_reference_mismatch",
+      "category": "引用规范",
+      "severity": "high",
+      "facet": "citation_integrity",
+      "kind": "verified_text_signal",
+      "verdict": "numeric_citation_without_reference_entry",
+      "location": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+      "excerpt": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+      "basis": "Numeric citation [2] occurs in the body but no matching numbered entry was found in the supplied references.",
+      "fix": "Add the missing reference entry or correct the citation number after checking the bibliography.",
+      "id": "F001"
+    },
+    {
+      "rule": "compliance.funding_award_mismatch",
+      "category": "基金信息",
+      "severity": "medium",
+      "facet": "conflicts_of_interest",
+      "kind": "verified_metadata_signal",
+      "verdict": "supplied_award_not_found_in_funding_statement",
+      "location": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+      "excerpt": "Funding: The study received no external funding.",
+      "basis": "Supplied award identifier 'ERC-2024-17' was not located in the manuscript funding evidence.",
+      "fix": "Reconcile the funder/award record with the actual funding statement; correct either source after verification.",
+      "id": "F002"
+    },
+    {
+      "rule": "compliance.restricted_data_basis_missing",
+      "category": "隐私与数据合规",
+      "severity": "high",
+      "facet": "privacy",
+      "kind": "reporting_gap",
+      "verdict": "authorisation_not_reported_not_unlawful_verdict",
+      "location": "restricted_data[1]",
+      "excerpt": "patient interviews",
+      "basis": "Restricted/personal/unpublished data use is declared but no authorisation, consent, ethics or licence basis is recorded.",
+      "fix": "Record the actual lawful/ethical access basis and its scope; do not infer permission from data possession.",
+      "id": "F003"
+    },
+    {
+      "rule": "compliance.third_party_license_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "permission_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "Third-party reuse is declared but no licence/permission basis is recorded.",
+      "fix": "Record the licence identifier or permission evidence and verify its reuse conditions.",
+      "id": "F004"
+    },
+    {
+      "rule": "compliance.third_party_source_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "source_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "A supplied third-party material record has no source/citation; attribution cannot be checked.",
+      "fix": "Add the original source and required attribution, or replace the material.",
+      "id": "F005"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "compliance.citation_reference_mismatch",
+      "category": "引用规范",
+      "severity": "high",
+      "facet": "citation_integrity",
+      "kind": "verified_text_signal",
+      "verdict": "numeric_citation_without_reference_entry",
+      "location": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+      "excerpt": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+      "basis": "Numeric citation [2] occurs in the body but no matching numbered entry was found in the supplied references.",
+      "fix": "Add the missing reference entry or correct the citation number after checking the bibliography.",
+      "id": "F001"
+    },
+    {
+      "rule": "compliance.funding_award_mismatch",
+      "category": "基金信息",
+      "severity": "medium",
+      "facet": "conflicts_of_interest",
+      "kind": "verified_metadata_signal",
+      "verdict": "supplied_award_not_found_in_funding_statement",
+      "location": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+      "excerpt": "Funding: The study received no external funding.",
+      "basis": "Supplied award identifier 'ERC-2024-17' was not located in the manuscript funding evidence.",
+      "fix": "Reconcile the funder/award record with the actual funding statement; correct either source after verification.",
+      "id": "F002"
+    },
+    {
+      "rule": "compliance.restricted_data_basis_missing",
+      "category": "隐私与数据合规",
+      "severity": "high",
+      "facet": "privacy",
+      "kind": "reporting_gap",
+      "verdict": "authorisation_not_reported_not_unlawful_verdict",
+      "location": "restricted_data[1]",
+      "excerpt": "patient interviews",
+      "basis": "Restricted/personal/unpublished data use is declared but no authorisation, consent, ethics or licence basis is recorded.",
+      "fix": "Record the actual lawful/ethical access basis and its scope; do not infer permission from data possession.",
+      "id": "F003"
+    },
+    {
+      "rule": "compliance.third_party_license_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "permission_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "Third-party reuse is declared but no licence/permission basis is recorded.",
+      "fix": "Record the licence identifier or permission evidence and verify its reuse conditions.",
+      "id": "F004"
+    },
+    {
+      "rule": "compliance.third_party_source_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "source_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "A supplied third-party material record has no source/citation; attribution cannot be checked.",
+      "fix": "Add the original source and required attribution, or replace the material.",
+      "id": "F005"
+    }
+  ],
+  "compliance_matrix": {
+    "text_reuse": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+    },
+    "data_image_integrity": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+    },
+    "authorship": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "conflicts_of_interest": {
+      "status": "problem",
+      "finding_ids": [
+        "F002"
+      ],
+      "evidence": [
+        {
+          "quote": "Funding: The study received no external funding.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+        }
+      ],
+      "funding_checks": [
+        {
+          "funder": "Example Research Council",
+          "award_id": "ERC-2024-17",
+          "funder_reported": false,
+          "award_reported": false,
+          "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+        }
+      ]
+    },
+    "ethics_approval": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "informed_consent": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "data_availability": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "code_availability": {
+      "status": "checked",
+      "finding_ids": [],
+      "evidence": []
+    },
+    "duplicate_publication": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no supplied prior-publication corpus"
+    },
+    "ai_use_disclosure": {
+      "status": "not_applicable_unless_policy_requires",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+    },
+    "citation_integrity": {
+      "status": "problem",
+      "finding_ids": [
+        "F001"
+      ],
+      "evidence": [
+        {
+          "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+          "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+        }
+      ],
+      "citation_reconciliation": [
+        {
+          "citation_key": "2",
+          "citation_count": 1,
+          "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+          "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+          "reference_found": false
+        },
+        {
+          "citation_key": "1",
+          "reference_found": true,
+          "citation_count": 0,
+          "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+          "reference_quote": "[1] Example, A. (2020).",
+          "status": "not_cited_requires_human_check"
+        }
+      ]
+    },
+    "privacy": {
+      "status": "problem",
+      "finding_ids": [
+        "F003"
+      ],
+      "evidence": [
+        {
+          "quote": "patient interviews",
+          "locator": "restricted_data[1]"
+        }
+      ],
+      "restricted_data_checks": [
+        {
+          "kind": "patient interviews",
+          "locator": "restricted_data[1]",
+          "basis_reported": false,
+          "basis_matches_authority_terms": false
+        }
+      ]
+    },
+    "copyright_license": {
+      "status": "problem",
+      "finding_ids": [
+        "F004",
+        "F005"
+      ],
+      "evidence": [
+        {
+          "quote": "Figure 2 flowchart",
+          "locator": "third_party[1]"
+        },
+        {
+          "quote": "Figure 2 flowchart",
+          "locator": "third_party[1]"
+        }
+      ]
+    },
+    "journal_requirements": {
+      "status": "not_checked",
+      "finding_ids": [],
+      "evidence": [],
+      "reason": "no target guideline supplied; no requirements were invented"
+    }
+  },
+  "declarations": {
+    "authorship": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0030",
+          "start": 1924,
+          "end": 2028,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+      }
+    },
+    "conflicts_of_interest": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Competing interests: The authors declare no competing interests.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0031",
+          "start": 2029,
+          "end": 2093,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+      }
+    },
+    "ethics_approval": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+          "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+          "page": 1,
+          "paragraph": 8,
+          "sentence_id": "S0017",
+          "start": 1042,
+          "end": 1143,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+      }
+    },
+    "informed_consent": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "All participants provided written informed consent before enrolment.",
+          "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+          "page": 1,
+          "paragraph": 8,
+          "sentence_id": "S0018",
+          "start": 1144,
+          "end": 1212,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+      }
+    },
+    "data_availability": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0028",
+          "start": 1713,
+          "end": 1830,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+      }
+    },
+    "code_availability": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0029",
+          "start": 1831,
+          "end": 1923,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+      }
+    },
+    "ai_use_disclosure": {
+      "reported": false,
+      "evidence": [],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+      }
+    },
+    "funding": {
+      "reported": true,
+      "evidence": [
+        {
+          "source": "case manuscript",
+          "quote": "Funding: The study received no external funding.",
+          "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+          "page": 1,
+          "paragraph": 13,
+          "sentence_id": "S0032",
+          "start": 2094,
+          "end": 2142,
+          "exact_match": true
+        }
+      ],
+      "search_scope": {
+        "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+        "sentences": 36,
+        "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+      }
+    }
+  },
+  "text_reuse_checks": [],
+  "duplicate_publication_checks": [],
+  "guideline_checks": [],
+  "citation_reconciliation": [
+    {
+      "citation_key": "2",
+      "citation_count": 1,
+      "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+      "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+      "reference_found": false
+    },
+    {
+      "citation_key": "1",
+      "reference_found": true,
+      "citation_count": 0,
+      "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+      "reference_quote": "[1] Example, A. (2020).",
+      "status": "not_cited_requires_human_check"
+    }
+  ],
+  "restricted_data_checks": [
+    {
+      "kind": "patient interviews",
+      "locator": "restricted_data[1]",
+      "basis_reported": false,
+      "basis_matches_authority_terms": false
+    }
+  ],
+  "funding_checks": [
+    {
+      "funder": "Example Research Council",
+      "award_id": "ERC-2024-17",
+      "funder_reported": false,
+      "award_reported": false,
+      "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+    }
+  ],
+  "evidence_bounds": {
+    "manuscript_quotes": [
+      {
+        "finding_id": "F001",
+        "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+        "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+      },
+      {
+        "finding_id": "F002",
+        "quote": "Funding: The study received no external funding.",
+        "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+      },
+      {
+        "finding_id": "F003",
+        "quote": "patient interviews",
+        "locator": "restricted_data[1]"
+      },
+      {
+        "finding_id": "F004",
+        "quote": "Figure 2 flowchart",
+        "locator": "third_party[1]"
+      },
+      {
+        "finding_id": "F005",
+        "quote": "Figure 2 flowchart",
+        "locator": "third_party[1]"
+      }
+    ],
+    "declarations": {
+      "authorship": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0030",
+            "start": 1924,
+            "end": 2028,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+        }
+      },
+      "conflicts_of_interest": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Competing interests: The authors declare no competing interests.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0031",
+            "start": 2029,
+            "end": 2093,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+        }
+      },
+      "ethics_approval": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+            "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0017",
+            "start": 1042,
+            "end": 1143,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+        }
+      },
+      "informed_consent": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "All participants provided written informed consent before enrolment.",
+            "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0018",
+            "start": 1144,
+            "end": 1212,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+        }
+      },
+      "data_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0028",
+            "start": 1713,
+            "end": 1830,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+        }
+      },
+      "code_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0029",
+            "start": 1831,
+            "end": 1923,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+        }
+      },
+      "ai_use_disclosure": {
+        "reported": false,
+        "evidence": [],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+        }
+      },
+      "funding": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0032",
+            "start": 2094,
+            "end": 2142,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+        }
+      }
+    },
+    "comparison_evidence": [],
+    "citation_reconciliation": [
+      {
+        "citation_key": "2",
+        "citation_count": 1,
+        "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+        "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+        "reference_found": false
+      },
+      {
+        "citation_key": "1",
+        "reference_found": true,
+        "citation_count": 0,
+        "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+        "reference_quote": "[1] Example, A. (2020).",
+        "status": "not_cited_requires_human_check"
+      }
+    ],
+    "restricted_data_checks": [
+      {
+        "kind": "patient interviews",
+        "locator": "restricted_data[1]",
+        "basis_reported": false,
+        "basis_matches_authority_terms": false
+      }
+    ],
+    "funding_checks": [
+      {
+        "funder": "Example Research Council",
+        "award_id": "ERC-2024-17",
+        "funder_reported": false,
+        "award_reported": false,
+        "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+      }
+    ],
+    "pending_review": [],
+    "coverage_matrix": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "problem",
+        "finding_ids": [
+          "F002"
+        ],
+        "evidence": [
+          {
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ],
+        "funding_checks": [
+          {
+            "funder": "Example Research Council",
+            "award_id": "ERC-2024-17",
+            "funder_reported": false,
+            "award_reported": false,
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ]
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "problem",
+        "finding_ids": [
+          "F001"
+        ],
+        "evidence": [
+          {
+            "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+          }
+        ],
+        "citation_reconciliation": [
+          {
+            "citation_key": "2",
+            "citation_count": 1,
+            "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+            "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "reference_found": false
+          },
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "problem",
+        "finding_ids": [
+          "F003"
+        ],
+        "evidence": [
+          {
+            "quote": "patient interviews",
+            "locator": "restricted_data[1]"
+          }
+        ],
+        "restricted_data_checks": [
+          {
+            "kind": "patient interviews",
+            "locator": "restricted_data[1]",
+            "basis_reported": false,
+            "basis_matches_authority_terms": false
+          }
+        ]
+      },
+      "copyright_license": {
+        "status": "problem",
+        "finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "evidence": [
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          },
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          }
+        ]
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "uncertainty": [],
+  "result_state": {
+    "passed": [
+      "authorship",
+      "code_availability",
+      "conflicts_of_interest",
+      "data_availability",
+      "ethics_approval",
+      "informed_consent",
+      "reference_not_cited_requires_human_check:1",
+      "reference_screened:1"
+    ],
+    "problems": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005"
+    ],
+    "pending_review": [],
+    "not_checked": [
+      "text_reuse: no supplied comparison corpus; plagiarism cannot be determined",
+      "data_image_integrity: no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose",
+      "duplicate_publication: no supplied prior-publication corpus",
+      "journal_requirements: no target guideline supplied; no requirements were invented"
+    ]
+  },
+  "severity_counts": {
+    "high": 2,
+    "medium": 3
+  },
+  "sources": [
+    {
+      "name": "case manuscript",
+      "role": "manuscript",
+      "path": null,
+      "sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+      "chars": 2239
+    }
+  ],
+  "checked": {
+    "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+    "manuscript_chars": 2239,
+    "sentences": 36,
+    "full_manuscript": true,
+    "subject_mode": "human",
+    "original_data_detected": true,
+    "study_code_detected": true,
+    "ai_assistance_detected": false,
+    "facets": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "problem",
+        "finding_ids": [
+          "F002"
+        ],
+        "evidence": [
+          {
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ],
+        "funding_checks": [
+          {
+            "funder": "Example Research Council",
+            "award_id": "ERC-2024-17",
+            "funder_reported": false,
+            "award_reported": false,
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ]
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "problem",
+        "finding_ids": [
+          "F001"
+        ],
+        "evidence": [
+          {
+            "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+          }
+        ],
+        "citation_reconciliation": [
+          {
+            "citation_key": "2",
+            "citation_count": 1,
+            "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+            "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "reference_found": false
+          },
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "problem",
+        "finding_ids": [
+          "F003"
+        ],
+        "evidence": [
+          {
+            "quote": "patient interviews",
+            "locator": "restricted_data[1]"
+          }
+        ],
+        "restricted_data_checks": [
+          {
+            "kind": "patient interviews",
+            "locator": "restricted_data[1]",
+            "basis_reported": false,
+            "basis_matches_authority_terms": false
+          }
+        ]
+      },
+      "copyright_license": {
+        "status": "problem",
+        "finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "evidence": [
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          },
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          }
+        ]
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "limits": [
+    "Absence findings mean 'not reported in the supplied version', not proof of misconduct or absence of approval.",
+    "Plagiarism, fabrication, falsification and redundant publication require external/original evidence; overlap and identical hashes are investigation signals only.",
+    "Authorship roles, funding truth, licence validity and ethics approval authenticity require human/source-document verification.",
+    "No journal clause or AI policy is assumed when a target guideline is absent.",
+    "output_contract field 'custom_missing' remains null: no evidenced value from this run"
+  ],
+  "change_records": [
+    {
+      "stage": "declarations",
+      "action": "locate explicit declaration evidence and search scope"
+    },
+    {
+      "stage": "risk_rules",
+      "action": "bind each finding to quote, locator, severity and coverage facet"
+    },
+    {
+      "stage": "coverage",
+      "action": "separate checked/problem/not_applicable/not_checked",
+      "values_fabricated": false
+    }
+  ],
+  "output_contract": {
+    "case_id": null,
+    "status": null,
+    "审查报告": null,
+    "依据与边界": null,
+    "结果状态": null,
+    "custom_missing": null
+  },
+  "output_contract_fields": [
+    "case_id",
+    "status",
+    "审查报告",
+    "依据与边界",
+    "结果状态",
+    "custom_missing"
+  ],
+  "审查报告": [
+    {
+      "rule": "compliance.citation_reference_mismatch",
+      "category": "引用规范",
+      "severity": "high",
+      "facet": "citation_integrity",
+      "kind": "verified_text_signal",
+      "verdict": "numeric_citation_without_reference_entry",
+      "location": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+      "excerpt": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+      "basis": "Numeric citation [2] occurs in the body but no matching numbered entry was found in the supplied references.",
+      "fix": "Add the missing reference entry or correct the citation number after checking the bibliography.",
+      "id": "F001"
+    },
+    {
+      "rule": "compliance.funding_award_mismatch",
+      "category": "基金信息",
+      "severity": "medium",
+      "facet": "conflicts_of_interest",
+      "kind": "verified_metadata_signal",
+      "verdict": "supplied_award_not_found_in_funding_statement",
+      "location": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+      "excerpt": "Funding: The study received no external funding.",
+      "basis": "Supplied award identifier 'ERC-2024-17' was not located in the manuscript funding evidence.",
+      "fix": "Reconcile the funder/award record with the actual funding statement; correct either source after verification.",
+      "id": "F002"
+    },
+    {
+      "rule": "compliance.restricted_data_basis_missing",
+      "category": "隐私与数据合规",
+      "severity": "high",
+      "facet": "privacy",
+      "kind": "reporting_gap",
+      "verdict": "authorisation_not_reported_not_unlawful_verdict",
+      "location": "restricted_data[1]",
+      "excerpt": "patient interviews",
+      "basis": "Restricted/personal/unpublished data use is declared but no authorisation, consent, ethics or licence basis is recorded.",
+      "fix": "Record the actual lawful/ethical access basis and its scope; do not infer permission from data possession.",
+      "id": "F003"
+    },
+    {
+      "rule": "compliance.third_party_license_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "permission_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "Third-party reuse is declared but no licence/permission basis is recorded.",
+      "fix": "Record the licence identifier or permission evidence and verify its reuse conditions.",
+      "id": "F004"
+    },
+    {
+      "rule": "compliance.third_party_source_missing",
+      "category": "版权与许可",
+      "severity": "medium",
+      "facet": "copyright_license",
+      "kind": "reporting_gap",
+      "verdict": "source_not_reported_not_infringement_verdict",
+      "location": "third_party[1]",
+      "excerpt": "Figure 2 flowchart",
+      "basis": "A supplied third-party material record has no source/citation; attribution cannot be checked.",
+      "fix": "Add the original source and required attribution, or replace the material.",
+      "id": "F005"
+    }
+  ],
+  "依据与边界": {
+    "manuscript_quotes": [
+      {
+        "finding_id": "F001",
+        "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+        "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+      },
+      {
+        "finding_id": "F002",
+        "quote": "Funding: The study received no external funding.",
+        "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+      },
+      {
+        "finding_id": "F003",
+        "quote": "patient interviews",
+        "locator": "restricted_data[1]"
+      },
+      {
+        "finding_id": "F004",
+        "quote": "Figure 2 flowchart",
+        "locator": "third_party[1]"
+      },
+      {
+        "finding_id": "F005",
+        "quote": "Figure 2 flowchart",
+        "locator": "third_party[1]"
+      }
+    ],
+    "declarations": {
+      "authorship": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Author contributions: All authors designed the study, checked the analysis, and approved the manuscript.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 30; lines 22-22",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0030",
+            "start": 1924,
+            "end": 2028,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "author\\s+contributions?|contributorship|CRediT|作者贡献|署名|贡献声明"
+        }
+      },
+      "conflicts_of_interest": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Competing interests: The authors declare no competing interests.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 31; lines 23-23",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0031",
+            "start": 2029,
+            "end": 2093,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "conflicts?\\s+of\\s+interest|competing\\s+interests?|利益冲突|竞争性利益"
+        }
+      },
+      "ethics_approval": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Ethics approval was granted by the University Institutional Review Board under protocol IRB-2024-017.",
+            "locator": "p.1; 2 Methods; para 8; sentence 17; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0017",
+            "start": 1042,
+            "end": 1143,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "ethics\\s+(?:committee|approval|review)|institutional\\s+review\\s+board|\\bIRB\\b|approved\\s+by.{0,60}(?:ethics|institutional)|伦理委员会|伦理审批|伦理审查|批准编号"
+        }
+      },
+      "informed_consent": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "All participants provided written informed consent before enrolment.",
+            "locator": "p.1; 2 Methods; para 8; sentence 18; lines 12-12",
+            "page": 1,
+            "paragraph": 8,
+            "sentence_id": "S0018",
+            "start": 1144,
+            "end": 1212,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "informed\\s+consent|consent\\s+(?:was\\s+)?(?:obtained|waived)|知情同意|豁免知情同意"
+        }
+      },
+      "data_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Data availability: De-identified aggregate data are available in the institutional repository under accession DA-104.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 28; lines 20-20",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0028",
+            "start": 1713,
+            "end": 1830,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "data\\s+availability|availability\\s+of\\s+(?:the\\s+)?data|data\\s+(?:are|is)\\s+available|数据可用性|数据可(?:用|获取|公开)"
+        }
+      },
+      "code_availability": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Code availability: The analysis source code is available at the same accession, version 1.0.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 29; lines 21-21",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0029",
+            "start": 1831,
+            "end": 1923,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "code\\s+availability|availability\\s+of\\s+(?:the\\s+)?code|source\\s+code\\s+(?:is|are)\\s+available|代码可用性|代码(?:公开|可获取)"
+        }
+      },
+      "ai_use_disclosure": {
+        "reported": false,
+        "evidence": [],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "AI\\s+use\\s+disclosure|artificial\\s+intelligence\\s+disclosure|(?:use|declaration)\\s+of\\s+AI|during\\s+the\\s+preparation.{0,100}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|(?:we\\s+(?:acknowledge|declare)|the\\s+authors\\s+(?:acknowledge|declare)).{0,60}(?:AI|artificial\\s+intelligence|ChatGPT|GPT[- ]?\\d|language\\s+model)|人工智能使用声明|生成式人工智能使用.{0,20}声明"
+        }
+      },
+      "funding": {
+        "reported": true,
+        "evidence": [
+          {
+            "source": "case manuscript",
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24",
+            "page": 1,
+            "paragraph": 13,
+            "sentence_id": "S0032",
+            "start": 2094,
+            "end": 2142,
+            "exact_match": true
+          }
+        ],
+        "search_scope": {
+          "manuscript_sha256": "2c9d2eeacd9eaeb5e6adf4517cbbe95b6e66f8f8264be86ea3b12c8ff0d0cffa",
+          "sentences": 36,
+          "pattern": "\\bfunding\\b|financial\\s+support|grant\\s+(?:number|no\\.)|基金|资助"
+        }
+      }
+    },
+    "comparison_evidence": [],
+    "citation_reconciliation": [
+      {
+        "citation_key": "2",
+        "citation_count": 1,
+        "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+        "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+        "reference_found": false
+      },
+      {
+        "citation_key": "1",
+        "reference_found": true,
+        "citation_count": 0,
+        "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+        "reference_quote": "[1] Example, A. (2020).",
+        "status": "not_cited_requires_human_check"
+      }
+    ],
+    "restricted_data_checks": [
+      {
+        "kind": "patient interviews",
+        "locator": "restricted_data[1]",
+        "basis_reported": false,
+        "basis_matches_authority_terms": false
+      }
+    ],
+    "funding_checks": [
+      {
+        "funder": "Example Research Council",
+        "award_id": "ERC-2024-17",
+        "funder_reported": false,
+        "award_reported": false,
+        "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+      }
+    ],
+    "pending_review": [],
+    "coverage_matrix": {
+      "text_reuse": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied comparison corpus; plagiarism cannot be determined"
+      },
+      "data_image_integrity": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose"
+      },
+      "authorship": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "conflicts_of_interest": {
+        "status": "problem",
+        "finding_ids": [
+          "F002"
+        ],
+        "evidence": [
+          {
+            "quote": "Funding: The study received no external funding.",
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ],
+        "funding_checks": [
+          {
+            "funder": "Example Research Council",
+            "award_id": "ERC-2024-17",
+            "funder_reported": false,
+            "award_reported": false,
+            "locator": "p.1; 4 Discussion; para 13; sentence 32; lines 24-24"
+          }
+        ]
+      },
+      "ethics_approval": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "informed_consent": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "data_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "code_availability": {
+        "status": "checked",
+        "finding_ids": [],
+        "evidence": []
+      },
+      "duplicate_publication": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no supplied prior-publication corpus"
+      },
+      "ai_use_disclosure": {
+        "status": "not_applicable_unless_policy_requires",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no AI-assisted manuscript/analysis use detected; AI as research subject alone is not use"
+      },
+      "citation_integrity": {
+        "status": "problem",
+        "finding_ids": [
+          "F001"
+        ],
+        "evidence": [
+          {
+            "quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7"
+          }
+        ],
+        "citation_reconciliation": [
+          {
+            "citation_key": "2",
+            "citation_count": 1,
+            "citation_locator": "p.1; 1 Introduction; para 5; sentence 9; lines 7-7",
+            "citation_quote": "Prior studies motivate controlled evaluation of coaching programmes [2].",
+            "reference_found": false
+          },
+          {
+            "citation_key": "1",
+            "reference_found": true,
+            "citation_count": 0,
+            "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+            "reference_quote": "[1] Example, A. (2020).",
+            "status": "not_cited_requires_human_check"
+          }
+        ]
+      },
+      "privacy": {
+        "status": "problem",
+        "finding_ids": [
+          "F003"
+        ],
+        "evidence": [
+          {
+            "quote": "patient interviews",
+            "locator": "restricted_data[1]"
+          }
+        ],
+        "restricted_data_checks": [
+          {
+            "kind": "patient interviews",
+            "locator": "restricted_data[1]",
+            "basis_reported": false,
+            "basis_matches_authority_terms": false
+          }
+        ]
+      },
+      "copyright_license": {
+        "status": "problem",
+        "finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "evidence": [
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          },
+          {
+            "quote": "Figure 2 flowchart",
+            "locator": "third_party[1]"
+          }
+        ]
+      },
+      "journal_requirements": {
+        "status": "not_checked",
+        "finding_ids": [],
+        "evidence": [],
+        "reason": "no target guideline supplied; no requirements were invented"
+      }
+    }
+  },
+  "结果状态": {
+    "passed": [
+      "authorship",
+      "code_availability",
+      "conflicts_of_interest",
+      "data_availability",
+      "ethics_approval",
+      "informed_consent",
+      "reference_not_cited_requires_human_check:1",
+      "reference_screened:1"
+    ],
+    "problems": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005"
+    ],
+    "pending_review": [],
+    "not_checked": [
+      "text_reuse: no supplied comparison corpus; plagiarism cannot be determined",
+      "data_image_integrity: no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose",
+      "duplicate_publication: no supplied prior-publication corpus",
+      "journal_requirements: no target guideline supplied; no requirements were invented"
+    ]
+  },
+  "custom_missing": null
+}

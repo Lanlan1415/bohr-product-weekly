@@ -1,0 +1,9 @@
+{
+  "case_id": "illustrative-contract-case",
+  "output_contract": {
+    "interpretation": "five-part interpretation with source-bound evidence",
+    "evidence_and_risks": "thresholds, comparisons and causal boundary",
+    "confirmation_items": "source-bound review tasks",
+    "custom_review_note": null
+  }
+}

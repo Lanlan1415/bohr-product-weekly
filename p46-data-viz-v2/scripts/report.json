@@ -1,0 +1,378 @@
+{
+  "schema_version": "chart-bench/v2",
+  "scenarios": [
+    {
+      "scenario": "clean",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "empty_table",
+      "expected": [
+        "data.no_rows"
+      ],
+      "fired": [
+        "data.no_rows"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "partial_blank_err",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "missing_unit",
+      "expected": [
+        "axis.y_unit_missing"
+      ],
+      "fired": [
+        "axis.y_unit_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "unknown_column",
+      "expected": [
+        "encoding.column_missing"
+      ],
+      "fired": [
+        "encoding.column_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "text_in_numeric",
+      "expected": [
+        "encoding.not_numeric"
+      ],
+      "fired": [
+        "encoding.column_missing",
+        "encoding.not_numeric"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "n_mismatch",
+      "expected": [
+        "caption.n_mismatch"
+      ],
+      "fired": [
+        "caption.n_mismatch"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "missing_required_channel",
+      "expected": [
+        "encoding.required_channel_unmapped"
+      ],
+      "fired": [
+        "encoding.required_channel_unmapped"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "unknown_chart_kind",
+      "expected": [
+        "encoding.unknown_chart_kind"
+      ],
+      "fired": [
+        "encoding.unknown_chart_kind"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "unknown_comparison",
+      "expected": [
+        "annotation.unknown_comparison"
+      ],
+      "fired": [
+        "annotation.unknown_comparison"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "paths_not_text",
+      "expected": [
+        "export.no_live_text"
+      ],
+      "fired": [
+        "export.no_live_text"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "low_dpi",
+      "expected": [
+        "export.low_dpi"
+      ],
+      "fired": [
+        "export.low_dpi",
+        "export.png_dpi_mismatch"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "cjk_labels",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "glyph_missing",
+      "expected": [
+        "font.glyph_missing"
+      ],
+      "fired": [
+        "font.glyph_missing",
+        "font.render_warning"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "time_as_bars",
+      "expected": [
+        "encoding.time_as_bars"
+      ],
+      "fired": [
+        "encoding.time_as_bars"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "truncated_baseline",
+      "expected": [
+        "axis.truncated_baseline"
+      ],
+      "fired": [
+        "axis.truncated_baseline"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "log_nonpositive",
+      "expected": [
+        "axis.log_nonpositive"
+      ],
+      "fired": [
+        "runtime.failed"
+      ],
+      "missing": [
+        "axis.log_nonpositive"
+      ],
+      "spurious": [],
+      "status": "undetermined",
+      "pass": false
+    },
+    {
+      "scenario": "too_many_categories",
+      "expected": [
+        "read.too_many_categories"
+      ],
+      "fired": [
+        "read.too_many_categories"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "errorbar_meaning_missing",
+      "expected": [
+        "annotation.errorbar_meaning_missing"
+      ],
+      "fired": [
+        "annotation.errorbar_meaning_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "heatmap_clipped",
+      "expected": [
+        "color.range_clipped"
+      ],
+      "fired": [
+        "color.range_clipped"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "heatmap_undeclared",
+      "expected": [
+        "color.range_undeclared"
+      ],
+      "fired": [
+        "color.range_undeclared"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "heatmap_clean",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "panel_missing",
+      "expected": [
+        "layout.panel_missing"
+      ],
+      "fired": [
+        "layout.panel_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "label_truncated",
+      "expected": [
+        "input.label_truncated"
+      ],
+      "fired": [
+        "input.label_truncated",
+        "layout.text_overflow"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "title_missing",
+      "expected": [
+        "annotation.title_missing"
+      ],
+      "fired": [
+        "annotation.title_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "dual_axis",
+      "expected": [
+        "encoding.dual_axis_unsupported"
+      ],
+      "fired": [
+        "encoding.dual_axis_unsupported"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "duplicate_bars",
+      "expected": [
+        "data.duplicate_marks"
+      ],
+      "fired": [
+        "data.duplicate_marks"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "missing_numeric",
+      "expected": [
+        "data.missing_numeric"
+      ],
+      "fired": [
+        "data.missing_numeric"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "histogram_clean",
+      "expected": [],
+      "fired": [
+        "render.failed"
+      ],
+      "missing": [],
+      "spurious": [
+        "render.failed",
+        "selfcheck_histogram_count_mismatch"
+      ],
+      "status": "undetermined",
+      "pass": false
+    }
+  ],
+  "totals": {
+    "passed": 27,
+    "of": 29
+  },
+  "note": "One planted defect per scenario plus rendered-geometry, caption and accessibility assertions. Runtime images are written to a temporary directory, never shipped."
+}

@@ -1,0 +1,62 @@
+{
+  "_note": "合成接口示例，不是正式案例答案。由 compliancecheck.py 对 examples/case.json 的实际 clean 输出生成；可用同一命令复跑。",
+  "case_id": "compliance-clean-smoke",
+  "schema_version": "source-review/v1",
+  "status": "clean",
+  "audit_report": [],
+  "evidence_bounds": {
+    "manuscript_quotes": [],
+    "declarations": {
+      "authorship": {"reported": true},
+      "conflicts_of_interest": {"reported": true},
+      "ethics_approval": {"reported": true},
+      "informed_consent": {"reported": true},
+      "data_availability": {"reported": true},
+      "code_availability": {"reported": true},
+      "funding": {"reported": true}
+    },
+    "comparison_evidence": [],
+    "citation_reconciliation": [
+      {"citation_key": "1", "reference_found": true, "citation_count": 0,
+       "reference_locator": "p.1; References; para 15; sentence 34; lines 27-27",
+       "reference_quote": "[1] Example, A. (2020).", "status": "not_cited_requires_human_check"}
+    ],
+    "restricted_data_checks": [],
+    "funding_checks": [],
+    "pending_review": []
+  },
+  "result_state": {
+    "passed": [
+      "authorship",
+      "code_availability",
+      "conflicts_of_interest",
+      "data_availability",
+      "ethics_approval",
+      "informed_consent",
+      "reference_screened:1",
+      "reference_not_cited_requires_human_check:1"
+    ],
+    "problems": [],
+    "pending_review": [],
+    "not_checked": [
+      "text_reuse: no supplied comparison corpus; plagiarism cannot be determined",
+      "data_image_integrity: no original image/data integrity evidence supplied; fabrication/falsification cannot be inferred from prose",
+      "duplicate_publication: no supplied prior-publication corpus",
+      "journal_requirements: no target guideline supplied; no requirements were invented"
+    ]
+  },
+  "severity_counts": {},
+  "checked": {
+    "full_manuscript": true,
+    "subject_mode": "human",
+    "original_data_detected": true,
+    "study_code_detected": true,
+    "ai_assistance_detected": false
+  },
+  "limits": [
+    "Absence findings mean 'not reported in the supplied version', not proof of misconduct or absence of approval.",
+    "Plagiarism, fabrication, falsification and redundant publication require external/original evidence; overlap and identical hashes are investigation signals only.",
+    "Authorship roles, funding truth, licence validity and ethics approval authenticity require human/source-document verification.",
+    "No journal clause or AI policy is assumed when a target guideline is absent."
+  ]
+}

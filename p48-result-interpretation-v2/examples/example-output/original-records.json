@@ -1,0 +1,58 @@
+[
+  {
+    "sample": "S1",
+    "batch": "A",
+    "cycle": "1",
+    "hardness": "10.0",
+    "group": "control"
+  },
+  {
+    "sample": "S2",
+    "batch": "A",
+    "cycle": "2",
+    "hardness": "10.1",
+    "group": "control"
+  },
+  {
+    "sample": "S3",
+    "batch": "B",
+    "cycle": "3",
+    "hardness": "9.9",
+    "group": "control"
+  },
+  {
+    "sample": "S4",
+    "batch": "B",
+    "cycle": "4",
+    "hardness": "10.2",
+    "group": "control"
+  },
+  {
+    "sample": "S5",
+    "batch": "B",
+    "cycle": "5",
+    "hardness": "9.8",
+    "group": "treated"
+  },
+  {
+    "sample": "S6",
+    "batch": "B",
+    "cycle": "6",
+    "hardness": "10.0",
+    "group": "treated"
+  },
+  {
+    "sample": "S7",
+    "batch": "B",
+    "cycle": "7",
+    "hardness": "10.05",
+    "group": "treated"
+  },
+  {
+    "sample": "S8",
+    "batch": "B",
+    "cycle": "8",
+    "hardness": "50.0",
+    "group": "treated"
+  }
+]

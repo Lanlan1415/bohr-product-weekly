@@ -1,0 +1,56 @@
+{
+  "schema_version": "p115-structure-v2-local-verification/v1",
+  "scope": "Local synthetic regression only; not official case results or a platform score.",
+  "challenge_id": "challenge-16d4414d",
+  "baseline_reference": {
+    "attempt_id": 102251,
+    "personal_best_score": 76,
+    "source": "user-supplied and local attempts_20261211_page3.json"
+  },
+  "original_package_unchanged": true,
+  "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "suites": [
+    {
+      "suite": "bench_logic_v2.py",
+      "exit_code": 0,
+      "passed": 17,
+      "total": 17,
+      "stdout": "{\"suite\": \"logic_v2\", \"passed\": 17, \"total\": 17, \"failed\": 0}\n17/17 pass\n",
+      "stderr": ""
+    },
+    {
+      "suite": "bench_logic_case.py",
+      "exit_code": 0,
+      "passed": 23,
+      "total": 23,
+      "stdout": "{\"suite\": \"logic_case\", \"passed\": 23, \"total\": 23, \"failed\": 0}\n23/23 pass\n",
+      "stderr": ""
+    },
+    {
+      "suite": "probe_logic_case.py",
+      "exit_code": 0,
+      "passed": 14,
+      "total": 14,
+      "stdout": "{\"suite\": \"logic_hostile\", \"passed\": 14, \"total\": 14, \"failed\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "suite": "bench_structure.py",
+      "exit_code": 0,
+      "passed": 28,
+      "total": 28,
+      "stdout": "PASS  clean                        missing=[] spurious=[]\nPASS  no_manuscript                missing=[] spurious=[]\nPASS  no_diagnosis                 missing=[] spurious=[]\nPASS  dimension_missing            missing=[] spurious=[]\nPASS  dimension_unknown            missing=[] spurious=[]\nPASS  research_question_missing    missing=[] spurious=[]\nPASS  question_absent_from_text    missing=[] spurious=[]\nPASS  contribution_unanchored      missing=[] spurious=[]\nPASS  finding_no_evidence          missing=[] spurious=[]\nPASS  evidence_fabricated          missing=[] spurious=[]\nPASS  finding_no_locator           missing=[] spurious=[]\nPASS  style_as_defect              missing=[] spurious=[]\nPASS  suggestion_missing           missing=[] spurious=[]\nPASS  suggestion_no_action         missing=[] spurious=[]\nPASS  suggestion_orphaned          missing=[] spurious=[]\nPASS  multiple_claims              missing=[] spurious=[]\nPASS  claim_without_support        missing=[] spurious=[]\nPASS  circular_support             missing=[] spurious=[]\nPASS  support_weaker_than_claim    missing=[] spurious=[]\nPASS  duplicate_paragraph          missing=[] spurious=[]\nPASS  section_interleaved          missing=[] spurious=[]\nPASS  conclusion_exceeds_scope     missing=[] spurious=[]\nPASS  limitations_missing          missing=[] spurious=[]\nPASS  promise_not_delivered        missing=[] spurious=[]\nPASS  abstract_overclaim           missing=[] spurious=[]\nPASS  abstract_conclusion_mismatch missing=[] spurious=[]\nPASS  finding_locator_vague        missing=[] spurious=[]\nPASS  suggestion_not_executable    missing=[] spurious=[]\n\n28/28 pass\n",
+      "stderr": ""
+    },
+    {
+      "suite": "bench_sections.py",
+      "exit_code": 0,
+      "passed": 51,
+      "total": 51,
+      "stdout": "PASS  clean:conclusion_extract     spurious=[]\nPASS  clean:claim_verify           spurious=[]\nPASS  clean:compare_docs           spurious=[]\nPASS  clean:formula                spurious=[]\nPASS  clean:reproduce              spurious=[]\nPASS  clean:qa                     spurious=[]\nPASS  clean:paper_draft            spurious=[]\nPASS  clean:structure_logic        spurious=[]\nPASS  clean:results_discussion     spurious=[]\nPASS  clean:proposal               spurious=[]\nPASS  clean:longdoc                spurious=[]\nPASS  clean:dissemination          spurious=[]\nPASS  clean:mindmap                spurious=[]\nPASS  ce_no_cond             missing=[]\nPASS  ce_no_loc              missing=[]\nPASS  ce_hedge               missing=[]\nPASS  cv_no_ev               missing=[]\nPASS  cv_unrelated           missing=[]\nPASS  cv_support             missing=[]\nPASS  cd_no_schema           missing=[]\nPASS  cd_missing             missing=[]\nPASS  fo_braces              missing=[]\nPASS  fo_dim                 missing=[]\nPASS  fo_undef               missing=[]\nPASS  rp_no_env              missing=[]\nPASS  rp_param_src           missing=[]\nPASS  rp_no_tol              missing=[]\nPASS  qa_uncited             missing=[]\nPASS  qa_unknown             missing=[]\nPASS  pd_missing             missing=[]\nPASS  pd_uncited             missing=[]\nPASS  sl_multi               missing=[]\nPASS  sl_orphan              missing=[]\nPASS  rd_causal              missing=[]\nPASS  rd_unitless            missing=[]\nPASS  pr_no_measure          missing=[]\nPASS  pr_no_tl               missing=[]\nPASS  mm_edge_dangling       missing=[]\nPASS  mm_edge_notype         missing=[]\nPASS  mm_edge_nobasis        missing=[]\nPASS  mm_kind_missing        missing=[]\nPASS  mm_decorative          missing=[]\nPASS  ld_dangling            missing=[]\nPASS  fp_rd_pointer          spurious=[]\nPASS  fp_rd_stats            spurious=[]\nPASS  fp_rd_dataref          spurious=[]\nPASS  fp_pd_pointer          spurious=[]\nPASS  fp_pd_material         spurious=[]\nPASS  fp_qa_stats            spurious=[]\nPASS  fp_diss_stats          spurious=[]\nPASS  fp_map_labels          spurious=[]\n\n51/51 pass\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "total_scenarios": 133
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "experimental-result-bench/v2",
+  "scenarios": [
+    {
+      "scenario": "grouped_iqr_and_physical_flags",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "outlier_effect_and_retention",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "three_hypothesis_boundaries",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "trend_not_story_descriptive",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "effect_sizes_and_influence_sensitivity",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "five_split_paired_effect",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "paired_ci_present",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "spc_three_explicit_rules",
+      "pass": true,
+      "detail": [
+        "beyond_3_sigma",
+        "run_8_same_side",
+        "trend_6_monotonic"
+      ]
+    },
+    {
+      "scenario": "no_invented_spc_reference",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "units_not_causally_or_arbitrarily_converted",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "censoring_not_zero",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "duplicate_pairs_not_last_row_wins",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "csv_cli_contract_determinism",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "artifact_manifest_and_engine_hashes",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "separate_run_record_has_final_artifact_checksums",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "early_skeleton_written_before_failure",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "source_row_trace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "structured_refusal_with_original_contract",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "corrupt_case_preserves_spec_identity",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "corrupt_case_uses_flagged_filename_fallback",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "nested_contract_gap_is_explicit",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "xlsx_zip_xml_real_fallback",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "xlsx_missing_optional_dependency_named",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "scipy_missing_optional_dependency_named",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "timeout_is_structured_partial",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "source_size_guard_refuses_before_analysis",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "real_cli_emits_machine_readable_summary",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "scenario": "unwritable_output_is_not_silent_success",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "totals": {
+    "passed": 28,
+    "of": 28
+  },
+  "scope": "synthetic developer self-checks only; not official case results or platform scores",
+  "determinism_scope": "result.json bytes; timing/checksums are isolated in run-record.json",
+  "environment": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "openpyxl": null,
+    "scipy": null,
+    "numpy": null
+  }
+}

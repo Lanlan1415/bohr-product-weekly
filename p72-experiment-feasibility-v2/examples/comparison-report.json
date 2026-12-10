@@ -1,0 +1,50 @@
+{
+  "schema_version": "local-synthetic-comparison/v1",
+  "note": "Synthetic regression only; not platform scores or formal case answers.",
+  "changed_verdicts": [
+    {
+      "scenario": "finite_parameter_domain_blocks_outside_value",
+      "v1_status": "clean",
+      "v2_status": "blocked",
+      "expected": "blocked"
+    },
+    {
+      "scenario": "empty_parameter_domain_is_unknown",
+      "v1_status": "clean",
+      "v2_status": "review",
+      "expected": "review"
+    },
+    {
+      "scenario": "shared_material_shortage_blocks",
+      "v1_status": "clean",
+      "v2_status": "blocked",
+      "expected": "blocked"
+    },
+    {
+      "scenario": "lead_time_past_deadline_blocks",
+      "v1_status": "clean",
+      "v2_status": "blocked",
+      "expected": "blocked"
+    },
+    {
+      "scenario": "capability_conversion_is_explicit",
+      "v1_status": "review",
+      "v2_status": "blocked",
+      "expected": "blocked"
+    },
+    {
+      "scenario": "ethics_without_explicit_scope_is_not_reported",
+      "v1_status": "clean",
+      "v2_status": "review",
+      "expected": "review"
+    },
+    {
+      "scenario": "wrong_scope_approval_does_not_cover_humans",
+      "v1_status": "clean",
+      "v2_status": "blocked",
+      "expected": "blocked"
+    }
+  ],
+  "changed_count": 7,
+  "unchanged_count": 23
+}
