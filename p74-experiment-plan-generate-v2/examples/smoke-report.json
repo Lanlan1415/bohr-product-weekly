@@ -1,6 +1,6 @@
 {
   "round": "smoke",
-  "engine_schema": "experiment-plan-generate/v1",
+  "engine_schema": "experiment-plan-generate/v2",
   "total": 12,
   "passed": 12,
   "failed": 0,

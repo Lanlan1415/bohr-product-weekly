@@ -191,6 +191,19 @@ def semantic_guards():
     checks.append(("conflict_gap_supported", not conflict_result["findings"]
                    and conflict_result["research_gaps"][1]["computed_status"] == "supported_bounded_gap"))
     checks.append(("deterministic_analysis", run(d()) == result))
+    r003 = next(x for x in result["evidence_matrix"] if x["record_id"] == "R003")
+    checks.append(("matrix_exposes_canonical_topics", "graph neural networks" in r003["topics"]
+                   and "GNN" not in r003["topics"]))
+    # Exact permutation oracle: four balanced assignments, extreme split p=1/3.
+    p, total, method = E._permutation_p([1.0, 1.0], [3.0, 3.0])
+    checks.append(("exact_permutation_p_oracle", abs(p - 1 / 3) < 1e-12 and total == 6
+                   and method == "exact_two_sided_permutation"))
+    # A wrong normalized input year cannot silently drive both the table and its audit.
+    time = E.compute_time([
+        {"record_id": "X", "included_in_corpus": True, "year_used": 2021, "year": 2018},
+    ], {"start_year": 2018, "end_year": 2024, "year_basis": "publication"}, {})
+    checks.append(("annual_recomputes_from_source_year", time["annual_counts"][0]["count"] == 1
+                   and time["annual_counts"][3]["count"] == 0))
     return checks
 
 

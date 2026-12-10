@@ -1,5 +1,5 @@
 {
-  "schema_version": "systematic-analysis-bench/v1",
+  "schema_version": "systematic-analysis-bench/v2",
   "fixture": "synthetic_not_official",
   "scenarios": [
     {
@@ -81,11 +81,46 @@
       "scenario": "cli_contract_and_determinism",
       "pass": true,
       "why": ""
+    },
+    {
+      "scenario": "fulltext_vote_requires_fulltext_evidence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "fulltext_vote_on_abstract_only_record_is_invalid",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "duplicate_reviewer_vote_cannot_impersonate_independence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "third_party_cannot_be_an_existing_voter",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "query_ids_and_hit_counts_are_reconciled",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "duplicate_query_aliases_do_not_inflate_resolved_count",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "invalid_votes_and_adjudications_have_durable_audit",
+      "pass": true,
+      "why": ""
     }
   ],
   "totals": {
-    "passed": 16,
-    "of": 16
+    "passed": 23,
+    "of": 23
   },
   "independent_flow_check": "raw=5; duplicate=1; version_link=1; clusters=3; TA=2 excluded+1 advanced; FT=1 included"
 }

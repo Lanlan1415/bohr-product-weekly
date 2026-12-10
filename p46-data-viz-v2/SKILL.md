@@ -5,8 +5,10 @@ description: >
   绘图建议。按字段类型与分析目的选择 bar/line/scatter/box/heatmap/histogram，显式记录
   field/type/channel 编码，输出标题、轴和单位、图例、误差定义、样本量或源行数、色盲友好
   且灰度可辨的系列样式、live-text SVG、300 dpi PNG、PDF、caption、完整 mark_to_row、
-  resolved_spec 与输入哈希。画后回读实际图元坐标和值，检查重叠/错值、裁切、截断基线、
-  双轴、文字越界和导出完整性。用于数据表绘图、分布/比较/趋势/相关/矩阵图及发表级导出。
+  resolved_spec 与输入哈希。支持真实日期时间趋势；画后回读图元与误差线实际 artist 坐标，
+  检查重叠/错值、直方图越界样本、裁切、截断基线、双轴、文字越界和导出完整性。
+  自动选型排除样本编号等标识列，避免把辅助编号冒充测量轴或重复系列。
+  用于数据表绘图、分布/比较/趋势/相关/矩阵图及发表级导出。
   不用于无源数据的示意图、机制图、图像数字化或统计方法选择。
 ---
 
@@ -92,7 +94,8 @@ python -X utf8 /skills/weekly-skill/scripts/chartguard.py \
 
 | 数据类型 + 问题 | 实际图型 | 关键约束 |
 |-|-|-|
-| 时间/有序字段 + 数值，问趋势 | line | x 保持数值顺序；每组独立线型、点形与颜色 |
+| 日期时间字段 + 数值，问趋势 | line | ISO/常见日期解析为真实日期轴并格式化刻度；裸年份仍按数值/有序年份处理 |
+| 时间/有序数值字段 + 数值，问趋势 | line | x 保持数值顺序；每组独立线型、点形与颜色 |
 | 两个连续字段，问相关/配对 | scatter | 不用并列柱丢失配对；缺失坐标不强排到行号 |
 | 分类 + 每类一个数值，问比较 | bar | 从 0 起；同一 x+group 重复会拒绝，先显式聚合 |
 | 分类 + 重复观察，问分布/组间差异 | box + 原始点 | 不只画均值；x×group 分组箱体和每个观察可回溯 |
@@ -116,7 +119,7 @@ Vega-Lite 的 field、type、channel 明确类型模型、`detail` 分组和 `de
 | `caption_n` | 声明样本量；与源行或 n 列对账。未声明时只写 source rows，不把行数冒充独立 n |
 | `errorbar_meaning` | SD/SEM/CI/range 等；进入图注和 SVG description |
 | `ylim`, `y_scale` | 实际应用后检查裁剪、非零柱基线和对数非正值 |
-| `bins`、`bin_edges` | histogram 分箱；不隐藏派生变换 |
+| `bins`、`bin_edges` | histogram 分箱；越界样本绝不钳到端点箱，报 `histogram.out_of_range` 并 blocked |
 | `color_range` | heatmap 色标范围；数据越界为 high |
 | `figsize`、`dpi`、`export` 的 `width_mm` | 画布、默认 300 dpi、栏宽约束和画后实测 |
 | `accessibility_description` | 覆盖自动生成的 SVG 图意描述 |
@@ -126,6 +129,11 @@ Vega-Lite 的 field、type、channel 明确类型模型、`detail` 分组和 `de
 
 - **实际几何回读**：bar 中心与高度、scatter/line/box 原始点、heatmap 格值与源行比对。
   分组柱使用共享类别顺序与 dodge 位置，不再叠在同一坐标。
+- **误差线真实回读**：bar/scatter/line 的 x_err/y_err 从 ErrorbarContainer/LineCollection
+  读取上下端 artist 坐标，不把 spec 中的误差值复制成“已校验”。线性与对数轴的数据区间均对账；
+  负误差长度在渲染前拒绝。
+- **时间与分布完整性**：日期趋势保留 `source_x` 并记录日期变换；histogram 的成员行必须与
+  每行分箱一致，越界值保持 `bin=null`，不能悄悄改变计数。
 - **数据完整性**：必需数值缺失留空并给 `data.missing_numeric`；不把 NULL/空值改成 0。
   完全重复源行保留并提示；bar/heatmap 的重复键会重叠，直接拒绝而非静默丢行。
 - **图面语义**：标题、轴和单位、图例—系列、误差定义、样本量、色标、面板编号均可复核。
@@ -143,7 +151,7 @@ Vega-Lite 的 field、type、channel 明确类型模型、`detail` 分组和 `de
 | `status`, `findings`, `severity_counts` | clean/review/blocked/refused/undetermined、规则与级别 |
 | `case_id` | 原样案例 ID；可读 spec/case 的失败路径同样回填 |
 | `encoding` | 图型、通道、field_types、auto selection、源行数、图元数、分组布局 |
-| `mark_to_row` | 全量源行索引、通道值、系列、误差及实际 rendered 几何，不截到前 200 行 |
+| `mark_to_row` | 全量源行索引、通道值、系列、误差及实际 rendered 几何；含 `rendered_uncertainty` 或柱误差回读，日期行保留 `source_x` |
 | `aggregates` | histogram 边界、计数和成员行；无派生变换时为空 |
 | `artifacts` | svg/png/pdf/caption/mark_to_row/resolved_spec/source_snapshot 的真实路径 |
 | `provenance` | resolved spec 与源表 sha256、引擎/matplotlib/字体/dpi、源快照 |
@@ -179,6 +187,10 @@ SVG 嵌入 `role="img"`、`<title>` 与 `<desc>`；这不等于声称完成人�
 - 字符串展示字段超过 240 字符会截短并报 `input.label_truncated`，不能悄悄当成原文。
 - 字体依赖系统字体目录；缺字或不可解析会报告。像素效果可因 matplotlib/字体版本不同。
 - 自动选型是保守启发式，必须结合 task 和数据字典核对；它不会推断因果或独立实验单位。
+- 日期支持 ISO、`YYYY/MM/DD`、常见带时间格式和 compact `YYYYMMDD`；歧义日期格式仍可能因地区惯例不同，
+  需在数据字典确认。混合时区的日期会统一到 UTC 后再绘图。
+- 正数范围跨越至少 100 倍时，未显式声明 `y_scale` 的 bar/line/scatter 会写入 `y_scale="log"`
+  并给出 low 级 `axis.auto_log`，要求确认科学解释；这不是强制转换或显著性结论。
 
 ## 异常处置
 
@@ -201,19 +213,23 @@ SVG 嵌入 `role="img"`、`<title>` 与 `<desc>`；这不等于声称完成人�
 - Encoding：`encoding.unknown_chart_kind`、`encoding.required_channel_unmapped`、
   `encoding.column_missing`、`encoding.not_numeric`、`encoding.unsupported_channel`、
   `encoding.unsupported_channel_for_kind`、`encoding.dual_axis_unsupported`、
-  `encoding.time_as_bars`、`encoding.drawn_value_mismatch`、`input.encoding_not_object`。
+  `encoding.time_as_bars`、`encoding.drawn_value_mismatch`、`encoding.errorbar_mismatch`、
+  `encoding.invalid_errorbar`、`encoding.ambiguous_line_x`、`encoding.constant_group`、
+  `encoding.temporal_transform_mismatch`、`input.encoding_not_object`。
 - Data：`data.no_rows`、`data.duplicate_marks`、`data.duplicate_rows`、
-  `data.missing_numeric`、`data.small_sample`、`traceability.missing`、`traceability.row_coverage`。
+  `data.missing_numeric`、`data.small_sample`、`histogram.out_of_range`、
+  `histogram.member_mismatch`、`traceability.missing`、`traceability.row_coverage`。
 - Axis/readability：`axis.x_label_missing`、`axis.y_label_missing`、`axis.x_unit_missing`、
   `axis.y_unit_missing`、`axis.value_clipped`、`axis.truncated_baseline`、`axis.log_nonpositive`、
-  `read.too_many_categories`、`layout.panel_missing`、`layout.text_overflow`。
+  `axis.auto_log`、`read.too_many_categories`、`layout.panel_missing`、`layout.text_overflow`。
 - Annotation/series：`annotation.title_missing`、`annotation.errorbar_meaning_missing`、
   `annotation.unknown_comparison`、`caption.n_mismatch`、`error.column_not_drawn`、
   `legend.absent`、`legend.series_mismatch`、`series.missing_from_chart`。
 - Colour：`color.range_clipped`、`color.range_invalid`、`color.range_undeclared`、`color.unit_missing`。
 - Export/font：`export.accessibility_description_missing`、`export.empty_artifact`、`export.low_dpi`、
   `export.no_live_text`、`export.pdf_invalid`、`export.png_dpi_mismatch`、
-  `export.width_invalid`、`export.width_out_of_band`、`font.glyph_missing`、`font.unresolved`。
+  `export.width_invalid`、`export.width_out_of_band`、`export.render_warning`、
+  `font.glyph_missing`、`font.unresolved`、`font.render_warning`。
 - Input/runtime：`input.spec_unreadable`、`input.spec_not_object`、`input.data_unreadable`、
   `input.request_invalid`、`input.label_truncated`、`dependency.unavailable`、`render.failed`、`runtime.failed`。
 
@@ -227,7 +243,10 @@ Python 3.10+，`matplotlib` 3.x、`numpy`；字体度量使用 matplotlib `ft2fo
 
 `examples/example-data.csv`（4 行）与 `examples/example-spec.json` 是本包自建演示，不是官方
 案例。运行本说明 A 命令即可复跑；`examples/example-result.json` 来自真实本地运行，仅规格化
-了输出路径并加 `example_note`，不是预写的官方答案。几何测试还确认示例四根柱中心互不相同。
+了输出路径并加 `example_note`，不是预写的官方答案。几何测试还确认示例四根柱中心互不相同，
+且每根柱的误差线上端都与 `response + response_sd` 的 artist 回读值一致。
+`examples/trend-data.csv` 与 `examples/trend-spec.json` 是日期趋势的最小示例；
+`examples/trend-result.json` 来自一次真实本地日期轴运行，同样不是正式案例答案。
 
 ## 参考机制落地
 
@@ -243,6 +262,7 @@ Python 3.10+，`matplotlib` 3.x、`numpy`；字体度量使用 matplotlib `ft2fo
 python -X utf8 /skills/weekly-skill/scripts/bench_chart.py
 ```
 
-当前 29/29 场景通过。包含 clean baseline、负面规则、重复/缺失/双轴、实际几何、图注语义、
-SVG 可访问性、直方图计数、文字越界、错误退出码与 PNG/PDF/SVG 非空检查。测试图片全部写入
-系统临时目录，不把二进制测试产物打进 Skill。正式案例交付仍以真实 case 的运行结果为准。
+当前 46/46 本地场景通过（`scripts/report.json` 记录实际运行环境）。新增覆盖日期趋势、
+标识列不冒充测量、热图网格选择、非时间相关分析、直方图越界/右端点/非法边界、
+误差线 artist 回读、负误差拒绝、歧义折线 x、单常量组和自动对数声明。测试图片全部写入
+系统临时目录，不把二进制测试产物打进 Skill。这些是本地回归证据，不是平台分数或正式案例结果。

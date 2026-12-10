@@ -138,6 +138,45 @@ def main() -> int:
     add("30_overclaimed_turning_point", row, 4,
         any(x["rule"] == "tr.changepoint_overclaimed" for x in row["result"]["findings"]))
 
+    contract_case = {"case_id": "bad-spec-real-case", "output_contract": {
+        "case_id": "id", "research_product": "result", "evidence_matrix": "matrix", "uncertainty": "limits"}}
+    row = execute(root, "31_refusal_contract", raw="[1]", case=contract_case)
+    add("31_refusal_preserves_contract", row, 5,
+        row["result"]["case_id"] == "bad-spec-real-case"
+        and set(contract_case["output_contract"]) <= set(row["result"])
+        and row["result"].get("failure_record", {}).get("artifacts_written") is True
+        and (root / "31_refusal_contract/nested/out/failure_record.json").exists())
+    s = spec(); s["change_point_config"] = {"min_segment": "two", "alpha": "not-a-number"}
+    add("32_bad_stat_config", execute(root, "32_bad_stat_config", s), 5)
+    s = spec(); s["representative_config"] = {"per_phase": "two"}
+    add("33_bad_representative_quota", execute(root, "33_bad_representative_quota", s), 5)
+    s = spec(); s["evolution_events"][0]["evidence"][0]["locator"] = "p.999"
+    row = execute(root, "34_unlinked_locator", s)
+    add("34_unlinked_locator", row, 4,
+        any(x["rule"] == "tr.evidence_locator_unlinked" for x in row["result"]["findings"]))
+    s = spec(); s["gap_candidates"][0]["evidence"][0]["locator"] = "p.999"
+    row = execute(root, "35_gap_locator_downgrade", s)
+    add("35_gap_locator_downgrade", row, 4,
+        row["result"]["research_gaps"][0]["computed_status"] == "undetermined")
+
+    # A stale result.json must not supply evidence links for the current run.
+    stale_out = root / "36_stale_result/nested/out"
+    stale_out.mkdir(parents=True)
+    (stale_out / "result.json").write_text(json.dumps({"topic_evolution": {"events": [
+        {"event_id": "stale", "evidence": [{"record_id": "OLD", "quote": "stale", "locator": "p.1"}]}]}}), encoding="utf-8")
+    s = spec(); s.pop("gap_candidates")
+    stale_path = root / "36_stale_result/spec.json"
+    stale_path.write_text(json.dumps(s), encoding="utf-8")
+    proc = subprocess.run([sys.executable, "-I", "-X", "utf8", str(CLI), "--spec", str(stale_path),
+                           "--out", str(stale_out)], capture_output=True, text=True, timeout=240)
+    rec = json.loads((stale_out / "reconciliation.json").read_text(encoding="utf-8"))
+    stale_result = json.loads((stale_out / "result.json").read_text(encoding="utf-8"))
+    add("36_stale_result_not_reused", {"exit": proc.returncode, "result": stale_result,
+                                       "valid_result": True, "no_traceback": "Traceback" not in proc.stderr,
+                                       "base_ok": proc.returncode in (0, 3, 4, 5)}, 0,
+        proc.returncode == 0 and rec["summary"]["direct_evidence_links"] == 0
+        and not (stale_out / ".result.pending.json").exists())
+
     passed = sum(x["pass"] for x in checks)
     report = {"schema_version": "trend-hostile/v2", "probes": checks,
               "totals": {"passed": passed, "of": len(checks)}, "temp_root": str(root)}

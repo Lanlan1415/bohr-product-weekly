@@ -33,8 +33,8 @@
       "data_availability",
       "ethics_approval",
       "informed_consent",
-      "reference_screened:1",
-      "reference_not_cited_requires_human_check:1"
+      "reference_not_cited_requires_human_check:1",
+      "reference_screened:1"
     ],
     "problems": [],
     "pending_review": [],

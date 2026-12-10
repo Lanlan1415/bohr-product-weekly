@@ -204,7 +204,9 @@ SCEN = [
         "detected": True, "removed": True, "prespecified": True, "handling": "prespecified instrument failure only",
         "sensitivity_analysis": "all available observations"}), [], "clean", "no_major_defect_detected")),
     ("p_as_probability_of_null_detected", lambda: (d(p_value_statements=[{"name": "wrong p definition", "source_locator": "Discussion",
-        "p_value": 0.03, "claim": "The probability that the null hypothesis is true is 0.03."}]),
+        "p_value": 0.03, "claim": "The probability that the null hypothesis is true is 0.03.",
+        "source_quote": "The probability that the null hypothesis is true is 0.03."}],
+        manuscript_text=TEXT + "\nDiscussion\nThe probability that the null hypothesis is true is 0.03."),
         ["msv.p_probability_of_null_misread"], "blocked", "major_methods_revision")),
     ("nonsignificant_as_equivalence_detected", lambda: (d(p_value_statements=[{"name": "wrong equivalence", "source_locator": "Discussion",
         "p_value": 0.62, "claim": "p=0.62 proves no effect and equivalence."}]),
@@ -264,14 +266,15 @@ def paired_fixture():
     return d(statistical_checks=[{"type": "paired_t", "name": "within-person change",
         "source_locator": "Table 2 paired change", "differences": differences,
         "reported_p": calc["p_value"], "reported_statistic": calc["statistic"],
-        "reported_df": calc["df"], "reported_ci": calc["mean_difference_ci"]}])
+        "reported_df": calc["df"], "reported_ci": calc["mean_difference_ci"],
+        "effect_type": "cohens_dz", "reported_effect_size": calc["cohens_dz"]}])
 
 
 def missing_regression(policy):
-    raw = [{"x": i, "y": 2 * i + 1} for i in range(1, 9)] + [{"x": 9, "y": ""}]
-    return d(raw_data=raw, diagnostics=[{"type": "regression", "name": "raw fit with missing y",
-        "y_column": "y", "x_columns": ["x"], "missing_policy": policy,
-        "check_functional_form": False}])
+    raw = [{"x": i, "z": i * i + (i % 3), "y": 2 * i + 1} for i in range(1, 9)] + [{"x": 9, "z": "", "y": 19}]
+    return d(raw_data=raw, diagnostics=[{"type": "regression", "name": "raw fit with missing z",
+        "y_column": "y", "x_columns": ["x", "z"], "missing_policy": policy,
+        "check_functional_form": True}])
 
 
 # V3 regressions cover the real correctness/recall defects rather than merely
@@ -349,9 +352,10 @@ def main():
         if name == "v3_raw_regression_explicit_complete_cases":
             calc = next(c for c in result["statistical_recalculations"] if c.get("type") == "regression")
             numeric_ok = calc["n"] == 8 and calc["dropped_incomplete_rows"] == 1 and calc["missing_policy"] == "complete_cases"
+            numeric_ok = numeric_ok and calc["ramsey_reset"]["reason"] == "augmented model has zero residual variance" and calc["vif"]["computable"] is True
         if name == "v3_invented_quote_isolated_from_study_report":
             numeric_ok = result["audit_report"] == [] and len(result["review_process_findings"]) == 1
-            quote_match = result["review_process_findings"][0]["location"]["quote_match"]
+            quote_match = result["review_process_findings"][0]["quote_match"]
             numeric_ok = numeric_ok and quote_match["verified"] is False and result["severity_counts"]["high"] == 0
         if name == "v3_pdf_hyphenated_quote_verified":
             calc = next(c for c in result["statistical_recalculations"] if c.get("name") == "primary mean contrast")

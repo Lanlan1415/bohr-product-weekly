@@ -2,8 +2,8 @@
   "schema_version": "scicode-bench/v1",
   "synthetic_inputs": true,
   "totals": {
-    "passed": 24,
-    "of": 24
+    "passed": 27,
+    "of": 27
   },
   "scenarios": [
     {
@@ -172,10 +172,27 @@
       "status": "undetermined",
       "exit_code": 5,
       "fired": [
-        "input.no_rows",
-        "validation.expected_rows",
-        "validation.golden.0",
-        "validation.input_sha256"
+        "input.no_rows"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "sqlite_interruptible_query_timeout",
+      "pass": true,
+      "status": "undetermined",
+      "exit_code": 5,
+      "fired": [
+        "query.timeout"
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "sqlite_query_failure_named",
+      "pass": true,
+      "status": "undetermined",
+      "exit_code": 5,
+      "fired": [
+        "query.failed"
       ],
       "errors": []
     },
@@ -221,6 +238,16 @@
       "status": "clean",
       "exit_code": 0,
       "fired": [],
+      "errors": []
+    },
+    {
+      "scenario": "failed_rerun_discards_stale_analysis",
+      "pass": true,
+      "status": "undetermined",
+      "exit_code": 5,
+      "fired": [
+        "input.no_rows"
+      ],
       "errors": []
     }
   ]

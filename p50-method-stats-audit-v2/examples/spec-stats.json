@@ -94,6 +94,21 @@
       "n2": 35,
       "alternative": "two-sided",
       "confidence": 0.95
+    },
+    {
+      "type": "paired_t",
+      "name": "within-participant change",
+      "source_locator": "Results Table 2",
+      "source_quote": "The intervention improved mean reaction time in this randomized sample.",
+      "differences": [1, 2, 3, 4, 5, 6],
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "reported_p": 0.005933544517592252,
+      "reported_statistic": 4.58257569495584,
+      "reported_df": 5,
+      "reported_ci": [1.536685693019678, 5.4633143069803225],
+      "effect_type": "cohens_dz",
+      "reported_effect_size": 1.8708286933869707
     }
   ],
   "power_analyses": [

@@ -250,6 +250,8 @@ def finding(out, rule, dimension, severity, message, item=None, text="",
 
 
 def evidence_validate(spec, text, findings):
+    if not isinstance(spec, dict):
+        return
     candidates = []
     for key in ("statistical_checks", "checks", "power_analyses", "comparison_families", "p_value_statements", "diagnostics"):
         candidates.extend(x for x in records(spec.get(key)) if isinstance(x, dict))
@@ -259,10 +261,12 @@ def evidence_validate(spec, text, findings):
     for item in candidates:
         q = item.get("source_quote") or item.get("quote")
         if q and text and not source_match(text, q)["verified"]:
-            item = dict(item, source_quote=q, source_locator=item.get("source_locator") or item.get("name"))
+            item = dict(item, source_quote=q, source_locator=item.get("source_locator") or item.get("name"),
+                        basis=f"quotation verification: {json.dumps(source_match(text, q), ensure_ascii=False, sort_keys=True)}")
             finding(findings, "msv.evidence_not_in_source", "reproducibility", "high",
                     "A source_quote supplied for this audit is not present in the manuscript.", item,
                     defect_class="review_evidence_error", scope="review_process",
+                    quote_match=source_match(text, q),
                     suggestion="Replace the quotation with exact manuscript wording or remove the unverified claim.")
     for stmt in records(spec.get("review_findings")):
         if not isinstance(stmt, dict):
@@ -613,8 +617,8 @@ def diagnostics(spec, external_data, text, calculations, findings, used):
                         "coefficients": fit["coefficients"], "rmse": math.sqrt(fit["sse"] / fit["df_resid"]),
                         "durbin_watson": SC.durbin_watson(fit["residuals"]),
                         "breusch_pagan": SC.breusch_pagan(fit["residuals"], fit["design"]),
-                        "ramsey_reset": SC.ramsey_reset(y, x, item.get("reset_power", 3)),
-                        "vif": SC.variance_inflation(x or [])}
+                        "ramsey_reset": SC.ramsey_reset(y, x, item.get("reset_power", 3), complete_cases=complete_cases),
+                        "vif": SC.variance_inflation(x or [], complete_cases=complete_cases)}
                 # Residual vectors are intentionally not repeated in the report.
                 calculations.append(calc)
                 alpha = SC.number(item.get("alpha")) or 0.05

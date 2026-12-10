@@ -1,5 +1,5 @@
 {
-  "schema_version": "screening-rank-v2-smoke/v1",
+  "schema_version": "screening-rank-v3-smoke/v1",
   "official_score": false,
   "scenarios": [
     {

@@ -1,0 +1,47 @@
+{
+  "schema_version": "trend-reconcile-bench/v2",
+  "cases": [
+    {
+      "case": "01_valid_multi_label",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case": "02_tampered_annual_count",
+      "pass": true,
+      "errors": [
+        "annual_total_equals_evidence_rows",
+        "annual_count_2018",
+        "annual_moving_average_2018",
+        "annual_share_2018",
+        "annual_change_2019"
+      ]
+    },
+    {
+      "case": "03_tampered_growth",
+      "pass": true,
+      "errors": [
+        "annual_change_2018"
+      ]
+    },
+    {
+      "case": "04_tampered_topic_share",
+      "pass": true,
+      "errors": [
+        "topic_denominator_x_2018"
+      ]
+    },
+    {
+      "case": "05_tampered_locator",
+      "pass": true,
+      "errors": [
+        "evidence_locator_A_p.1"
+      ]
+    }
+  ],
+  "totals": {
+    "passed": 5,
+    "of": 5
+  },
+  "note": "Tampered artifacts must fail; no official benchmark score implied."
+}

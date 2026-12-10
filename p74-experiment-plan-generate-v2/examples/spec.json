@@ -1,5 +1,6 @@
 {
   "case_id": "demo-plan-generation-001",
+  "schema_version": "experiment-plan-generate/v2",
   "objective": "示例：比较两种处理与两个温度下的相对产率，并形成可排期的前瞻性 2×2 方案；不是正式案例或实测结果。",
   "sources": [
     {"id": "SRC-MANUAL", "kind": "example_device_record", "locator": "示例温控器规格表 rev1（虚构演示资源）"},

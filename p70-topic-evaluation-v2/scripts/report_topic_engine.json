@@ -1,5 +1,5 @@
 {
-  "schema_version": "topic-engine-bench/v2",
+  "schema_version": "topic-engine-bench/v3",
   "synthetic_only": true,
   "scenarios": [
     {
@@ -34,6 +34,61 @@
     },
     {
       "scenario": "transfer_not_method_first",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "transfer_requires_prestudy",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "collision_cross_work_evidence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "counterevidence_cross_work_evidence",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "transfer_requires_difference_boundary",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "search_date_order",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "route_prerequisite_unknown",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "route_validation_unlinked",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "duplicate_claim_id",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "duplicate_prerequisite_id",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "quote_verification_coverage",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "missing_excerpt_not_claimed_verified",
       "pass": true,
       "why": ""
     },
@@ -83,6 +138,11 @@
       "why": ""
     },
     {
+      "scenario": "contract_null_blocks",
+      "pass": true,
+      "why": ""
+    },
+    {
       "scenario": "idempotent_bytes",
       "pass": true,
       "why": ""
@@ -94,7 +154,7 @@
     }
   ],
   "totals": {
-    "passed": 18,
-    "of": 18
+    "passed": 30,
+    "of": 30
   }
 }

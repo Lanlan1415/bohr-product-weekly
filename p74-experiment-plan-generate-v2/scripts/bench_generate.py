@@ -82,6 +82,7 @@ def run_engine_tests():
     expect_spec_error("refuse invalid numeric step", mutated(lambda s: s.update(factors=[{"name": "x", "domain": {"min": 0, "max": 1, "step": 0}}])))
     expect_spec_error("refuse factorial explosion", mutated(lambda s: s["optimization"].update(max_combinations=3)))
     expect_spec_error("refuse nonfinite level", mutated(lambda s: s["factors"][1]["levels"][0].update(value=float("nan"))))
+    expect_spec_error("refuse nonfinite passthrough metadata", mutated(lambda s: s.update(caller_note=float("inf"))))
 
     parsed, count = E._normalise_factors([{"name": "x", "domain": {"min": 0, "max": 0.6, "step": 0.2}}])
     check("decimal finite domain inclusive", count == 4 and [x["value"] for x in parsed[0]["levels"]] == [0.0, 0.2, 0.4, 0.6])
@@ -114,7 +115,7 @@ def run_engine_tests():
     r = expect_rule("pending safety puts execution on hold", mutated(lambda s: s["plan_template"].update(safety={"status": "pending"})), "safety.approval_pending", "blocked")
     check("pending approval HOLD is explicit", r.get("selected_plan", {}).get("execution_gate") == "HOLD")
     expect_rule("ethics exemption needs rationale", mutated(lambda s: s["plan_template"].update(ethics={"status": "not_required"})), "ethics.rationale_missing", "review")
-    expect_rule("missing resource blocks execution", mutated(lambda s: s["plan_template"]["materials"][0].update(state="missing")), "materials.unavailable", "blocked")
+    expect_rule("missing resource blocks execution", mutated(lambda s: s["plan_template"]["materials"][0].update(state="missing")), "resource.constraint_failed", "blocked")
     expect_rule("criterion scale bounds required for clean", mutated(lambda s: s["optimization"]["criteria"][0].pop("scale_bounds")), "criterion.bounds_derived", "review")
 
     def no_evidence(s):
@@ -185,7 +186,8 @@ def run_engine_tests():
     r = expect_rule("missing candidate resource cannot win", mutated(missing_candidate_equipment), "equipment.missing", "blocked")
     check("missing candidate equipment is gated", r.get("selected_plan", {}).get("plan_id") in ("P1", "P2"))
     r = expect_rule("unavailable resource is a hard gate", mutated(lambda s: s["candidate_plans"][0].update(materials=[{"id": "MAT-1", "name": "x", "state": "missing", "source": "SRC-PILOT"}, {"id": "MAT-2", "name": "y", "state": "present", "source": "SRC-PILOT"}])), "materials.unavailable")
-    check("unavailable resource design is eliminated", r.get("selected_plan", {}).get("plan_id") != "P1")
+    p1 = next(x for x in r.get("candidate_summaries", []) if x["plan_id"] == "P1")
+    check("unavailable resource design is eliminated", p1["gate_status"] == "failed" and r.get("selected_plan", {}).get("plan_id") != "P1")
     r = expect_rule("missing cost is unknown not zero", mutated(lambda s: [c.update(cost_items=[]) for c in s["candidate_plans"]]), "cost.missing", "blocked")
     check("missing cost has no selected plan", r.get("selected_plan") is None)
     expect_rule("negative cost rejected", mutated(lambda s: s["candidate_plans"][0]["cost_items"][0].update(quantity=-1)), "cost.invalid_item", "blocked")

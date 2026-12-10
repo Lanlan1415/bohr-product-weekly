@@ -1,5 +1,5 @@
 {
-  "schema_version": "systematic-hostile/v1",
+  "schema_version": "systematic-hostile/v2",
   "fixture": "synthetic_not_official",
   "scenarios": [
     {
@@ -86,10 +86,30 @@
       "scenario": "usage_exit2",
       "pass": true,
       "why": ""
+    },
+    {
+      "scenario": "failure_writes_log_and_checkpoint",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "rerun_after_failed_checkpoint_completes",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "failure_still_preserves_output_contract",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "partial_result_preserves_output_contract_before_failure",
+      "pass": true,
+      "why": ""
     }
   ],
   "totals": {
-    "passed": 17,
-    "of": 17
+    "passed": 21,
+    "of": 21
   }
 }

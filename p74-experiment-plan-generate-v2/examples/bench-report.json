@@ -1,8 +1,8 @@
 {
   "schema": "bench-generate/v1",
-  "engine_schema": "experiment-plan-generate/v1",
-  "total": 75,
-  "passed": 75,
+  "engine_schema": "experiment-plan-generate/v2",
+  "total": 101,
+  "passed": 101,
   "failed": 0,
   "clean_baseline_findings": 0,
   "results": [
@@ -119,7 +119,12 @@
     {
       "name": "refuse nonfinite level",
       "passed": true,
-      "detail": "factor 'temperature' contains an invalid level"
+      "detail": "spec.factors[1].levels[0].value contains a non-finite number; JSON output must remain valid"
+    },
+    {
+      "name": "refuse nonfinite passthrough metadata",
+      "passed": true,
+      "detail": "spec.caller_note contains a non-finite number; JSON output must remain valid"
     },
     {
       "name": "decimal finite domain inclusive",
@@ -239,7 +244,7 @@
     {
       "name": "missing resource blocks execution",
       "passed": true,
-      "detail": "{\"status\": \"blocked\", \"rules\": [\"materials.unavailable\"]}"
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"materials.unavailable\", \"optimize.no_feasible_plan\", \"resource.constraint_failed\"]}"
     },
     {
       "name": "criterion scale bounds required for clean",
@@ -330,6 +335,131 @@
       "name": "malformed candidate is named",
       "passed": true,
       "detail": "{\"status\": \"blocked\", \"rules\": [\"candidate.malformed\"]}"
+    },
+    {
+      "name": "missing candidate resource cannot win",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"equipment.missing\"]}"
+    },
+    {
+      "name": "missing candidate equipment is gated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "unavailable resource is a hard gate",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"materials.unavailable\"]}"
+    },
+    {
+      "name": "unavailable resource design is eliminated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "missing cost is unknown not zero",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"cost.missing\", \"optimize.no_feasible_plan\"]}"
+    },
+    {
+      "name": "missing cost has no selected plan",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative cost rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"cost.invalid_item\"]}"
+    },
+    {
+      "name": "missing cost currency rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"cost.currency_missing\"]}"
+    },
+    {
+      "name": "duplicate resource id rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"materials.duplicate_id\"]}"
+    },
+    {
+      "name": "duplicate plan id refused",
+      "passed": true,
+      "detail": "duplicate candidate plan_id: P1"
+    },
+    {
+      "name": "unknown parent refused",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"candidate.unknown_parent\"]}"
+    },
+    {
+      "name": "candidate change record required",
+      "passed": true,
+      "detail": "{\"status\": \"review\", \"rules\": [\"candidate.changes_missing\"]}"
+    },
+    {
+      "name": "unknown step resource reference rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"steps.unknown_resource_reference\"]}"
+    },
+    {
+      "name": "unknown parameter binding rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"steps.unknown_parameter_binding\"]}"
+    },
+    {
+      "name": "missing step duration rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"steps.duration_invalid\"]}"
+    },
+    {
+      "name": "negative step duration rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"steps.duration_invalid\"]}"
+    },
+    {
+      "name": "invalid alpha rejected",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"statistics.alpha_invalid\"]}"
+    },
+    {
+      "name": "approved safety needs provenance",
+      "passed": true,
+      "detail": "{\"status\": \"blocked\", \"rules\": [\"safety.approval_provenance_missing\"]}"
+    },
+    {
+      "name": "approved ethics needs boundary",
+      "passed": true,
+      "detail": "{\"status\": \"review\", \"rules\": [\"ethics.boundary_missing\"]}"
+    },
+    {
+      "name": "duplicate criterion names refused",
+      "passed": true,
+      "detail": "duplicate optimisation criterion name: total_cost"
+    },
+    {
+      "name": "invalid declared scale refused",
+      "passed": true,
+      "detail": "criterion 'total_cost' scale_bounds must contain two finite numbers with max > min"
+    },
+    {
+      "name": "non-scalar factor levels refused",
+      "passed": true,
+      "detail": "factor 'treatment' levels must be finite scalar values"
+    },
+    {
+      "name": "per-run schedules cover every run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "per-run schedule arithmetic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "per-run schedule has DAG order and resolved parameters",
+      "passed": true,
+      "detail": ""
     },
     {
       "name": "CLI clean exit 0",

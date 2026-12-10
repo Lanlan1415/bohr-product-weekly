@@ -95,6 +95,13 @@ def main(argv=None) -> int:
                 result["状态说明"]["运行状态"] = "blocked"
                 result["状态说明"]["失败"]["exit_code"] = 4
             C.write_json(out / "result.json", result)
+    except C.RetrievalError as exc:
+        result = C.refusal_result(case, exc.rule, str(exc))
+        if exc.exit_code == 4:
+            result["status"] = "blocked"
+            result["状态说明"]["运行状态"] = "blocked"
+            result["状态说明"]["失败"]["exit_code"] = 4
+        C.write_json(out / "result.json", result)
     except Exception as exc:
         result = C.refusal_result(case, "screening.internal_error", f"{type(exc).__name__}: {exc}")
         C.write_json(out / "result.json", result)
@@ -102,8 +109,10 @@ def main(argv=None) -> int:
     print(json.dumps({"status": result.get("status"), "case_id": result.get("case_id"),
                       "include": summary.get("include"), "pending": summary.get("pending"),
                       "exclude": summary.get("exclude"), "review_queue": summary.get("review_queue"),
-                      "all_raw_rows_accounted": summary.get("all_raw_rows_accounted"),
-                      "remote_hit_count": None, "wrote": str(out / "result.json")}, ensure_ascii=False))
+                       "all_raw_rows_accounted": summary.get("all_raw_rows_accounted"),
+                       "screening_completed": summary.get("screening_completed"),
+                       "failure_rule": (result.get("refusal") or {}).get("rule"),
+                       "remote_hit_count": None, "wrote": str(out / "result.json")}, ensure_ascii=False))
     if "refusal" in result:
         return 4 if result.get("status") == "blocked" else 5
     return C.EXIT.get(result.get("status"), 5)

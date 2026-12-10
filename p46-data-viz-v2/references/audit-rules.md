@@ -26,6 +26,18 @@ A refusal carries case_id plus all readable output_contract fields and exits 5.
 - `encoding.drawn_value_mismatch` (high): the actual rendered centre/value differs from the mapped
   source, or a non-missing value has no expected geometry. This includes the previously overlapping
   grouped-bar failure; checking only the spec cannot catch it.
+- `encoding.errorbar_mismatch` (high): actual uncertainty artist endpoints differ from the source
+  error column. Bar, line and scatter x/y errors are read from ErrorbarContainer/LineCollection;
+  copying the declared error into JSON is not treated as verification.
+- `encoding.invalid_errorbar` (high, refused): an uncertainty length is negative.
+- `encoding.ambiguous_line_x` (high): a numeric line x has multiple different y values in one series.
+  Aggregate explicitly or use scatter; do not imply a function with contradictory observations.
+- `encoding.constant_group` (low): the declared group has only one level and cannot support a series
+  comparison.
+- `encoding.temporal_transform_mismatch` (high): a temporal line did not use the date renderer.
+- `histogram.out_of_range` (high): observations lie outside declared `bin_edges`. They keep
+  `bin=null` and are reported, never clamped into the first/last bin.
+- `histogram.member_mismatch` (high): aggregate member rows disagree with per-observation binning.
 
 ## Axes, encodings and annotation
 
@@ -37,6 +49,8 @@ A refusal carries case_id plus all readable output_contract fields and exits 5.
   zero-length baseline semantics.
 - `axis.truncated_baseline` (high): declared bar baseline starts above zero.
 - `axis.log_nonpositive` (medium): log/symlog/logit is requested over non-positive values.
+- `axis.auto_log` (low): positive values span at least 100-fold and no scale was declared, so the
+  resolved spec explicitly selects a log y-axis and asks for scientific confirmation.
 - `encoding.time_as_bars` (medium): a time-like x field is shown as disconnected bars.
 - `annotation.title_missing` (medium): no title is rendered.
 - `annotation.errorbar_meaning_missing` (medium): x_err/y_err is mapped without SD/SEM/CI/range text.
@@ -68,6 +82,9 @@ A refusal carries case_id plus all readable output_contract fields and exits 5.
 - `export.width_invalid` (medium): declared width cannot be measured.
 - `font.unresolved`, `font.glyph_missing` (medium): no provable font, or a drawn character lacks a
   glyph. Font coverage includes title/caption/labels/units and category/legend text.
+- `font.render_warning` (medium): matplotlib emitted missing-glyph warnings during actual export,
+  even if preliminary character coverage passed.
+- `export.render_warning` (low): other non-fatal renderer warnings were emitted during export.
 
 ## Unrunnable input and render failures
 

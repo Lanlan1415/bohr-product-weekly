@@ -113,9 +113,13 @@ search_scope（适用时）与可执行 fix。`evidence_bounds` 保存声明证�
 ### 最小真实输入示例与独立验证
 
 `examples/case.json` 为合成接口例子，不是正式案例答案。它含完整人体方法、伦理/同意、数据/代码、
-署名和利益冲突声明，clean 基线必须零 finding、exit 0。
+署名和利益冲突声明，clean 基线必须零 finding、exit 0。`examples/risk-case.json` 是第二个合成
+风险例子，演示数字引文缺参考条目、第三方来源/许可缺失、受限数据无授权依据和基金号不一致；
+它不是正式案例答案。完整可复跑工件已生成在 `examples/clean-output/` 与 `examples/risk-output/`。
 
 ```bash
+python scripts/compliancecheck.py --case examples/case.json --out examples/clean-output
+python scripts/compliancecheck.py --case examples/risk-case.json --out examples/risk-output  # 预期 blocked，exit 4
 python scripts/bench_compliance_case.py   # 31 个功能/误报场景
 python scripts/probe_compliance_case.py   # 13 个敌意、契约、拒绝、冷导入与幂等探针
 ```
@@ -410,7 +414,8 @@ python scripts/writeaudit.py --spec examples/spec-contract.json --out out_exampl
 
 ## Limits
 
-- **引擎审计 spec，不直接读 PDF。** 从实际材料抽取意见、答复、论断、证据表与双语对
+- **全文路线由 compliancecheck.py 读取真实稿件；legacy 路线审计 spec，不直接读 PDF。**
+  从实际材料抽取意见、答复、论断、证据表与双语对
   是调用方的工作；抽不到的留空即被报出（待复核），而不是被修好。
 - **词表闭合，不猜测。** 类型、决定、语气、严重度、强度、来源类型、证据状态都是上面
   声明的集合；词表外的值是 low/medium 发现（kind 为 advisory），绝不是不端判决。
@@ -456,8 +461,9 @@ python scripts/writeaudit.py --spec examples/spec-contract.json --out out_exampl
   为违规的条数）、风险面覆盖数（学术诚信、引用规范、隐私与数据合规、版权与许可、
   伦理审查、投稿要求各自查没查）。平台白板是对照基准，不是参赛者答案。
 - **增益证据形式**：scripts/bench_writing.py 29 场景——每场景植入一个缺陷或钉住一个
-  误报守卫（rr_ethics_ok、ft_guide_ok、各 clean 基线），clean 基线必须零发现；确定性
-  引擎重跑同结果，增益可被第三方复跑验证。
+  误报守卫（rr_ethics_ok、ft_guide_ok、各 clean 基线），clean 基线必须零发现；全文路线
+  scripts/bench_compliance_case.py 31 场景与 scripts/probe_compliance_case.py 13 个敌意/
+  契约探针覆盖新增对账规则和误报边界。确定性引擎重跑同结果，增益可被第三方复跑验证。
 
 ## 验证
 
@@ -465,7 +471,7 @@ python scripts/writeaudit.py --spec examples/spec-contract.json --out out_exampl
 python scripts/bench_writing.py  # 29 scenarios: 每条新规则一场景加误报守卫
 ```
 
-本机 29/29 通过；各 clean 基线必须零发现。
+本机 29/29 通过；全文路线 31/31、敌意探针 13/13 通过；各 clean 基线必须零发现。
 
 ## Requirements
 
@@ -496,6 +502,12 @@ Python 3.9+（3.14 实测）。纯标准库实现，无第三方依赖，无安�
    断言，而不是"翻译腔"式的主观判断。
    *边界*：守恒是计数级，语序与语域不在范围；换算留痕可豁免合法的量级改写。
    *证据形式*：bench tr_dropped_num、tr_unit_changed 场景（丢失即报，守恒即静默）。
+5. **全文跨表对账与误报抑制**：数字引文—参考列表、第三方 source/license、受限数据
+   授权依据、基金号—资助声明四类跨字段核对；只解析明确标记，未引用文献与主体提及
+   不自动定罪。每条结果保留双侧定位或待核验状态。
+   *边界*：作者—年份引文不猜映射，基金/许可真实性仍需人工核验。
+   *证据形式*：bench 的 citation mismatch、third-party complete、restricted basis、
+   funding mismatch 与 clean 场景。
 
 ## 生态贡献
 
@@ -504,12 +516,12 @@ Python 3.9+（3.14 实测）。纯标准库实现，无第三方依赖，无安�
   限制（Limits）、失败处理（Failure handling 与异常处置表）和自查方法（验证一节）。
 - **依赖与配置**：Python 3.9+ 纯标准库、无第三方依赖、无安装步骤；必备声明经
   required_declarations 配置，术语锁经 glossary 配置，换算豁免经 conversions 配置。
-- **示例（标注为示例）**：examples/ 四个 route 的最小 spec 加 contract 化输入
-  spec-contract.json；result-example.json 是标注为示例的示意输出——不冒充正式案例
-  结果。
+- **示例（标注为示例）**：examples/ 含全文 clean/risk 两组合成输入及实际生成输出、
+  legacy 四个 route 的最小 spec 和 contract 化输入；result-example.json 同步 clean 输出
+  形状——全部不冒充正式案例结果。
 - **检查清单可复用**：103 条规则（resp 30、ew 25、xlate 17、fmt 30、audit 1）每条带
   id、severity、kind 与"证明什么"，可直接当作合规 checklist 人工使用。
-- **bench 回归门**：27 场景独立复跑（python scripts/bench_writing.py），改动引擎后
+- **bench 回归门**：全文 31 场景、敌意探针 13 项、legacy 29 场景独立复跑，改动引擎后
   必须全过——是他人验证本 Skill 行为的最短路径。
 - **适用范围与不适用**：修订包、引用纪律、双语交付与投稿要求的合规审查；不负责润色
   改写、代写代投、数据重新分析、法务或伦理委员会正式意见（路由表末行明确拒识）。

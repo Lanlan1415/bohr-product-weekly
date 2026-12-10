@@ -235,6 +235,8 @@ screening: identified=10, included=9, excluded=1, undetermined=0, duplicates=0, 
 | `tr.evidence_source_text_missing` | high | 记录无文本可核 quote |
 | `tr.evidence_locator_missing` | high | 证据无页/节/段/图表定位 |
 | `tr.evidence_locator_vague` | medium | locator 粗到无法落到具体对象 |
+| `tr.evidence_locator_unlinked` | high | locator 未匹配该记录实际提供的 excerpt/record 定位 |
+| `tr.reconciliation_failed` | high | 序列化证据矩阵与年度/主题表无法独立复算 |
 
 ### 代表作与研究空白
 
@@ -312,22 +314,28 @@ screening: identified=10, included=9, excluded=1, undetermined=0, duplicates=0, 
 3. **多格式输入适配**：records、JSON、JSONL、CSV；记录结构、纳排和证据字段可直接用于其他综述。
 4. **可复用输出模板**：Markdown 报告 + 三张 UTF-8 CSV + result.json，文件 hash 和行定位可独立核验。
 5. **完整合成示例**：examples/spec-trend.json + case.json 明确标注非正式答案，实跑验证契约和计算。
-6. **回归 Benchmark**：新引擎 69 个规则/语义/输入守卫；旧文本审计 24+51 回归，clean 基线零发现。
-7. **敌意与失败资产**：30 个真实 CLI 探针覆盖空检索、损坏输入、缺年、冲突、权限/路径与契约异常。
-8. **公开定位与维护**：GITHUB_URL.txt 指向公开仓库本包目录；改规则必须同步规则索引、缺陷场景、
+6. **回归 Benchmark**：新引擎 74 个规则/语义/输入守卫；另有 5 个独立复算/篡改用例；旧文本审计 24+51 回归。
+7. **敌意与失败资产**：36 个真实 CLI 探针覆盖空检索、损坏输入、坏统计参数、缺年、冲突、契约与陈旧结果隔离。
+8. **序列化独立复算**：从 evidence_matrix.csv 重算年度计数、增长、滑动均值、主题计数/分母/占比，并核对直接证据的记录与定位；失败将状态升为 blocked。
+9. **精确定位与失败契约**：引文 locator 必须匹配实际 excerpt/record 定位；定位失效的空白证据不再支持结论。拒绝路径保留原 case_id/全部契约键（不可推导为 null）并写 failure_record.json。
+10. **公开定位与维护**：GITHUB_URL.txt 指向公开仓库本包目录；改规则必须同步规则索引、缺陷场景、
    正常守卫和本文件，禁止用平台未知分数作为维护依据。
 
 ## Verification（作者复跑，不是运行时额外任务）
 
 ```bash
-python -I -X utf8 scripts/bench_trend_engine.py  # 69：真实趋势引擎、统计 oracle、FP 守卫
-python -X utf8 scripts/bench_trend.py            # 24：旧文本审计回归
-python -X utf8 scripts/bench_sections.py         # 51：旧共享审计回归
-python -X utf8 scripts/probe_hostile.py           # 30：真实 CLI 敌意探针
+python -I -X utf8 scripts/bench_trend_engine.py  # 74：真实趋势引擎、统计 oracle、FP 守卫
+python -I -X utf8 scripts/bench_reconcile.py     # 5：独立复算与篡改检测
+python -I -X utf8 scripts/bench_trend.py          # 24：旧文本审计回归
+python -I -X utf8 scripts/bench_sections.py       # 51：旧共享审计回归
+python -I -X utf8 scripts/probe_hostile.py         # 36：真实 CLI 敌意探针
 ```
 
-report_trend_engine.json 与 report_hostile.json 保存本次实跑；examples/bench-report.json 只汇总
-144/144 回归场景和 30/30 探针，不是固定案例成绩。所有正式结论必须来自本次实际材料。
+report_trend_engine.json、report_reconcile.json 与 report_hostile.json 保存本次实跑；
+examples/bench-report.json 只汇总 154/154 回归场景和 36/36 探针，不是固定案例成绩。
+独立复算器只读序列化产物、不导入 trend_engine；正式 CLI 每次先隔离旧 result.json，避免陈旧证据
+链接污染本轮。证据矩阵的 topics 字段现保存归并后的 canonical topic，使外部复算无需猜测别名。
+所有正式结论必须来自本次实际材料。
 
 ## 交付先行与验收清单
 

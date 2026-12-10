@@ -1,5 +1,11 @@
 {
-  "schema_version": "chart-bench/v2",
+  "schema_version": "chart-bench/v3",
+  "engine": "chartguard/v3",
+  "runtime": {
+    "python": "3.14.2",
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.4"
+  },
   "scenarios": [
     {
       "scenario": "clean",
@@ -180,6 +186,7 @@
         "encoding.time_as_bars"
       ],
       "fired": [
+        "encoding.constant_group",
         "encoding.time_as_bars"
       ],
       "missing": [],
@@ -206,14 +213,14 @@
         "axis.log_nonpositive"
       ],
       "fired": [
-        "runtime.failed"
+        "axis.log_nonpositive",
+        "axis.value_clipped",
+        "caption.n_mismatch"
       ],
-      "missing": [
-        "axis.log_nonpositive"
-      ],
+      "missing": [],
       "spurious": [],
-      "status": "undetermined",
-      "pass": false
+      "status": "blocked",
+      "pass": true
     },
     {
       "scenario": "too_many_categories",
@@ -358,21 +365,198 @@
     {
       "scenario": "histogram_clean",
       "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "histogram_out_of_range",
+      "expected": [
+        "histogram.out_of_range"
+      ],
+      "fired": [
+        "histogram.out_of_range"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "histogram_right_edge_inclusive",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "histogram_invalid_edges",
+      "expected": [
+        "render.failed"
+      ],
       "fired": [
         "render.failed"
       ],
       "missing": [],
-      "spurious": [
-        "render.failed",
-        "selfcheck_histogram_count_mismatch"
-      ],
+      "spurious": [],
       "status": "undetermined",
-      "pass": false
+      "pass": true
+    },
+    {
+      "scenario": "datetime_line_clean",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "datetime_line_ambiguous_numeric",
+      "expected": [
+        "encoding.not_numeric"
+      ],
+      "fired": [
+        "encoding.not_numeric"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "bare_year_is_numeric",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "auto_datetime_line",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "auto_identifier_not_measure",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "auto_auxiliary_not_series",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "auto_heatmap_grid_not_identifier",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "auto_correlation_not_time",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "scatter_errorbar_readback",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "scatter_y_errorbar_readback",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "status": "clean",
+      "pass": true
+    },
+    {
+      "scenario": "negative_errorbar_refused",
+      "expected": [
+        "encoding.invalid_errorbar"
+      ],
+      "fired": [
+        "encoding.invalid_errorbar"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "refused",
+      "pass": true
+    },
+    {
+      "scenario": "ambiguous_line_x",
+      "expected": [
+        "encoding.ambiguous_line_x"
+      ],
+      "fired": [
+        "encoding.ambiguous_line_x"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "blocked",
+      "pass": true
+    },
+    {
+      "scenario": "constant_group",
+      "expected": [
+        "encoding.constant_group"
+      ],
+      "fired": [
+        "data.small_sample",
+        "encoding.constant_group"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
+    },
+    {
+      "scenario": "auto_log_declared",
+      "expected": [
+        "axis.auto_log"
+      ],
+      "fired": [
+        "axis.auto_log"
+      ],
+      "missing": [],
+      "spurious": [],
+      "status": "review",
+      "pass": true
     }
   ],
   "totals": {
-    "passed": 27,
-    "of": 29
+    "passed": 46,
+    "of": 46
   },
-  "note": "One planted defect per scenario plus rendered-geometry, caption and accessibility assertions. Runtime images are written to a temporary directory, never shipped."
+  "note": "Local regression evidence only, not a platform score. Covers planted defects plus rendered geometry, error-bar artist readback, histogram bin membership, datetime trend, and auto-selection assertions. Runtime images are written to a temporary directory, never shipped."
 }

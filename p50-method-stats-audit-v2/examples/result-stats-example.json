@@ -1,0 +1,587 @@
+{
+  "schema_version": "method-statistics-review/v3",
+  "case_id": "methods-local-fixture",
+  "status": "clean",
+  "overall_assessment": {
+    "grade": "no_major_defect_detected",
+    "publication_decision": null,
+    "basis": "highest source-bound severity; missing computations and reporting gaps remain distinguishable"
+  },
+  "findings": [],
+  "audit_report": [],
+  "review_process_findings": [],
+  "method_dimensions": [
+    {
+      "dimension": "design_question_match",
+      "dimension_zh": "设计—问题匹配",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "independent_units",
+      "dimension_zh": "独立单位与伪重复",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: unit of randomisation and participant flow"
+    },
+    {
+      "dimension": "randomization_blinding",
+      "dimension_zh": "随机化与盲法",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: sequence generation, allocation concealment, implementation, blinding"
+    },
+    {
+      "dimension": "sample_size_power",
+      "dimension_zh": "样本量与功效",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: sample-size determination and stopping guidance"
+    },
+    {
+      "dimension": "missing_data",
+      "dimension_zh": "缺失数据",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: numbers analysed and losses/exclusions"
+    },
+    {
+      "dimension": "outliers",
+      "dimension_zh": "异常值",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "distributions_variance",
+      "dimension_zh": "分布与方差假设",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "model_choice",
+      "dimension_zh": "模型选择",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "multiplicity",
+      "dimension_zh": "多重比较",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "effect_size_ci",
+      "dimension_zh": "效应量与置信区间",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: effect size and precision for each outcome"
+    },
+    {
+      "dimension": "p_value_interpretation",
+      "dimension_zh": "p值解释",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "correlation_causation",
+      "dimension_zh": "相关与因果",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "sensitivity_robustness",
+      "dimension_zh": "敏感性/稳健性",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+    },
+    {
+      "dimension": "reproducibility",
+      "dimension_zh": "复现",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "review_process_finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet; review-process errors do not establish manuscript defects.",
+      "applicable_reporting_standard": "CONSORT: protocol, registration and statistical methods traceability"
+    }
+  ],
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "review_process_severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "statistical_recalculations": [
+    {
+      "computable": true,
+      "test": "welch_independent_t",
+      "mean_difference": 0.40000000000000036,
+      "standard_error": 0.37492856462455426,
+      "statistic": 1.0668698993381636,
+      "df": 59.61035784930767,
+      "p_value": 0.29033248197735895,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        -0.3500696314290168,
+        1.1500696314290175
+      ],
+      "cohens_d": 0.25758631737822185,
+      "hedges_g": 0.25450759645338256,
+      "hedges_correction": 0.9880478087649402,
+      "inputs": {
+        "mean1": 5.2,
+        "sd1": 1.2,
+        "n1": 30,
+        "mean2": 4.8,
+        "sd2": 1.8,
+        "n2": 35,
+        "equal_var": false
+      },
+      "name": "primary mean contrast",
+      "type": "independent_t",
+      "source_locator": "Results Table 1"
+    },
+    {
+      "computable": true,
+      "test": "paired_t_on_within_pair_differences",
+      "n": 6,
+      "mean_difference": 3.5,
+      "standard_error": 0.7637626158259734,
+      "statistic": 4.58257569495584,
+      "df": 5,
+      "p_value": 0.005933544517592252,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        1.536685693019678,
+        5.4633143069803225
+      ],
+      "cohens_dz": 1.8708286933869707,
+      "inputs": {
+        "mean_difference": 3.5,
+        "sd_difference": 1.8708286933869707,
+        "n": 6
+      },
+      "name": "within-participant change",
+      "type": "paired_t",
+      "source_locator": "Results Table 2"
+    },
+    {
+      "computable": true,
+      "solve": "power",
+      "power": 0.516005273976175,
+      "method": "normal_two_sample_independent",
+      "effect_size": 0.5,
+      "nobs1": 32.0,
+      "ratio": 1.0,
+      "alpha": 0.05,
+      "alternative": "two-sided",
+      "approximation_limit": "normal approximation, not noncentral-t",
+      "name": "Pilot-based achieved power",
+      "type": "power",
+      "source_locator": "Methods sample size"
+    },
+    {
+      "computable": true,
+      "method": "bh",
+      "family_size": 1,
+      "raw": [
+        0.29033248197735895
+      ],
+      "adjusted": [
+        0.29033248197735895
+      ],
+      "dependence_note": "BH assumes independence or positive regression dependence; BY is more conservative under general dependence",
+      "name": "confirmatory p family",
+      "type": "multiplicity",
+      "source_locator": "Table 1",
+      "calculation_basis": "declared correction"
+    },
+    {
+      "computable": true,
+      "test": "levene_absolute_deviation_anova",
+      "center": "median",
+      "statistic": 0.0,
+      "df1": 1,
+      "df2": 14,
+      "p_value": 1.0,
+      "null": "population variances are equal; non-rejection does not prove equality",
+      "name": "parallel-arm variance check",
+      "type": "levene",
+      "source_locator": "Supplement S2"
+    },
+    {
+      "computable": true,
+      "type": "independent_unit_accounting",
+      "source_locator": "Methods participants",
+      "n_observations": 64.0,
+      "n_independent_units": 64.0,
+      "observations_per_independent_unit": 1.0
+    },
+    {
+      "computable": true,
+      "type": "missing_data_accounting",
+      "source_locator": "Methods population",
+      "missing_count": 0.0,
+      "expected_n": 64.0,
+      "observed_n": 64.0,
+      "missing_fraction": 0.0,
+      "expected_minus_observed": 0.0
+    }
+  ],
+  "recomputations": [
+    {
+      "computable": true,
+      "test": "welch_independent_t",
+      "mean_difference": 0.40000000000000036,
+      "standard_error": 0.37492856462455426,
+      "statistic": 1.0668698993381636,
+      "df": 59.61035784930767,
+      "p_value": 0.29033248197735895,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        -0.3500696314290168,
+        1.1500696314290175
+      ],
+      "cohens_d": 0.25758631737822185,
+      "hedges_g": 0.25450759645338256,
+      "hedges_correction": 0.9880478087649402,
+      "inputs": {
+        "mean1": 5.2,
+        "sd1": 1.2,
+        "n1": 30,
+        "mean2": 4.8,
+        "sd2": 1.8,
+        "n2": 35,
+        "equal_var": false
+      },
+      "name": "primary mean contrast",
+      "type": "independent_t",
+      "source_locator": "Results Table 1"
+    },
+    {
+      "computable": true,
+      "test": "paired_t_on_within_pair_differences",
+      "n": 6,
+      "mean_difference": 3.5,
+      "standard_error": 0.7637626158259734,
+      "statistic": 4.58257569495584,
+      "df": 5,
+      "p_value": 0.005933544517592252,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        1.536685693019678,
+        5.4633143069803225
+      ],
+      "cohens_dz": 1.8708286933869707,
+      "inputs": {
+        "mean_difference": 3.5,
+        "sd_difference": 1.8708286933869707,
+        "n": 6
+      },
+      "name": "within-participant change",
+      "type": "paired_t",
+      "source_locator": "Results Table 2"
+    },
+    {
+      "computable": true,
+      "solve": "power",
+      "power": 0.516005273976175,
+      "method": "normal_two_sample_independent",
+      "effect_size": 0.5,
+      "nobs1": 32.0,
+      "ratio": 1.0,
+      "alpha": 0.05,
+      "alternative": "two-sided",
+      "approximation_limit": "normal approximation, not noncentral-t",
+      "name": "Pilot-based achieved power",
+      "type": "power",
+      "source_locator": "Methods sample size"
+    },
+    {
+      "computable": true,
+      "method": "bh",
+      "family_size": 1,
+      "raw": [
+        0.29033248197735895
+      ],
+      "adjusted": [
+        0.29033248197735895
+      ],
+      "dependence_note": "BH assumes independence or positive regression dependence; BY is more conservative under general dependence",
+      "name": "confirmatory p family",
+      "type": "multiplicity",
+      "source_locator": "Table 1",
+      "calculation_basis": "declared correction"
+    },
+    {
+      "computable": true,
+      "test": "levene_absolute_deviation_anova",
+      "center": "median",
+      "statistic": 0.0,
+      "df1": 1,
+      "df2": 14,
+      "p_value": 1.0,
+      "null": "population variances are equal; non-rejection does not prove equality",
+      "name": "parallel-arm variance check",
+      "type": "levene",
+      "source_locator": "Supplement S2"
+    },
+    {
+      "computable": true,
+      "type": "independent_unit_accounting",
+      "source_locator": "Methods participants",
+      "n_observations": 64.0,
+      "n_independent_units": 64.0,
+      "observations_per_independent_unit": 1.0
+    },
+    {
+      "computable": true,
+      "type": "missing_data_accounting",
+      "source_locator": "Methods population",
+      "missing_count": 0.0,
+      "expected_n": 64.0,
+      "observed_n": 64.0,
+      "missing_fraction": 0.0,
+      "expected_minus_observed": 0.0
+    }
+  ],
+  "evidence_and_boundaries": {
+    "manuscript_quotes": [],
+    "field_evidence": [
+      {
+        "dimension": "design_question_match",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "independent_units",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: unit of randomisation and participant flow"
+      },
+      {
+        "dimension": "randomization_blinding",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: sequence generation, allocation concealment, implementation, blinding"
+      },
+      {
+        "dimension": "sample_size_power",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: sample-size determination and stopping guidance"
+      },
+      {
+        "dimension": "missing_data",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: numbers analysed and losses/exclusions"
+      },
+      {
+        "dimension": "outliers",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "distributions_variance",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "model_choice",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "multiplicity",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "effect_size_ci",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: effect size and precision for each outcome"
+      },
+      {
+        "dimension": "p_value_interpretation",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "correlation_causation",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "sensitivity_robustness",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT reporting item where applicable; not a quality/design certificate"
+      },
+      {
+        "dimension": "reproducibility",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "CONSORT: protocol, registration and statistical methods traceability"
+      }
+    ],
+    "pending_review": [],
+    "not_checked": [],
+    "not_computable": []
+  },
+  "result_status": {
+    "pass": [
+      "design_question_match",
+      "independent_units",
+      "randomization_blinding",
+      "sample_size_power",
+      "missing_data",
+      "outliers",
+      "distributions_variance",
+      "model_choice",
+      "multiplicity",
+      "effect_size_ci",
+      "p_value_interpretation",
+      "correlation_causation",
+      "sensitivity_robustness",
+      "reproducibility"
+    ],
+    "problems": [],
+    "pending": [],
+    "not_checked": [],
+    "status": "clean",
+    "status_reason": "0 study findings; 0 review-process findings; 0 non-computable checks"
+  },
+  "sources": [
+    "case.inline_manuscript"
+  ],
+  "checked": {
+    "dimensions": 14,
+    "dimensions_with_inputs": 14,
+    "recalculations": 7,
+    "legacy_sections": [
+      "method_stats"
+    ]
+  },
+  "limits": [
+    "Normal-power results are approximations, not exact noncentral-t power.",
+    "JB, Levene, BP/RESET and VIF are diagnostic signals, not standalone proof of method invalidity.",
+    "Non-computable values indicate missing inputs and are not method errors."
+  ],
+  "review_receipt": {
+    "engine": "method-statistics-review/v3",
+    "deterministic_order": true,
+    "calculation_engine": "statscore standard-library formulas",
+    "dimensions": [
+      "design_question_match",
+      "independent_units",
+      "randomization_blinding",
+      "sample_size_power",
+      "missing_data",
+      "outliers",
+      "distributions_variance",
+      "model_choice",
+      "multiplicity",
+      "effect_size_ci",
+      "p_value_interpretation",
+      "correlation_causation",
+      "sensitivity_robustness",
+      "reproducibility"
+    ],
+    "reporting_guideline_role": "reporting completeness only"
+  },
+  "manuscript_version": "methods-fixture-v1",
+  "reviewer_note": "preserve-contract-value",
+  "_note": "示例输出：由 examples/spec-stats.json 的合成稿件实际运行生成，不是正式固定案例结果或评分。"
+}

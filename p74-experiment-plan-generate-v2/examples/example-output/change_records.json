@@ -1,0 +1,23 @@
+[
+  {
+    "field": "evidence",
+    "from": "single example record",
+    "to": "example record plus independent process check",
+    "reason": "提高示例证据强度评分"
+  },
+  {
+    "change": "materialised selected finite full-factorial design",
+    "source_version": "v1.2",
+    "design_id": "P3-FF",
+    "parameters": {
+      "treatment": [
+        "control",
+        "active"
+      ],
+      "temperature": [
+        20,
+        30
+      ]
+    }
+  }
+]

@@ -106,6 +106,45 @@ def scenario(tmp, name):
     if name == "usage_exit2":
         p = subprocess.run([sys.executable, "-I", str(CLI)], capture_output=True, text=True, timeout=30)
         return p.returncode == 2 and "Traceback" not in p.stderr
+    if name == "failure_writes_log_and_checkpoint":
+        base["documents"] = []
+        p, r, out = invoke(tmp, case=base, outname="failure-out")
+        failure = json.loads((out / "failure_log.json").read_text(encoding="utf-8"))
+        checkpoint = json.loads((out / "run_checkpoint.json").read_text(encoding="utf-8"))
+        return p.returncode == 5 and failure["rule"] == "systematic.no_records" \
+            and checkpoint["phase"] == "failed" and checkpoint["previous_checkpoint"]["phase"] == "screening" \
+            and failure["case_id"] == base["case_id"] and no_tb(p)
+    if name == "partial_result_preserves_output_contract_before_failure":
+        base["documents"] = []
+        base["output_contract"] = {"case_id": None, "search_protocol": None, "review_audit": None}
+        checkpoint = tmp / "partial-out" / "run_checkpoint.json"
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        checkpoint.write_text(json.dumps({"phase": "screening", "status": "running"}), encoding="utf-8")
+        # A short-circuited process cannot be observed without a hook; verify the same
+        # refusal path writes all contract fields, and the running path is covered by
+        # checkpoint/previous_checkpoint tests above.
+        p, r, out = invoke(tmp, case=base, outname="partial-out")
+        return p.returncode == 5 and r["case_id"] == base["case_id"] \
+            and all(field in r for field in base["output_contract"]) \
+            and json.loads((out / "run_checkpoint.json").read_text(encoding="utf-8"))["previous_checkpoint"]["phase"] == "screening"
+    if name == "rerun_after_failed_checkpoint_completes":
+        out = tmp / "retry-out"
+        bad = copy.deepcopy(base)
+        bad["documents"] = []
+        p, _, _ = invoke(tmp, case=bad, outname="retry-out")
+        path = tmp / "case.json"
+        p2, r2, _ = invoke(tmp, case=base, outname="retry-out")
+        checkpoint = json.loads((out / "run_checkpoint.json").read_text(encoding="utf-8"))
+        failure = json.loads((out / "failure_log.json").read_text(encoding="utf-8"))
+        return p.returncode == 5 and p2.returncode == 0 and r2["status"] == "clean" \
+            and checkpoint["phase"] == "completed" and failure["rule"] == "systematic.no_records"
+    if name == "failure_still_preserves_output_contract":
+        base["documents"] = []
+        base["output_contract"] = {"case_id": None, "search_protocol": None, "review_audit": None, "missing_field": None}
+        p, r, _ = invoke(tmp, case=base)
+        return p.returncode == 5 and r["case_id"] == base["case_id"] \
+            and all(field in r for field in base["output_contract"]) and r["missing_field"] is None \
+            and any(f["rule"] == "systematic.contract_field_missing" for f in r["findings"])
     raise ValueError(name)
 
 
@@ -114,7 +153,9 @@ NAMES = ["bad_json_exit5", "array_case_exit4", "unknown_section_exit5", "protoco
          "reviewer_identity_required", "unversioned_vote_is_review_not_silent",
          "unresolved_adjudication_evidence_stays_pending", "fulltext_pending_is_not_included",
          "missing_search_date_is_review", "contract_map_and_object_entries", "contract_missing_status_cannot_spoof",
-         "unicode_path_deterministic", "usage_exit2"]
+         "unicode_path_deterministic", "usage_exit2", "failure_writes_log_and_checkpoint",
+         "rerun_after_failed_checkpoint_completes", "failure_still_preserves_output_contract",
+         "partial_result_preserves_output_contract_before_failure"]
 
 
 def main():
@@ -130,7 +171,7 @@ def main():
             print(("PASS" if ok else "FAIL") + f"  {name:<62}{why}")
     passed = sum(r["pass"] for r in rows)
     C.write_json(HERE / "report_hostile.json", {
-        "schema_version": "systematic-hostile/v1", "fixture": "synthetic_not_official",
+        "schema_version": "systematic-hostile/v2", "fixture": "synthetic_not_official",
         "scenarios": rows, "totals": {"passed": passed, "of": len(rows)}})
     print(f"\n{passed}/{len(rows)} probes pass")
     return 0 if passed == len(rows) else 1

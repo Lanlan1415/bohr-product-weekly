@@ -10,6 +10,7 @@ so a detector cannot pass by flagging everything.
 from __future__ import annotations
 
 import json
+import math
 import sys
 import tempfile
 from pathlib import Path
@@ -264,6 +265,138 @@ def scen_histogram_clean():
     return s, DATA, []
 
 
+# --- round-3: correctness defects that change the scientific reading ---
+
+DATE_DATA = ("date,response\n2024-01-01,2\n2024-01-02,3\n2024-01-03,4\n")
+DATE_SPEC = {"kind": "line", "title": "Temporal trend", "x_label": "Date", "y_label": "Response",
+             "y_unit": "a.u.", "panel": "a", "encoding": {"x": "date", "y": "response"}}
+
+SCATTER_DATA = "x,y,xe,ye\n1,2,.1,.2\n2,3,.2,.3\n3,4,.3,.4\n"
+SCATTER_SPEC = {"kind": "scatter", "title": "Paired measurements", "x_label": "x", "y_label": "y",
+                "x_unit": "u", "y_unit": "u", "errorbar_meaning": "SD", "panel": "a",
+                "encoding": {"x": "x", "y": "y", "x_err": "xe", "y_err": "ye"}}
+
+
+def scen_histogram_out_of_range():
+    s = {"kind": "histogram", "title": "Bounded distribution", "x_label": "x", "x_unit": "u",
+         "panel": "a", "bin_edges": [0, 2, 4], "encoding": {"x": "x"}}
+    return s, "x\n1\n2\n3\n99\n", ["histogram.out_of_range"]
+
+
+def scen_histogram_right_edge_inclusive():
+    s = {"kind": "histogram", "title": "Right edge", "x_label": "x", "x_unit": "u",
+         "panel": "a", "bin_edges": [0, 1, 2], "encoding": {"x": "x"}}
+    return s, "x\n0\n1\n2\n", []
+
+
+def scen_histogram_invalid_edges():
+    s = {"kind": "histogram", "title": "Invalid bins", "x_label": "x", "x_unit": "u",
+         "panel": "a", "bin_edges": [0, 2, 1], "encoding": {"x": "x"}}
+    return s, "x\n0\n1\n2\n", ["render.failed"]
+
+
+def scen_datetime_line_clean():
+    return dict(DATE_SPEC), DATE_DATA, []
+
+
+def scen_datetime_line_ambiguous_numeric():
+    s = dict(DATE_SPEC, kind="scatter")
+    return s, DATE_DATA, ["encoding.not_numeric"]
+
+
+def scen_bare_year_is_numeric():
+    s = dict(DATE_SPEC, encoding={"x": "year", "y": "response"}, x_label="Year", x_unit="year")
+    return s, "year,response\n2020,2\n2021,3\n2022,4\n", []
+
+
+def scen_auto_datetime_line():
+    table = C.load_table(_write_table("auto_date.csv", DATE_DATA))
+    recommendation = C.recommend_encoding(table, "show the response trend over time")
+    if recommendation["kind"] != "line" or recommendation["encoding"]["x"] != "date":
+        raise AssertionError("auto temporal recommendation is not a date line")
+    return None, None, []
+
+
+def scen_auto_identifier_not_measure():
+    table = {"columns": ["sample_id", "group", "response"],
+             "rows": [{"sample_id": str(i + 1), "group": "WT" if i < 3 else "KO", "response": 2 + i}
+                      for i in range(6)], "n": 6}
+    fields = C.infer_field_types(table)
+    recommendation = C.recommend_encoding(table, "compare response by group")
+    if fields["sample_id"]["type"] != "ordinal" or recommendation["encoding"]["x"] != "group":
+        raise AssertionError("sample identifier was treated as a quantitative axis")
+    return None, None, []
+
+
+def scen_auto_auxiliary_not_series():
+    table = {"columns": ["sample_id", "visit", "response"],
+             "rows": [{"sample_id": str(i + 1), "visit": str(i // 3 + 1), "response": 2 + i}
+                      for i in range(6)], "n": 6}
+    recommendation = C.recommend_encoding(table, "show response over time")
+    if recommendation["encoding"].get("group"):
+        raise AssertionError("auxiliary visit/sample identifiers were treated as repeated series")
+    return None, None, []
+
+
+def scen_auto_heatmap_grid_not_identifier():
+    table = {"columns": ["sample_id", "condition", "dose", "response"],
+             "rows": [{"sample_id": str(i + 1), "condition": "WT" if i < 4 else "KO",
+                       "dose": "low" if i % 2 == 0 else "high", "response": 2 + i}
+                      for i in range(8)], "n": 8}
+    recommendation = C.recommend_encoding(table, "make a heatmap matrix of response")
+    if {recommendation["encoding"]["x"], recommendation["encoding"]["y"]} != {"condition", "dose"}:
+        raise AssertionError("heatmap axes were fragmented by sample_id")
+    return None, None, []
+
+
+def scen_auto_correlation_not_time():
+    table = {"columns": ["date", "dose", "response", "other"],
+             "rows": [{"date": f"2024-01-0{i + 1}", "dose": 1 + i, "response": 2 + i, "other": 5 - i}
+                      for i in range(4)], "n": 4}
+    recommendation = C.recommend_encoding(table, "correlation between dose and response")
+    if recommendation["kind"] != "scatter" or recommendation["encoding"]["x"] != "dose":
+        raise AssertionError("a date field hijacked a non-temporal correlation question")
+    return None, None, []
+
+
+def scen_scatter_errorbar_readback():
+    return dict(SCATTER_SPEC), SCATTER_DATA, []
+
+
+def scen_scatter_y_errorbar_readback():
+    s = dict(SCATTER_SPEC, encoding={"x": "x", "y": "y", "y_err": "ye"})
+    return s, SCATTER_DATA, []
+
+
+def scen_negative_errorbar_refused():
+    return dict(SCATTER_SPEC), SCATTER_DATA.replace(".1,.2", "-.1,.2", 1), ["encoding.invalid_errorbar"]
+
+
+def scen_ambiguous_line_x():
+    s = {"kind": "line", "title": "Ambiguous line", "x_label": "x", "y_label": "y",
+         "x_unit": "u", "y_unit": "u", "panel": "a", "encoding": {"x": "x", "y": "y"}}
+    return s, "x,y\n1,2\n1,3\n2,4\n", ["encoding.ambiguous_line_x"]
+
+
+def scen_constant_group():
+    s = dict(BASE, caption_n=None, encoding={"x": "condition", "y": "response", "group": "constant"})
+    s.pop("errorbar_meaning", None)
+    return s, "constant,condition,response\nWT,control,2\nWT,drug,3\n", ["encoding.constant_group"]
+
+
+def scen_auto_log_declared():
+    s = {"kind": "line", "title": "Abundance", "x_label": "Day", "x_unit": "day",
+         "y_label": "Copies", "y_unit": "copies", "panel": "a", "encoding": {"x": "day", "y": "copies"}}
+    return s, "day,copies\n1,1\n2,10\n3,1000\n", ["axis.auto_log"]
+
+
+def _write_table(name: str, text: str) -> Path:
+    root = Path(tempfile.mkdtemp(prefix="chartguard-infer-"))
+    path = root / name
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
 SCENARIOS = [
     ("clean", scen_clean),
     ("empty_table", scen_empty_table),
@@ -294,6 +427,23 @@ SCENARIOS = [
     ("duplicate_bars", scen_duplicate_bars),
     ("missing_numeric", scen_missing_numeric),
     ("histogram_clean", scen_histogram_clean),
+    ("histogram_out_of_range", scen_histogram_out_of_range),
+    ("histogram_right_edge_inclusive", scen_histogram_right_edge_inclusive),
+    ("histogram_invalid_edges", scen_histogram_invalid_edges),
+    ("datetime_line_clean", scen_datetime_line_clean),
+    ("datetime_line_ambiguous_numeric", scen_datetime_line_ambiguous_numeric),
+    ("bare_year_is_numeric", scen_bare_year_is_numeric),
+    ("auto_datetime_line", scen_auto_datetime_line),
+    ("auto_identifier_not_measure", scen_auto_identifier_not_measure),
+    ("auto_auxiliary_not_series", scen_auto_auxiliary_not_series),
+    ("auto_heatmap_grid_not_identifier", scen_auto_heatmap_grid_not_identifier),
+    ("auto_correlation_not_time", scen_auto_correlation_not_time),
+    ("scatter_errorbar_readback", scen_scatter_errorbar_readback),
+    ("scatter_y_errorbar_readback", scen_scatter_y_errorbar_readback),
+    ("negative_errorbar_refused", scen_negative_errorbar_refused),
+    ("ambiguous_line_x", scen_ambiguous_line_x),
+    ("constant_group", scen_constant_group),
+    ("auto_log_declared", scen_auto_log_declared),
 ]
 
 
@@ -301,32 +451,78 @@ def run_one(name, builder, root: Path) -> dict:
     spec, data, expect = builder()
     d = root / name
     d.mkdir(parents=True, exist_ok=True)
-    (d / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
-    (d / "data.csv").write_text(data, encoding="utf-8")
-    r = C.build_and_audit(d / "spec.json", d / "data.csv", d / "out")
+    selfcheck = []
+    if spec is None:
+        r = {"status": "clean", "findings": []}
+    else:
+        (d / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+        (d / "data.csv").write_text(data, encoding="utf-8")
+        r = C.build_and_audit(d / "spec.json", d / "data.csv", d / "out")
 
     fired = {f["rule"] for f in r.get("findings", [])}
     missing = [x for x in expect if x not in fired]
     spurious = []
     if not expect:
         spurious = [f["rule"] for f in r.get("findings", []) if f["severity"] in ("high", "medium")]
+    def check(ok, rule):
+        if not ok:
+            spurious.append(rule)
+
     if name == "clean":
         centers = [m["rendered"]["x"] for m in r.get("mark_to_row", [])]
-        if len(centers) != 4 or len(set(centers)) != 4:
-            spurious.append("selfcheck_grouped_bar_overlap")
+        check(len(centers) == 4 and len(set(centers)) == 4, "selfcheck_grouped_bar_overlap")
+        for mark in r.get("mark_to_row", []):
+            rendered = mark["rendered"]
+            check(rendered.get("y_err_artist") == "read", "selfcheck_errorbar_not_read")
+            check(math.isclose(rendered["y_err_upper_artist"], rendered["y_err_upper_data"], rel_tol=1e-9),
+                  "selfcheck_errorbar_wrong")
         caption = (d / "out" / "caption.txt").read_text(encoding="utf-8")
-        if "SD" not in caption or "n = 6" not in caption:
-            spurious.append("selfcheck_caption_semantics_missing")
+        check("SD" in caption and "n = 6" in caption, "selfcheck_caption_semantics_missing")
         svg = (d / "out" / "figure.svg").read_text(encoding="utf-8")
-        if "<desc>" not in svg or "role=\"img\"" not in svg:
-            spurious.append("selfcheck_accessibility_metadata_missing")
-        if (r.get("layout") or {}).get("text_overflow"):
-            spurious.append("selfcheck_text_overflow")
+        check("<desc>" in svg and "role=\"img\"" in svg, "selfcheck_accessibility_metadata_missing")
+        check(not (r.get("layout") or {}).get("text_overflow"), "selfcheck_text_overflow")
     if name == "histogram_clean":
-        if sum(a["count"] for a in r.get("aggregates", [])) != 4:
-            spurious.append("selfcheck_histogram_count_mismatch")
+        check(sum(a["count"] for a in r.get("aggregates", [])) == 4, "selfcheck_histogram_count_mismatch")
+    if name == "histogram_out_of_range":
+        marks = r.get("mark_to_row", [])
+        check(marks[-1]["bin"] is None and marks[-1]["out_of_range"], "selfcheck_histogram_clamped_outlier")
+        check(r.get("status") == "blocked", "selfcheck_histogram_outlier_not_blocked")
+    if name == "histogram_right_edge_inclusive":
+        check([m["bin"] for m in r.get("mark_to_row", [])] == [0, 1, 1], "selfcheck_right_edge_bin")
+        check(r.get("status") == "clean", "selfcheck_right_edge_status")
+    if name == "datetime_line_clean":
+        check(r.get("status") == "clean", "selfcheck_datetime_not_clean")
+        check(r.get("provenance", {}).get("engine") == "chartguard/v3", "selfcheck_engine_version")
+        check(all(m.get("source_x", "").startswith("2024-01-") for m in r.get("mark_to_row", [])),
+              "selfcheck_datetime_source_lost")
+        check(all("font.render_warning" not in f["rule"] for f in r.get("findings", [])), "selfcheck_datetime_glyph_warning")
+    if name in ("scatter_errorbar_readback", "scatter_y_errorbar_readback"):
+        check(r.get("status") == "clean", "selfcheck_errorbar_false_positive")
+        for mark in r.get("mark_to_row", []):
+            uncertainty = mark.get("rendered_uncertainty") or {}
+            if "y_err" in spec["encoding"]:
+                check(math.isclose(uncertainty.get("y_lower_artist", math.nan), mark["y"] - mark["y_err"], rel_tol=1e-9),
+                      "selfcheck_scatter_y_lower")
+                check(math.isclose(uncertainty.get("y_upper_artist", math.nan), mark["y"] + mark["y_err"], rel_tol=1e-9),
+                      "selfcheck_scatter_y_upper")
+            if "x_err" in spec["encoding"]:
+                check(math.isclose(uncertainty.get("x_lower_artist", math.nan), mark["x"] - mark["x_err"], rel_tol=1e-9),
+                      "selfcheck_scatter_x_lower")
+                check(math.isclose(uncertainty.get("x_upper_artist", math.nan), mark["x"] + mark["x_err"], rel_tol=1e-9),
+                      "selfcheck_scatter_x_upper")
+    if name == "negative_errorbar_refused":
+        check(r.get("status") == "refused", "selfcheck_negative_error_status")
+    if name == "ambiguous_line_x":
+        check(r.get("status") == "blocked", "selfcheck_ambiguous_line_status")
+    if name == "constant_group":
+        check(r.get("status") == "review", "selfcheck_constant_group_status")
+    if name == "auto_log_declared":
+        check((d / "out" / "resolved_spec.json").exists(), "selfcheck_auto_log_spec_missing")
+        resolved = json.loads((d / "out" / "resolved_spec.json").read_text(encoding="utf-8"))
+        check(resolved.get("y_scale") == "log", "selfcheck_auto_log_not_declared")
+        check(r.get("status") == "review", "selfcheck_auto_log_not_reviewed")
     return {"scenario": name, "expected": expect, "fired": sorted(fired),
-            "missing": missing, "spurious": spurious, "status": r["status"],
+            "missing": missing, "spurious": spurious, "status": r.get("status"),
             "pass": not missing and not spurious}
 
 
@@ -336,11 +532,16 @@ def main() -> int:
         rows = [run_one(n, b, root) for n, b in SCENARIOS]
     passed = sum(1 for r in rows if r["pass"])
     report = {
-        "schema_version": "chart-bench/v2",
+        "schema_version": "chart-bench/v3",
+        "engine": C.ENGINE,
+        "runtime": {"python": sys.version.split()[0],
+                    "matplotlib": C.matplotlib.__version__ if C.matplotlib else None,
+                    "numpy": C.np.__version__ if C.np is not None else None},
         "scenarios": rows,
         "totals": {"passed": passed, "of": len(rows)},
-        "note": ("One planted defect per scenario plus rendered-geometry, caption and accessibility "
-                 "assertions. Runtime images are written to a temporary directory, never shipped."),
+        "note": ("Local regression evidence only, not a platform score. Covers planted defects plus rendered geometry, "
+                 "error-bar artist readback, histogram bin membership, datetime trend, and auto-selection assertions. "
+                 "Runtime images are written to a temporary directory, never shipped."),
     }
     (Path(__file__).resolve().parent / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

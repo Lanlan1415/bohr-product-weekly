@@ -88,9 +88,11 @@ def main():
         odd_case = {"case_id": "odd-contract", "status": "case-must-not-win",
                     "output_contract": ["research_product", 9, {"bogus": True}, "status"]}
         proc, result, _ = invoke(root / "oddcontract", case_data=odd_case)
-        check("contract_types_and_engine_priority", proc.returncode == 0 and result
+        check("contract_types_and_engine_priority", proc.returncode == 4 and result
               and result["output_contract_fields"] == ["research_product", "status"]
-              and result["status"] == "clean" and result["case_id"] == "odd-contract"
+              and result["status"] == "blocked" and result["case_id"] == "odd-contract"
+              and result["contract_validation"]["valid"] is False
+              and result["contract_validation"]["warning_count"] == 2
               and len(result["limits"]) >= 4 and no_tb(proc), proc.stderr[-160:])
 
         cjk = copy.deepcopy(BASE)
@@ -125,8 +127,36 @@ def main():
               and all(row["hit_count"] is None for row in result["search_protocol"]["sources"])
               and "undetermined" in text and "全球无人研究" not in text and no_tb(proc), proc.stderr[-160:])
 
+        proc, result, out = invoke(root / "missing_repeat", missing_spec=True)
+        snapshot = {p.name: p.read_bytes() for p in out.iterdir() if p.is_file()}
+        proc2 = subprocess.run([sys.executable, "-I", "-X", "utf8", str(CLI),
+                                "--spec", str(root / "missing_repeat" / "spec.json"),
+                                "--case", str(root / "missing_repeat" / "case.json"),
+                                "--out", str(out)], capture_output=True, text=True, timeout=60)
+        check("failure_path_determinism", proc.returncode == proc2.returncode == 5
+              and snapshot == {p.name: p.read_bytes() for p in out.iterdir() if p.is_file()}
+              and no_tb(proc2), proc2.stderr[-160:])
+
+        transfer = copy.deepcopy(BASE)
+        claim = transfer["innovation_claims"][0]
+        claim["type"] = "scene_transfer"
+        claim["nearest_comparisons"][0]["collision"] = "routine_adaptation"
+        claim["nearest_comparisons"][1]["collision"] = "scene_transfer"
+        proc, result, out = invoke(root / "transfer", spec_data=transfer)
+        check("transfer_not_go", proc.returncode == 0 and result
+              and result["decision"]["grade"] == "pre_study_required"
+              and result["novelty_assessment"][0]["computed_status"] == "incremental_transfer_not_method_first"
+              and no_tb(proc), proc.stderr[-160:])
+
+        mismatch = copy.deepcopy(BASE)
+        mismatch["innovation_claims"][0]["nearest_comparisons"][1]["evidence_refs"] = ["W001:method"]
+        proc, result, _ = invoke(root / "mismatch", spec_data=mismatch)
+        check("cross_work_evidence_blocked", proc.returncode == 4 and result
+              and "topic.collision_evidence_work_mismatch" in {f["rule"] for f in result["findings"]}
+              and no_tb(proc), proc.stderr[-160:])
+
     passed = sum(row["pass"] for row in rows)
-    report = {"schema_version": "topic-hostile-probes/v2", "synthetic_only": True,
+    report = {"schema_version": "topic-hostile-probes/v3", "synthetic_only": True,
               "totals": {"passed": passed, "of": len(rows)}, "probes": rows}
     (HERE / "probe_topic_v2.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(rows)} hostile probes pass")

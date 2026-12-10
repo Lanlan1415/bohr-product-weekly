@@ -3,7 +3,7 @@
   "probes": [
     {
       "probe": "01_clean_contract_artifacts",
-      "pass": false,
+      "pass": true,
       "exit": 0,
       "status": "clean",
       "result_json": true,
@@ -240,11 +240,59 @@
       "status": "blocked",
       "result_json": true,
       "no_traceback": true
+    },
+    {
+      "probe": "31_refusal_preserves_contract",
+      "pass": true,
+      "exit": 5,
+      "status": "undetermined",
+      "result_json": true,
+      "no_traceback": true
+    },
+    {
+      "probe": "32_bad_stat_config",
+      "pass": true,
+      "exit": 5,
+      "status": "undetermined",
+      "result_json": true,
+      "no_traceback": true
+    },
+    {
+      "probe": "33_bad_representative_quota",
+      "pass": true,
+      "exit": 5,
+      "status": "undetermined",
+      "result_json": true,
+      "no_traceback": true
+    },
+    {
+      "probe": "34_unlinked_locator",
+      "pass": true,
+      "exit": 4,
+      "status": "blocked",
+      "result_json": true,
+      "no_traceback": true
+    },
+    {
+      "probe": "35_gap_locator_downgrade",
+      "pass": true,
+      "exit": 4,
+      "status": "blocked",
+      "result_json": true,
+      "no_traceback": true
+    },
+    {
+      "probe": "36_stale_result_not_reused",
+      "pass": true,
+      "exit": 0,
+      "status": "clean",
+      "result_json": true,
+      "no_traceback": true
     }
   ],
   "totals": {
-    "passed": 29,
-    "of": 30
+    "passed": 36,
+    "of": 36
   },
-  "temp_root": "C:\\Users\\lanlan\\AppData\\Local\\Temp\\p69_hostile_ey2mtm7e"
+  "temp_root": "C:\\Users\\lanlan\\AppData\\Local\\Temp\\p69_hostile_xlbsxjw_"
 }

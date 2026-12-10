@@ -1,0 +1,25 @@
+{
+  "case_id": "demo-trend-001",
+  "output_contract": [
+    "status",
+    "findings",
+    "encoding",
+    "mark_to_row",
+    "artifacts",
+    "provenance"
+  ],
+  "kind": "line",
+  "title": "Response over time",
+  "caption": "Points are source-row means; error bars are SD. This is a demonstration, not an official case.",
+  "x_label": "Date",
+  "y_label": "Response",
+  "y_unit": "a.u.",
+  "errorbar_meaning": "SD",
+  "caption_n": 3,
+  "panel": "a",
+  "encoding": {
+    "x": "date",
+    "y": "response",
+    "y_err": "response_sd"
+  }
+}

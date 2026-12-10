@@ -3,7 +3,7 @@ name: method-stats-audit
 description: >
   研究方法与统计审查：按设计—问题匹配、独立单位/伪重复、随机盲法、样本量/功效、缺失、
   异常值、分布/方差、模型、多重比较、效应量/CI、p值解释、相关/因果、敏感性/稳健性、
-  复现十四个检查面形成定位清楚的审查单。数值足够时真实重算 Welch/Student 检验、效应
+  复现十四个检查面形成定位清楚的审查单。数值足够时真实重算 Welch/Student/配对 t 检验、效应
   量与 CI、Levene/JB、OLS/BP/RESET/VIF、Pearson、BH/BY/Holm/Bonferroni 与正态近似功效；
   数据不足仅记 not_computable / reporting_gap，绝不等同方法错误。仍保留 method_stats /
   results_discussion / reproduce 历史高分规则。Use for 研究方法、统计报告、伪重复、
@@ -20,11 +20,11 @@ description: >
 - 比较复现结果不设容差，"接近"与"偏离"无法区分；
 - 超出容差的指标不说明差距是数值噪声还是方法学问题。
 
-旧版把可由结构化读取判定的检查做成规则；本次新增的 v2 不把“字段填齐”冒充科学质量。
+旧版把可由结构化读取判定的检查做成规则；本包 v2（原包保留）、引擎 schema v3 不把“字段填齐”冒充科学质量。
 它先完成十四面证据审查，再对数字/原始数据做实际计算，并按构造区分“方法缺陷”、
 “报告不全”、“数值不一致”、“诊断信号”和“审查自身不可判定”。
 
-## 主工作流：十四面审查与真实统计重算（v2，正式案例优先）
+## 主工作流：十四面审查与真实统计重算（schema v3，正式案例优先）
 
 ### 第 0–2 步：来源、适用性与先交付
 
@@ -85,7 +85,15 @@ rationale:"具体设计与原稿依据"}`；无 rationale 的标记不算完成�
 Satterthwaite df；Student 使用合并方差；输出真实 t、df、两侧/单侧 p、均值差 CI、
 Cohen d 与 Hedges g。`reported_p_operator` 可为 `< <= = >= >`，容差可声明；确实正确的
 报告值不误报。p/CI 决策一致性只在两侧检验且 `confidence = 1 - alpha` 时比较，90% CI
-配 α=0.05 不会被错判冲突。
+配 α=0.05 不会被错判冲突。该决策检查只用**重算**的 p 与 CI；作者报告值若同时错了，
+只产生各自的数值不符，不再凭两个错误报告值伪造第三个冲突。`equal_var` 必须是 JSON
+布尔值，字符串 `"false"` 不会被当成 Welch。
+
+**配对设计。** `statistical_checks[]` 可用 `type:"paired_t"`，传 `differences:[...]`，或
+`mean_difference`、`sd_difference`（样本 SD）、`n`。引擎对**受试者内/配对差值**做单样本
+t 检验，df=n−1，输出配对差值的 CI 与 Cohen dz；绝不把前后测当独立两组。例如差值
+`[1,2,3,4,5,6]` 实得 t=4.582575695、df=5、p=0.0059335445、
+95% CI=[1.5366856930, 5.4633143070]。`reported_p/statistic/df/ci` 比较方式与独立检验一致。
 
 **功效。** 用 `power_analyses[]` 或 type=power：
 
@@ -117,13 +125,22 @@ confirmatory:bool,comparisons:[{name,p,reported_adjusted_p}]}`。引擎按原 p 
 raw data 可直接放 `raw_data:[{column:value,...}]`；CSV 从 case 的 `data_path` 或用
 `--data /input/data.csv` 提供。BP 使用平方残差对给定设计矩阵的辅助回归并同时给 LM 与
 F 口径；RESET 加 fitted value 的二次/三次项并做 F 检验，拒绝不告知唯一正确模型；
-VIF = 1/(1−辅助回归 R²)，只作逐预测变量信号，阈值不是“模型无效证明”。只有附加
-`reported_*` 或调用方显式声明 alpha 阈值时，才产生数值不符/诊断 finding；不可拟合、
-秩亏或缺列只写 unevaluated 原因。
+VIF = 1/(1−辅助回归 R²)，只作逐预测变量信号，阈值不是“模型无效证明”。
+
+回归原始数据禁止静默丢行：默认 `missing_policy:"refuse"`，X/y 有缺失时整个回归记
+`not_computable`，不能悄悄按完全病例出系数。确认论文确实采用完全病例后，显式传
+`missing_policy:"complete_cases"`；结果记录 `n_input_rows` 与 `dropped_incomplete_rows`，
+OLS、BP、RESET、VIF 均使用同一完全病例口径。非法策略直接降级，不猜测。
+
+诊断发现必须显式 opt-in：RESET 仅在 `check_functional_form:true` 时形成 finding；
+Levene/JB 仍分别要求 `model_requires_equal_variance:true` /
+`model_assumes_normality:true`。只计算/探索性的诊断拒绝不是论文缺陷。报告值不符始终
+比较，但必须带可核实 `source_quote`。不可拟合、秩亏或缺列只写 unevaluated 原因。
 
 **其他实算与解释：**
 - `independence` 记录分配/分析单位、n_observations、n_independent_units、模型和是否明确
-  处理聚类；实算 observations_per_independent_unit。独立单位少于观测且按行独立是高严重度。
+  处理聚类；实算 observations_per_independent_unit。独立单位少于观测且按行独立是高严重度；
+  明确按受试者内配对差值分析时可用 `repeated_measures_analyzed_within_pair:true`，不误报伪重复。
 - `missing_data` 记录 expected_n/observed_n/missing_count，实算缺失数与比例，再核账目、
   机制假设和处理；`outliers` 查预设、剔除与敏感性；`sensitivity_analyses` 记录真实结果。
 - `model` + `outcome_type` 检查 linear/continuous、logistic/binary、Poisson/count、
@@ -157,6 +174,12 @@ output_contract 全键（额外非输入值原样直通、不可推导 null + li
 not_computable}`、`result_status`、`overall_assessment`、两套 severity_counts、
 checked、sources、limits 和 review_receipt。高严重度数值矛盾与报告缺口不混；
 overall grade 不是 accept/reject，publication_decision 固定 null。
+
+`findings[]` 保留全流程证据；`audit_report[]` 只含稿件问题，`review_process_findings[]`
+单列伪引/执行错误。审查自身证据错误会使本次运行 `blocked`、grade=`review_incomplete`，
+但不会计进稿件 `severity_counts` 或冒充论文重大缺陷。引句校验支持原文精确匹配、
+空白归一化与 PDF 行尾连字符还原，并保留 `quote_match` 方法/位置；定位文字若不在源中，
+`locator_verified:false`，不得把它当作已核实的原文章节。
 
 ## 六步兼容入口（Harbor / Legacy，保留原高分路径）
 
@@ -275,6 +298,7 @@ finding 带 reporting_gap: true）。判不了的事项标待复核，不编造�
 | `msv.independent_unit_count_impossible` | high / 数值矛盾 | 独立单位数超过总观测数 |
 | `msv.model_outcome_mismatch` | high / 方法缺陷 | 声明模型与结局类型不兼容 |
 | `msv.reported_p_recompute_mismatch` | high / 数值矛盾 | 重算 p 与报告值/不等式在容差外不符 |
+| `msv.paired_t_recompute_mismatch`（复用 reported_* 规则 id） | high / 数值矛盾 | 配对差值 t 的 p/t/df/CI 与同口径重算不符 |
 | `msv.reported_statistic_recompute_mismatch` | high / 数值矛盾 | 实算检验统计量与报告值不符 |
 | `msv.reported_df_recompute_mismatch` | high / 数值矛盾 | 实算自由度与报告值不符 |
 | `msv.reported_ci_recompute_mismatch` | high / 数值矛盾 | 实算 CI 与报告值不符 |
@@ -498,7 +522,7 @@ python scripts/secrun.py --spec examples/spec-contract.json --out out_example
   缺陷分级恰当率（方法缺陷与报告不全是否分开、严重度与性质是否相称）、报告缺口检出
   数（样本量依据、CI、脱落处理等声明的缺口抓到几条）、五检查面覆盖数。平台白板是对
   照基准，不是参赛者答案。
-- **增益证据形式**：`scripts/bench_statsrun.py` 48 项检查（真实数值锚点、合格 RCT/
+- **增益证据形式**：`scripts/bench_statsrun.py` 65 项检查（真实数值锚点、合格 RCT/
   观察性与聚类模型交叉验证、已知统计错误、不可计算降级）+ `scripts/bench_method.py`
   27 场景 + `scripts/bench_reproduce.py` 25 场景 + `scripts/bench_sections.py` 54 场景。
   每个实质缺陷有对应无误报守卫，两个引擎 clean baseline 都必须零发现且可确定复跑。
@@ -506,14 +530,26 @@ python scripts/secrun.py --spec examples/spec-contract.json --out out_example
 ## 验证
 
 ```bash
-python scripts/bench_statsrun.py   # 48 checks: 十四面主流程、数学锚点、已知错误交叉验证
+python scripts/bench_statsrun.py   # 65 checks: 十四面、数学锚点、已知错误、v3 回归与 CLI
 python scripts/bench_method.py     # 27 scenarios: 旧五 facets 每规则与误报守卫
 python scripts/bench_reproduce.py  # 25 scenarios: 旧复现链每规则与误报守卫
 python scripts/bench_sections.py   # 54 scenarios: 旧跨 section 回归与误报守卫
+python scripts/update_examples.py   # 重生成标注示例与 validation-v3.json（不是正式跑分）
 ```
 
 本机全部通过；四个 bench 的 clean baseline 必须零发现。验证是作者维护工具，不是正式
 案例编号工作流中的强制步骤；正式入口直接读实际材料并交付 result.json。
+
+## v2 实质改进（相对原包，2026-12-11）
+
+1. **补齐配对检验**：新增差值口径 paired_t 与独立数学锚点；前后测不再被误导为独立样本。
+2. **纠正诊断误报**：RESET/BP 发现需明确假设或 opt-in；探索性诊断数值不再直接变成论文缺陷。
+3. **缺失数据不可静默处理**：回归默认拒绝含缺失行，显式 complete_cases 后所有诊断共用同一批行。
+4. **证据链分层**：原文/空白/PDF 连字符引句校验；审查伪引单列，不计入稿件严重度。
+5. **修复逻辑自相矛盾**：p/CI 决策只比重算值；无缺失时不再强索缺失机制；合法配对不误报伪重复。
+6. **回归门扩充**：新增 17 项检查，主 bench 48→65，四套共 154→171。
+
+这些是确定性的正确性/误报修复，不是平台分数预测；未在正式固定案例上跑分，不宣称已突破 79。
 
 ## Requirements
 
@@ -581,13 +617,14 @@ TXT/CSV 无额外依赖；直接读 PDF 时惰性使用环境已有的 PyMuPDF�
   限制（Limits）、失败处理（Failure handling 与异常处置表）和自查方法（验证一节）。
 - **依赖与配置**：Python 3.9+ 纯标准库、无第三方依赖、无安装步骤；比较型设计集合与
   模型-结局映射在引擎常量中声明，spec 字段全部可选、留空即报缺口。
-- **示例（标注为示例）**：examples/spec-stats.json 是十四面主接口与正确数值的本地输入；
+- **示例（标注为示例）**：examples/spec-stats.json 是十四面主接口、Welch 与配对 t 的本地输入；
+  examples/result-stats-example.json 是实际运行生成的 clean 示例，明确不是固定案例答案；
   examples/spec.json（旧 reproduce 路由）、examples/spec-contract.json（旧 method_stats
   contract 输入，exit 4 五条发现）、result-example.json 均为示意，不冒充正式案例答案。
 - **检查清单可复用**：十四面 checklist + v2 40 条规则 + 历史 64 条规则
   （method_stats 19、results_discussion 19、reproduce 25、audit 1），每条带 id、
   severity 与证明/非证明边界，可直接人工复用。
-- **bench 回归门**：四个 bench 共 154 项检查/场景（48 + 27 + 25 + 54），独立复跑，
+- **bench 回归门**：四个 bench 共 171 项检查/场景（65 + 27 + 25 + 54），独立复跑，
   改动引擎后必须全过——是他人验证本 Skill 行为的最短路径。
 - **适用范围与不适用**：研究设计、变量定义、统计方法、样本量与结果报告审查；不负责
   文献检索与综述、全文翻译、语言润色、代写审稿结论或投稿决策（路由表末行明确拒识）。

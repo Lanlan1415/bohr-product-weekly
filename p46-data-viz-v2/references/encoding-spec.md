@@ -13,7 +13,7 @@ Supported kinds are `bar`, `line`, `scatter`, `box`, `heatmap`, and `histogram`.
 | kind | required | numeric requirements and layout |
 |-|-|-|
 | bar | x,y | y (and optional y_err) numeric; stable x category order and dodged groups |
-| line | x,y | x,y numeric; rows sorted by numeric x within each series |
+| line | x,y | x numeric or calendar datetime; rows sorted by x within each series |
 | scatter | x,y | x,y numeric; missing coordinates stay undrawn, never become row numbers |
 | box | x,y | y numeric; x×group boxes with visible raw observations |
 | heatmap | x,y,value | value numeric; x/y can be categories; no group channel |
@@ -45,14 +45,29 @@ readable specs retain case_id and all output_contract keys, including null+limit
 - **box**: the statistical box is derived by matplotlib, while every source observation is overlaid
   and mapped to its real display coordinate and value.
 - **line/scatter**: source rows retain x_err/y_err and actual x/y artist values. Log scales and
-  declared limits are applied before the clipping checks.
+  declared limits are applied before the clipping checks. Datetime line x values are parsed to
+  matplotlib dates, formatted with a date locator, and retain the original `source_x` in the mapping.
+  Bare years remain numeric. Actual uncertainty endpoints are read from the errorbar artists and
+  compared with source +/- error; negative errors are refused.
 - **heatmap**: absent cells are NaN gaps. Duplicate cells are refused. A declared colour range and
   value unit are checked; out-of-range values cannot be silently pinned to the palette ends.
-- **histogram**: `bins` defaults to 10, or strictly increasing `bin_edges` can be supplied. Shared
-  edges across groups, member rows, counts, and bin assignments are returned in `aggregates` and
-  `mark_to_row`. Histogram observations do not pretend to have one artist per source row.
+- **histogram**: `bins` defaults to 10, or finite strictly increasing `bin_edges` can be supplied.
+  Shared edges across groups, member rows, counts, and bin assignments are returned in `aggregates`
+  and `mark_to_row`. The rightmost edge is inclusive. Out-of-range values keep `bin=null`,
+  `out_of_range=true`, and trigger high-severity `histogram.out_of_range`; they are never clamped.
+  Histogram observations do not pretend to have one artist per source row.
 - **labels**: title, wrapped caption, axis/colorbar labels and units are really rendered. Caption
   contains declared n or the more cautious source-row count, plus uncertainty semantics where used.
+
+## Automatic selection safeguards
+
+- Numeric columns named like `sample_id`, `index`, `code`, `编号`, `标识`, or `编码` are ordinal
+  identifiers, not continuous measurements, and are avoided as chart axes when semantic categories exist.
+- Repeated auxiliary visit/sample identifiers do not become series unless they actually repeat with
+  more than one level; semantic group/treatment fields are preferred.
+- Heatmap axes prefer a genuine two-dimensional category grid, not a near-unique sample identifier.
+- An explicit correlation/relationship question is not hijacked by an unrelated date column. A
+  temporal trend question uses a line; a non-temporal correlation uses the quantitative pair.
 
 ## Presentation and accessibility
 

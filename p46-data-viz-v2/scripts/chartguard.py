@@ -225,26 +225,31 @@ def recommend_encoding(table: dict, question: str = "") -> dict:
     quantitative = [c for c, meta in fields.items() if meta["type"] == "quantitative"]
     temporal = [c for c, meta in fields.items() if meta["type"] == "temporal"]
     categorical = [c for c, meta in fields.items() if meta["type"] in ("nominal", "ordinal")]
+    identifier_names = {"id", "index", "code", "编号", "标识", "编码"}
+    identifiers = {c for c in categorical if any(token in c.casefold() for token in identifier_names)}
+    semantic_categories = [c for c in categorical if c not in identifiers] or categorical
     q = (question or "").casefold()
     wants = lambda *words: any(word in q for word in words)
 
-    if temporal and quantitative:
+    nontemporal_question = wants("correl", "relationship", "scatter", "相关", "关系", "散点") and not wants(
+        "over time", "trend", "时间", "趋势")
+    if temporal and quantitative and not nontemporal_question:
         kind, x, y = "line", temporal[0], quantitative[0]
         reason = "a temporal field and a quantitative measure require an ordered trend"
     elif wants("heatmap", "matrix", "热图", "矩阵") and len(categorical) >= 2 and quantitative:
         # Prefer axes that actually form a grid. An auxiliary category with one
         # observation per row would fragment the matrix into singleton cells.
         counts = {c: {str(row.get(c)) for row in table["rows"]} for c in categorical}
-        pairs = [(a, b) for a in categorical for b in categorical if a != b
+        pairs = [(a, b) for a in semantic_categories for b in semantic_categories if a != b
                  and len(counts[a]) <= 12 and len(counts[b]) <= 12]
         if pairs:
             x, y = min(pairs, key=lambda pair: len(counts[pair[0]]) * len(counts[pair[1]]))
             kind = "heatmap"
         else:
-            kind, x, y = "box", categorical[0], quantitative[0]
+            kind, x, y = "box", semantic_categories[0], quantitative[0]
         reason = "two categorical grid fields and one quantitative value support a matrix; auxiliary identifiers are not grid axes"
     elif categorical and quantitative and wants("distribut", "box", "分布", "箱线"):
-        kind, x, y = "box", categorical[0], quantitative[0]
+        kind, x, y = "box", semantic_categories[0], quantitative[0]
         reason = "grouped raw observations should show their distribution, not only means"
     elif wants("distribut", "histogram", "分布", "直方") and quantitative:
         kind, x, y = "histogram", quantitative[0], None
@@ -262,9 +267,9 @@ def recommend_encoding(table: dict, question: str = "") -> dict:
         # Repeated observations are distributions; one value per category is a comparison.
         counts = {}
         for row in table["rows"]:
-            counts[row.get(categorical[0])] = counts.get(row.get(categorical[0]), 0) + 1
+            counts[row.get(semantic_categories[0])] = counts.get(row.get(semantic_categories[0]), 0) + 1
         kind = "box" if counts and max(counts.values()) > 1 else "bar"
-        x, y = categorical[0], quantitative[0]
+        x, y = semantic_categories[0], quantitative[0]
         reason = ("repeated observations per category favour a box plot" if kind == "box"
                   else "one quantitative value per category supports a length-encoded comparison")
     elif len(quantitative) >= 2:
@@ -292,16 +297,18 @@ def recommend_encoding(table: dict, question: str = "") -> dict:
         encoding["value"] = quantitative[0]
     group = None
     if kind in ("bar", "box", "histogram") and len(categorical) > 1:
-        candidate = next((c for c in categorical if c != x), None)
+        candidate = next((c for c in semantic_categories if c != x), None)
         if candidate and fields[candidate]["distinct"] <= 8:
             group = candidate
     elif kind in ("line", "scatter") and categorical:
         # Auxiliary IDs, visit numbers or labels are not series. Prefer an actual
         # treatment/group field and require repeated observations per series.
-        candidates = sorted(categorical, key=lambda c: (
-            any(t in c.casefold() for t in ("id", "index", "code", "visit", "编号", "标识", "编码")),
+        candidates = sorted([c for c in categorical if c not in identifiers], key=lambda c: (
+            any(t in c.casefold() for t in ("visit", "编号", "标识", "编码")),
             not any(t in c.casefold() for t in ("group", "treatment", "condition", "species", "genotype", "分组", "处理")),
             fields[c]["distinct"]))
+        if not candidates:
+            candidates = categorical
         candidate = next((c for c in candidates if fields[c]["distinct"] <= 8 and c != x
                           and len({str(row.get(c)) for row in table["rows"]}) > 1), None)
         if candidate:
@@ -416,8 +423,7 @@ def plan_encoding(spec: dict, table: dict) -> dict:
     elif kind != "heatmap":
         numeric_channels.add("y")
     if kind in ("line", "scatter"):
-        if not (kind == "line" and enc.get("x") and
-                (fields.get(enc["x"], {}).get("type") == "temporal" or is_temporal_value_column(table, enc["x"]))):
+        if not (kind == "line" and enc.get("x") and is_temporal_value_column(table, enc["x"])):
             numeric_channels.add("x")
         else:
             spec.setdefault("_x_type", "temporal")
@@ -616,19 +622,23 @@ def render_chart(spec: dict, table: dict, plan: dict, out_stem: Path,
                     rendered = {"x": float(patch.get_x() + patch.get_width() / 2),
                                 "y": float(patch.get_height()), "width": float(patch.get_width())}
                     if enc.get("y_err") and error is not None and np.isfinite(error):
-                        if ax.get_yscale() == "linear":
-                            expected = patch.get_y() + error
+                        if ax.get_yscale() in ("linear", "log"):
+                            expected = (y + error) if y is not None else None
                             actual = None
                             for candidate in ax.containers:
-                                if hasattr(candidate, "lines") and hasattr(candidate.lines[2], "get_segments"):
-                                    for segment in candidate.lines[2].get_segments():
-                                        if abs(float(np.mean(segment[:, 0])) - rendered["x"]) < 1e-8:
-                                            actual = float(segment[0, 1])
+                                collections = getattr(candidate, "lines", ())
+                                for item in collections:
+                                    collection = item[0] if isinstance(item, tuple) and item and hasattr(item[0], "get_segments") else item
+                                    if not hasattr(collection, "get_segments"):
+                                        continue
+                                    for segment in collection.get_segments():
+                                        if np.asarray(segment).size and abs(float(np.mean(segment[:, 0])) - rendered["x"]) < 1e-8:
+                                            actual = float(segment[-1, 1])
                                             break
                                 if actual is not None:
                                     break
                         else:
-                            expected = patch.get_height() * 10 ** error
+                            expected = patch.get_height() * 10 ** error if y is not None and error is not None else None
                             actual = None  # Artist transforms are pixel space on log axes; the data interval is audited.
                         rendered["y_err_upper_data"] = expected
                         rendered["y_err_upper_artist"] = actual
@@ -700,13 +710,12 @@ def render_chart(spec: dict, table: dict, plan: dict, out_stem: Path,
                                         marker=MARKERS[gi % len(MARKERS)], edgecolors="#222222", linewidths=0.35)
                 rendered = {indices[j]: {"x": float(xy[0]), "y": float(xy[1])}
                             for j, xy in zip(valid_positions, collection.get_offsets())}
-            error_segments = []
+            error_artists = None
             if xe or ye:
                 error_artists = ax.errorbar(xplot, yplot,
                                            xerr=[np.nan if v is None else v for v in xe] if xe else None,
                                            yerr=[np.nan if v is None else v for v in ye] if ye else None,
                                            fmt="none", ecolor=colour, capsize=3, elinewidth=0.8)
-                error_segments = error_artists[2][0].get_segments()
             for j, (i, x, y) in enumerate(zip(indices, xs, ys)):
                 item = {"mark": f"pt{i}", "row": i, "x": x, "y": y,
                         "series": label, "x_err": xe[j] if xe else None,
@@ -715,28 +724,48 @@ def render_chart(spec: dict, table: dict, plan: dict, out_stem: Path,
                 if temporal_x:
                     item["source_x"] = rows[i].get(enc["x"])
                     item["x_unit"] = "matplotlib date" if spec.get("x_unit") else None
-                if j < len(error_segments) and np.isfinite(xplot[j]) and np.isfinite(yplot[j]):
-                    segment = error_segments[j]
-                    item["rendered_uncertainty"] = {
-                        "y_lower_artist": float(np.min(segment[:, 1])),
-                        "y_upper_artist": float(np.max(segment[:, 1])),
-                        "x_lower_artist": float(np.min(segment[:, 0])),
-                        "x_upper_artist": float(np.max(segment[:, 0])),
-                    }
-                    if ax.get_yscale() == "linear":
-                        if ye and ye[j] is not None:
-                            item["rendered_uncertainty"].update(
-                                y_lower_data=y - ye[j], y_upper_data=y + ye[j],
-                                y_artist="data_readback")
-                        if xe and xe[j] is not None:
-                            item["rendered_uncertainty"].update(
-                                x_lower_data=x - xe[j], x_upper_data=x + xe[j],
-                                x_artist="data_readback")
+                if error_artists is not None and np.isfinite(xplot[j]) and np.isfinite(yplot[j]):
+                    # ErrorbarContainer stores separate x and y LineCollections.
+                    # Joining one collection would collapse y intervals to a point.
+                    uncertainty = {}
+                    if ax.get_yscale() in ("linear", "log"):
+                        for axis_name, source_value, error_value, coordinate in (
+                                ("y", y, ye[j] if ye else None, 1),
+                                ("x", x, xe[j] if xe else None, 0)):
+                            if source_value is None or error_value is None:
+                                continue
+                            def error_collections():
+                                for error_item in error_artists[2]:
+                                    collection = error_item[0] if isinstance(error_item, tuple) and error_item and hasattr(error_item[0], "get_segments") else error_item
+                                    if hasattr(collection, "get_segments") and collection.get_segments():
+                                        yield collection
+                            candidates = list(error_collections())
+                            if axis_name == "y":
+                                candidates.reverse()  # matplotlib orders x-errors before y-errors
+                            collection = candidates[0] if candidates else None
+                            if collection is None:
+                                continue
+                            segments = collection.get_segments()
+                            segment = next((segment for segment in segments
+                                            if abs(float(np.mean(segment[:, coordinate])) - float(source_value)) < 1e-8), None)
+                            if segment is None:
+                                continue
+                            lower, upper = float(np.min(segment[:, coordinate])), float(np.max(segment[:, coordinate]))
+                            uncertainty.update({f"{axis_name}_lower_artist": lower, f"{axis_name}_upper_artist": upper,
+                                                f"{axis_name}_lower_data": source_value - error_value,
+                                                f"{axis_name}_upper_data": source_value + error_value,
+                                                f"{axis_name}_artist": "data_readback"})
                     else:
-                        item["rendered_uncertainty"].update(
-                            y_lower_data=y / 10 ** ye[j] if ye and ye[j] is not None else None,
-                            y_upper_data=y * 10 ** ye[j] if ye and ye[j] is not None else None,
-                            y_artist="data_interval_log10")
+                        collections = [item for item in error_artists[2] if hasattr(item, "get_segments")]
+                        segments = collections[-1].get_segments() if collections else []
+                        if j < len(segments):
+                            uncertainty.update(y_lower_artist=float(np.min(segments[j][:, 1])),
+                                               y_upper_artist=float(np.max(segments[j][:, 1])))
+                        uncertainty.update(
+                            y_lower_data=y - ye[j] if ye and ye[j] is not None else None,
+                            y_upper_data=y + ye[j] if ye and ye[j] is not None else None,
+                            y_artist="data_interval")
+                    item["rendered_uncertainty"] = uncertainty
                 mark_rows.append(item)
 
     elif kind == "heatmap":
@@ -908,7 +937,8 @@ def render_chart(spec: dict, table: dict, plan: dict, out_stem: Path,
             "xlim": ax.get_xlim(), "ylim": ax.get_ylim(), "description": description,
             "layout_overflow": overflow, "export_warnings": export_warnings,
             "font_warnings": font_warnings, "temporal_x": temporal_x,
-            "transforms": {"x": "matplotlib_date" if temporal_x else "linear", "y": ax.get_yscale()}}
+            "transforms": {"x": "matplotlib_date" if temporal_x else "linear", "y": ax.get_yscale()},
+            "histogram_evidence": histogram_evidence}
 
 
 # ---------------------------------------------------------------------------
@@ -966,7 +996,8 @@ def audit_chart(spec: dict, table: dict, plan: dict, built: dict) -> dict:
         if out_of_range:
             add("histogram.out_of_range", "high",
                 "observations outside declared bin_edges were excluded from every bin; counts do not cover the source",
-                rows=out_of_range[:50], count=len(out_of_range), edges=built.get("histogram_edges"))
+                rows=out_of_range[:50], count=len(out_of_range),
+                edges=(built.get("histogram_evidence") or {}).get("edges"))
         # Every source row belongs to at most one bin; missing and out-of-range
         # rows are accounted for separately rather than clamped at an edge.
         expected_rows = sorted(m["row"] for m in built["mark_rows"] if m.get("bin") is not None)
@@ -1192,8 +1223,10 @@ def audit_chart(spec: dict, table: dict, plan: dict, built: dict) -> dict:
         axis_type = built.get("transforms", {}).get("x")
         if axis_type != "matplotlib_date":
             add("encoding.temporal_transform_mismatch", "high", "temporal values did not reach the date renderer", applied=axis_type)
-    if kind in ("bar", "box") and enc.get("group") and len(built.get("groups") or []) == 2 and built["groups"][0] is None:
-        add("encoding.constant_group", "low", "a declared group has only one level; it is not evidence for a series comparison")
+    if kind in ("bar", "box") and enc.get("group"):
+        declared_groups = {str(row.get(enc["group"])) for row in rows}
+        if len(declared_groups) == 1:
+            add("encoding.constant_group", "low", "a declared group has only one level; it is not evidence for a series comparison")
 
     if kind == "bar":
         xcol = enc.get("x")
@@ -1406,6 +1439,11 @@ def _build_and_audit(spec_path: Path, data_path: Path, out_dir: Path) -> dict:
                              "message": "oversized presentation fields were clipped before rendering",
                              "fields": clipped, "limit": _MAX_LABEL})
     planned = plan_encoding(spec, table)
+    if isinstance(spec, dict) and (spec.get("_x_type") == "temporal" or spec.get("_log_auto")):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        resolved_path = out_dir / "resolved_spec.json"
+        if Path(spec_path).resolve() != resolved_path.resolve():
+            resolved_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
     if not planned["ok"]:
         result = {"schema_version": SCHEMA, "status": "refused",
                   "findings": [{"severity": "high", **problem} for problem in planned["problems"]],

@@ -1,15 +1,17 @@
 {
   "schema_version": "trend-analysis-verification/v2",
-  "package": "p69-trend-analysis",
+  "package": "p69-trend-analysis-v2",
   "scope": "Author-side regression evidence only; not an official fixed-case score or prepared answer.",
   "benches": [
-    {"bench": "scripts/bench_trend_engine.py", "passed": 69, "of": 69,
-     "coverage": "Every tr.* rule, clean baseline, statistical oracles, deterministic analysis, JSON/JSONL/CSV-style input handling and prospective screening guards."},
+    {"bench": "scripts/bench_trend_engine.py", "passed": 74, "of": 74,
+     "coverage": "Every rule, canonical matrix topics, exact permutation oracle, source-year recomputation, clean/determinism/input/semantic guards."},
+    {"bench": "scripts/bench_reconcile.py", "passed": 5, "of": 5,
+     "coverage": "Independent serialized annual/topic recomputation and tamper detection for counts, growth, denominators and locators."},
     {"bench": "scripts/bench_trend.py", "passed": 24, "of": 24, "coverage": "Legacy results-discussion text-audit regression."},
     {"bench": "scripts/bench_sections.py", "passed": 51, "of": 51, "coverage": "Legacy shared section regression and false-positive guards."}
   ],
-  "hostile_probes": {"probe": "scripts/probe_hostile.py", "passed": 30, "of": 30},
-  "totals": {"benchmark_scenarios_passed": 144, "benchmark_scenarios": 144, "hostile_probes_passed": 30, "hostile_probes": 30},
+  "hostile_probes": {"probe": "scripts/probe_hostile.py", "passed": 36, "of": 36},
+  "totals": {"benchmark_scenarios_passed": 154, "benchmark_scenarios": 154, "hostile_probes_passed": 36, "hostile_probes": 36},
   "worked_example": {
     "spec": "examples/spec-trend.json",
     "case": "examples/case.json",
@@ -19,19 +21,24 @@
     "records": 10,
     "included": 9,
     "excluded": 1,
-    "artifacts": 4,
+    "artifacts": 5,
     "findings": 0,
+    "reconciliation": "pass",
+    "reconciliation_checks": 116,
     "supported_change_points": [],
-    "synthetic": true
+    "synthetic": true,
+    "output": "examples/output-v2",
+    "repeat_result_sha256": "2ee754cdd373d616aab72fe8b621ed2a1080ba42910391702f3fe3931eb2be8b"
   },
   "semantic_checks": [
-    "Aliases normalize to canonical topics without creating zero-count alias topics.",
+    "Aliases normalize to canonical topics in both the topic matrix and evidence matrix.",
     "Generic years are not imputed as online, print or preprint years.",
     "A zero previous-year baseline yields null growth, not zero or infinity.",
     "A strong discontinuity is detectable; a flat series produces no supported turning point.",
     "Low-citation method-first works can be selected over highly cited reviews.",
-    "No gap candidates produces an honest empty assessment rather than an invented gap."
+    "A locator absent from supplied source excerpts invalidates evidence and downgrades an affected gap.",
+    "Unreadable specs preserve the readable original case identity and all contract keys, with explicit nulls and failure_record.json.",
+    "A stale result.json is excluded from the current run's reconciliation; repeated output remains byte-identical."
   ],
-  "strict_gate": "G1-G7 passed together with p43-ppt-master.",
   "github": "GITHUB_URL.txt points to the public repository and this package directory."
 }

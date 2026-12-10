@@ -482,6 +482,8 @@ def analyze(spec: dict) -> dict:
     elif (critical_unknown or not novelty_statuses or any(status in {"undetermined", "contested_in_scope"}
           for status in novelty_statuses) or high_rules):
         grade = "undetermined"
+    elif any(status == "incremental_transfer_not_method_first" for status in novelty_statuses):
+        grade = "pre_study_required"
     elif conditional_pre or feasibility_status != "feasible_within_declared_resources":
         grade = "conditional_go"
     else:

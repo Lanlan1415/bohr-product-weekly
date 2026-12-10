@@ -46,5 +46,7 @@
 - 比较行的 `evidence` 指针与 objectives / content / route / foundation_items 的指针共用
   一套材料定位，全部汇聚到 result.json 的 `evidence_matrix[]`。
 - 不可比原因即纳排理由：写进 `evidence_matrix[]` 行的 `include_exclude_reason`。
-- 结论相反的文献同时登记进 `uncertainties[]` 并说明取舍——比较矩阵管"边界"，不确定性
-  清单管"反面证据"，两者都不许缺席。
+- 结论相反的文献同时登记进 `uncertainties[]` 并说明取舍——比较矩阵管“边界”，不确定性
+  清单管“反面证据”，两者都不许缺席。
+- v3 碰撞行引用必须属于同一 `work_id`；`quote_verification` 记录原文子串是否真的比对，
+  不可比原因与剩余差异不能互相替代。失败运行保留空矩阵和 failure_record，不能留成“无数据=无发现”。

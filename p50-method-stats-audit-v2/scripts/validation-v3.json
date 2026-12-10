@@ -1,0 +1,62 @@
+{
+  "schema_version": "method-statistics-validation/v3",
+  "generated_at_utc": "2026-12-10T17:07:21.515115+00:00",
+  "python": "3.14.2",
+  "scope": "author-maintained synthetic regression suites and labelled example; not official scoring",
+  "example": {
+    "status": "clean",
+    "findings": 0,
+    "schema_version": "method-statistics-review/v3",
+    "paired_t_p": 0.005933544517592252,
+    "paired_t_ci": [
+      1.536685693019678,
+      5.4633143069803225
+    ]
+  },
+  "suites": [
+    {
+      "script": "bench_statsrun.py",
+      "exit_code": 0,
+      "passed": 65,
+      "of": 65,
+      "report": "report_statsrun.json"
+    },
+    {
+      "script": "bench_method.py",
+      "exit_code": 0,
+      "passed": 27,
+      "of": 27,
+      "report": "report_method.json"
+    },
+    {
+      "script": "bench_reproduce.py",
+      "exit_code": 0,
+      "passed": 25,
+      "of": 25,
+      "report": "report_reproduce.json"
+    },
+    {
+      "script": "bench_sections.py",
+      "exit_code": 0,
+      "passed": 54,
+      "of": 54,
+      "report": "report_sections.json"
+    }
+  ],
+  "totals": {
+    "passed": 171,
+    "of": 171
+  },
+  "changes": [
+    "paired_t within-pair test",
+    "diagnostic findings require explicit opt-in",
+    "raw regression refuses implicit complete cases",
+    "quotation matching and process-error separation",
+    "p/CI decisions use recomputed values",
+    "legacy suite regression retained"
+  ],
+  "limits": [
+    "No official fixed cases or base-agent comparison were run.",
+    "No platform score gain is claimed; the personal best remains external information."
+  ]
+}

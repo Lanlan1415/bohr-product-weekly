@@ -192,7 +192,7 @@ def evaluate_criterion(work: dict[str, Any], criterion: dict[str, Any]) -> dict[
         group_evidence = []
         for alias in aliases:
             for field, text in selected_fields.items():
-                if not C.field_term_match(text, alias):
+                if not C.occurrence_spans(text, alias):
                     continue
                 fake_score = {"term_field_scores": [{"term": alias, "field": field}]}
                 group_evidence.extend(C.score_evidence(work, fake_score, limit=4))
@@ -209,8 +209,10 @@ def evaluate_criterion(work: dict[str, Any], criterion: dict[str, Any]) -> dict[
     # A later abstract denial can qualify a positive title mention even when the
     # alias is the same.  Keep both quotes; never silently pick the favourable one.
     title_positive_fields = {e["field"] for e in evidence if e["field"] == "title" and e["polarity"] == "positive"}
+    later_positive_fields = {e["field"] for e in evidence if e["field"] in {"abstract", "keywords", "body"}
+                             and e["polarity"] == "positive"}
     contrary_fields = {e["field"] for e in evidence if e["field"] in {"abstract", "keywords", "body"}
-                       and e["polarity"] == "negated" and e["field"] not in title_positive_fields}
+                       and e["polarity"] == "negated" and e["field"] not in later_positive_fields}
     contrary = bool(title_positive_fields and contrary_fields)
     return {"criterion_id": criterion["criterion_id"], "kind": criterion["kind"], "required": criterion["required"],
             "matched": matched, "contrary_evidence": contrary,
@@ -267,6 +269,13 @@ def initial_decision(work: dict[str, Any], protocol: dict[str, Any], matches: li
                 "reason": "Positive title evidence and a later negated abstract/keyword mention coexist; both quotes require review.",
                 "relevance_class": "indeterminate", "required_criteria": required, "missed_required": missed_required,
                 "criterion_conflict": True}
+    contrary_unmet = [m for m in matches if m["kind"] == "include" and not m["matched"] and m.get("contrary_evidence")]
+    if contrary_unmet and protocol["origin"] == "explicit_case_supplied":
+        ids = [m["criterion_id"] for m in contrary_unmet]
+        return {"decision": "exclude", "reason_code": "EX-MISSING", "reason_codes": ids,
+                "reason": "Required criterion has only negated title/abstract evidence under the explicit frozen protocol.",
+                "relevance_class": "unrelated", "required_criteria": required, "missed_required": missed_required,
+                "criterion_conflict": False}
     if missed_required:
         ids = [c["criterion_id"] for c in missed_required]
         explicit = protocol["origin"] == "explicit_case_supplied"
@@ -502,14 +511,17 @@ def build_result(case: dict[str, Any], case_dir: Path) -> dict[str, Any]:
         C.finding(result, "screening.version_conflict_review", "medium",
                   "one or more preprint/formal/source conflicts requires human adjudication",
                   conflicts=version_conflicts)
-    review_queue = [{key: row[key] for key in ("work_id", "record_id", "final_decision", "priority_score",
+    review_queue = []
+    for row in ordered_rows:
+        if row["final_decision"] != "pending" and not row["needs_human_review"]:
+            continue
+        item = {key: copy.deepcopy(row[key]) for key in ("work_id", "record_id", "final_decision", "priority_score",
                     "decision_confidence", "review_reasons", "near_tie_with", "exact_tie_with", "review_resolution",
                     "review_resolution_required", "review_vote_summary")}
-                    for row in ordered_rows if row["final_decision"] == "pending" or row["needs_human_review"]]
-    for item in review_queue:
-        item["human_review_performed"] = bool(next(row for row in rows if row["work_id"] == item["work_id"])["human_history"])
-        item["resolution_required"] = (item["final_decision"] == "pending" or item["review_resolution_required"]
-                                       or (not item["human_review_performed"] and item["needs_human_review"]))
+        item["human_review_performed"] = bool(row["human_history"])
+        item["resolution_required"] = (row["final_decision"] == "pending" or row["review_resolution_required"]
+                                       or (not item["human_review_performed"] and row["needs_human_review"]))
+        review_queue.append(item)
         if item["resolution_required"]:
             C.finding(result, "screening.review_required", "medium",
                       f"work {item['work_id']} needs human review: {', '.join(item['review_reasons']) or 'pending final decision'}",
@@ -584,7 +596,8 @@ def build_result(case: dict[str, Any], case_dir: Path) -> dict[str, Any]:
                                   "include": len(include_rows), "pending": len(pending_rows), "exclude": len(exclude_rows),
                                   "top_k": top_k, "top_k_count": sum(row["in_top_k"] for row in include_rows),
                                   "review_queue": len(review_queue), "human_decisions_applied": len(human_history),
-                                  "all_raw_rows_accounted": accounted, "remote_hit_count": None},
+                                  "all_raw_rows_accounted": accounted, "remote_hit_count": None,
+                                  "screening_completed": True},
         "sources": [source for work in works for source in work["sources"]],
         "change_records": [change for row in rows for change in row["change_records"]],
         "uncertainty": ["A lexical include/exclude is not full-text truth; pending is the safety layer for missing text, derived criteria and conflicts.",

@@ -57,8 +57,12 @@ def reconcile(matrix_path: Path, annual_path: Path, topic_path: Path) -> dict:
     records = _records(matrix_path)
     result_rows = None
     result_path = matrix_path.with_name("result.json")
+    preexisting_result = None
     if result_path.exists():
-        result_rows = json.loads(result_path.read_text(encoding="utf-8")).get("evidence_matrix")
+        # The CLI writes result.json last. When rechecking a completed run, use
+        # its evidence links; first-pass reconciliation only checks the CSVs.
+        preexisting_result = json.loads(result_path.read_text(encoding="utf-8"))
+        result_rows = preexisting_result.get("evidence_matrix")
     check("evidence_matrix_row_count", result_rows is None or len(result_rows) == len(records),
           csv_rows=len(records), json_rows=None if result_rows is None else len(result_rows))
     annual = []
@@ -109,7 +113,7 @@ def reconcile(matrix_path: Path, annual_path: Path, topic_path: Path) -> dict:
     # rather than accepting a quote found anywhere in a paper.
     by_id = {r["record_id"]: r for r in records}
     checked_links = 0
-    raw_result = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
+    raw_result = preexisting_result or {}
     for owner in ("events", "research_gaps"):
         for item in raw_result.get("topic_evolution", {}).get(owner, []) if owner == "events" else raw_result.get(owner, []):
             for evidence in item.get("evidence", []):
@@ -119,7 +123,7 @@ def reconcile(matrix_path: Path, annual_path: Path, topic_path: Path) -> dict:
                 rid = evidence.get("record_id")
                 quote, locator = evidence.get("quote"), evidence.get("locator")
                 matrix_row = by_id.get(rid, {})
-                locators = _cell_value(matrix_row.get("locators"), "") or []
+                locators = _cell_value(matrix_row, "locators") or []
                 check(f"evidence_record_{rid}", rid in by_id, owner=item.get("event_id", item.get("gap_id")))
                 check(f"evidence_locator_{rid}_{locator}", locator in locators,
                       expected=locator, matrix_locators=locators)

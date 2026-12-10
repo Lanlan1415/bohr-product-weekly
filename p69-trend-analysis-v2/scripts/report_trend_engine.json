@@ -375,6 +375,31 @@
       "pass": true
     },
     {
+      "scenario": "evidence_locator_unlinked",
+      "expected": [
+        "tr.evidence_locator_unlinked"
+      ],
+      "fired": [
+        "tr.evidence_locator_unlinked"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "scenario": "gap_locator_unlinked_downgrades",
+      "expected": [
+        "tr.evidence_locator_unlinked",
+        "tr.gap_without_positive_evidence"
+      ],
+      "fired": [
+        "tr.evidence_locator_unlinked",
+        "tr.gap_without_positive_evidence",
+        "tr.unsupported_gap_asserted"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
       "scenario": "evidence_shape_invalid",
       "expected": [
         "tr.evidence_shape_invalid"
@@ -643,6 +668,21 @@
       "pass": true
     },
     {
+      "scenario": "matrix_exposes_canonical_topics",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "scenario": "exact_permutation_p_oracle",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "scenario": "annual_recomputes_from_source_year",
+      "expected": [],
+      "pass": true
+    },
+    {
       "scenario": "json_records_path_clean",
       "expected": [],
       "pass": true
@@ -669,8 +709,8 @@
     }
   ],
   "totals": {
-    "passed": 69,
-    "of": 69
+    "passed": 74,
+    "of": 74
   },
   "note": "All tr.* rules plus clean/determinism/input/semantic guards. No platform score is implied."
 }

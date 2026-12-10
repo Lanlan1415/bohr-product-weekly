@@ -1,0 +1,83 @@
+{
+  "case_id": "screening-synthetic-nine-export-rows-v2",
+  "schema_version": "screening-rank/v3",
+  "status": "review",
+  "exit_code": 3,
+  "counts": {
+    "input_export_rows": 9,
+    "deduplicated_work_groups": 8,
+    "include": 2,
+    "pending": 2,
+    "exclude": 4,
+    "top_k": 2,
+    "top_k_count": 2,
+    "review_queue": 6,
+    "human_decisions_applied": 0,
+    "all_raw_rows_accounted": true,
+    "remote_hit_count": null,
+    "screening_completed": true
+  },
+  "top_k": [
+    {
+      "record_id": "synth-relevant-b",
+      "final_decision": "include",
+      "priority_score": 88.4997836,
+      "reason_code": "INC-ALL-REQUIRED"
+    },
+    {
+      "record_id": "synth-relevant-a",
+      "final_decision": "include",
+      "priority_score": 81.8085816,
+      "reason_code": "INC-ALL-REQUIRED"
+    }
+  ],
+  "review_queue_count": 6,
+  "empty_contract": {
+    "candidate_set_empty": false,
+    "included_empty": false,
+    "reason": null,
+    "remote_hit_count": null,
+    "next_actions": []
+  },
+  "evidence_example": [
+    {
+      "criterion_id": "INC-OBJECT",
+      "group_id": "INC-OBJECT-TERMS",
+      "record_id": "synth-relevant-b",
+      "work_id": "work-ea755b54e87ed5",
+      "term": "3D printing",
+      "field": "title",
+      "polarity": "positive",
+      "occurrence_count": 1,
+      "locator": {
+        "source_path": "fields.title",
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p65-search-filter-rank-v2\\examples\\records.json",
+        "dataset_row": 1,
+        "start": 0,
+        "end": 11
+      },
+      "quote": "3D printing",
+      "status": "verbatim"
+    },
+    {
+      "criterion_id": "INC-OBJECT",
+      "group_id": "INC-OBJECT-TERMS",
+      "record_id": "synth-relevant-b",
+      "work_id": "work-ea755b54e87ed5",
+      "term": "additive manufacturing",
+      "field": "abstract",
+      "polarity": "positive",
+      "occurrence_count": 1,
+      "locator": {
+        "source_path": "fields.abstract",
+        "dataset_id": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p65-search-filter-rank-v2\\examples\\records.json",
+        "dataset_row": 1,
+        "start": 74,
+        "end": 96
+      },
+      "quote": "additive manufacturing",
+      "status": "verbatim"
+    }
+  ],
+  "note": "Synthetic local example only; not an official case result or score."
+}

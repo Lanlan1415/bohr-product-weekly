@@ -1,0 +1,1908 @@
+{
+  "schema_version": "trend-analysis/v2",
+  "status": "clean",
+  "findings": [],
+  "severity_counts": {},
+  "research_question": "在固定的多孔涂层与图方法语料中，年度产出、方法主题和跨尺度未决问题如何变化？",
+  "search_protocol": {
+    "sources": [
+      {
+        "name": "synthetic-fixed-index",
+        "version": "demo-v1"
+      }
+    ],
+    "queries": [
+      "(\"porous coating\" AND graph) OR \"graph neural network\""
+    ],
+    "start_year": 2018,
+    "end_year": 2024,
+    "complete_through": 2024,
+    "year_basis": "publication",
+    "as_of": "2025-01-15",
+    "status": "fixed_corpus"
+  },
+  "screening_protocol": {
+    "auto_apply": false,
+    "inclusion": [
+      "reports coating or graph-method evidence within the declared question"
+    ],
+    "exclusion": [
+      "off_topic",
+      "duplicate"
+    ]
+  },
+  "screening": {
+    "identified": 10,
+    "included": 9,
+    "excluded": 1,
+    "undetermined": 0,
+    "duplicates": 0,
+    "time_counted": 9
+  },
+  "evidence_matrix": [
+    {
+      "record_id": "R001",
+      "doi": "10.0000/demo.001",
+      "title": "Porous coating uptake baseline",
+      "year_used": 2018,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "benchmark"
+      ],
+      "citation_count": 40,
+      "locators": [
+        "p.2",
+        "Sec. 1, p.2"
+      ],
+      "source_file": "synthetic/R001.pdf"
+    },
+    {
+      "record_id": "R002",
+      "doi": "10.0000/demo.002",
+      "title": "Graph kernels for coating data",
+      "year_used": 2018,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph kernels",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "method"
+      ],
+      "citation_count": 22,
+      "locators": [
+        "p.3",
+        "Sec. 2, p.3"
+      ],
+      "source_file": "synthetic/R002.pdf"
+    },
+    {
+      "record_id": "R003",
+      "doi": "10.0000/demo.003",
+      "title": "A first GNN for porous coating fingerprints",
+      "year_used": 2019,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "method"
+      ],
+      "citation_count": 3,
+      "locators": [
+        "p.4",
+        "Sec. 1, p.4"
+      ],
+      "source_file": "synthetic/R003.pdf"
+    },
+    {
+      "record_id": "R004",
+      "doi": "10.0000/demo.004",
+      "title": "Review of graph neural network coatings",
+      "year_used": 2019,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "review",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "review"
+      ],
+      "citation_count": 51,
+      "locators": [
+        "p.2",
+        "Sec. 1, p.2"
+      ],
+      "source_file": "synthetic/R004.pdf"
+    },
+    {
+      "record_id": "R005",
+      "doi": "10.0000/demo.005",
+      "title": "GNN coating descriptors at laboratory scale",
+      "year_used": 2020,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": [
+        "GNN"
+      ],
+      "object": [
+        "laboratory coupons"
+      ],
+      "scale": [
+        "laboratory"
+      ],
+      "contribution_type": [
+        "method"
+      ],
+      "citation_count": 18,
+      "locators": [
+        "p.4",
+        "Sec. 2, p.4",
+        "Sec. 5, p.8"
+      ],
+      "source_file": "synthetic/R005.pdf"
+    },
+    {
+      "record_id": "R006",
+      "doi": "10.0000/demo.006",
+      "title": "Benchmarking porous coating graph models",
+      "year_used": 2020,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "benchmark"
+      ],
+      "citation_count": 33,
+      "locators": [
+        "p.5",
+        "Table 1, p.5"
+      ],
+      "source_file": "synthetic/R006.pdf"
+    },
+    {
+      "record_id": "R007",
+      "doi": "10.0000/demo.007",
+      "title": "Graph transformer for coating structure",
+      "year_used": 2021,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph transformers",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "method"
+      ],
+      "citation_count": 27,
+      "locators": [
+        "p.3",
+        "Sec. 2, p.3"
+      ],
+      "source_file": "synthetic/R007.pdf"
+    },
+    {
+      "record_id": "R008",
+      "doi": "10.0000/demo.008",
+      "title": "Cross-scale GNN transfer in porous media",
+      "year_used": 2021,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": [
+        "transfer learning"
+      ],
+      "object": [
+        "porous media"
+      ],
+      "scale": [
+        "cross-scale"
+      ],
+      "contribution_type": [
+        "evaluation"
+      ],
+      "citation_count": 12,
+      "locators": [
+        "p.6",
+        "Sec. 4, p.6"
+      ],
+      "source_file": "synthetic/R008.pdf"
+    },
+    {
+      "record_id": "R009",
+      "doi": "10.0000/demo.009",
+      "title": "Long-tail graph method for sparse coating data",
+      "year_used": 2022,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "include",
+      "screening_reason": "not_reported",
+      "reason_code": "in_scope",
+      "duplicate_of": null,
+      "included_in_trends": true,
+      "trend_exclusion": null,
+      "topics": [
+        "graph neural networks",
+        "porous coating"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [
+        "method"
+      ],
+      "citation_count": 1,
+      "locators": [
+        "p.4",
+        "Sec. 3, p.4"
+      ],
+      "source_file": "synthetic/R009.pdf"
+    },
+    {
+      "record_id": "R010",
+      "doi": "10.0000/demo.010",
+      "title": "Clinical dosing without coating data",
+      "year_used": 2023,
+      "year_basis": "publication",
+      "year_provenance": "year",
+      "source_type": "article",
+      "screening_decision": "exclude",
+      "screening_reason": "no coating or graph-method evidence for the declared question",
+      "reason_code": "off_topic",
+      "duplicate_of": null,
+      "included_in_trends": false,
+      "trend_exclusion": null,
+      "topics": [
+        "clinical dosing"
+      ],
+      "method": "not_reported",
+      "object": "not_reported",
+      "scale": "not_reported",
+      "contribution_type": [],
+      "citation_count": "not_reported",
+      "locators": [
+        "p.2",
+        "Sec. 1, p.2"
+      ],
+      "source_file": "synthetic/R010.pdf"
+    }
+  ],
+  "time_trend": {
+    "year_basis": "publication",
+    "window": {
+      "start_year": 2018,
+      "end_year": 2024,
+      "complete_through": 2024,
+      "analysis_end_year": 2024
+    },
+    "annual_counts": [
+      {
+        "year": 2018,
+        "count": 2,
+        "corpus_share": 0.222222,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2018&included_in_trends=True"
+        ],
+        "previous_count": null,
+        "absolute_change": null,
+        "growth_rate": null,
+        "moving_average_3": 2
+      },
+      {
+        "year": 2019,
+        "count": 2,
+        "corpus_share": 0.222222,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2019&included_in_trends=True"
+        ],
+        "previous_count": 2,
+        "absolute_change": 0,
+        "growth_rate": 0.0,
+        "moving_average_3": 2
+      },
+      {
+        "year": 2020,
+        "count": 2,
+        "corpus_share": 0.222222,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2020&included_in_trends=True"
+        ],
+        "previous_count": 2,
+        "absolute_change": 0,
+        "growth_rate": 0.0,
+        "moving_average_3": 2
+      },
+      {
+        "year": 2021,
+        "count": 2,
+        "corpus_share": 0.222222,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2021&included_in_trends=True"
+        ],
+        "previous_count": 2,
+        "absolute_change": 0,
+        "growth_rate": 0.0,
+        "moving_average_3": 2
+      },
+      {
+        "year": 2022,
+        "count": 1,
+        "corpus_share": 0.111111,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2022&included_in_trends=True"
+        ],
+        "previous_count": 2,
+        "absolute_change": -1,
+        "growth_rate": -0.5,
+        "moving_average_3": 1.666667
+      },
+      {
+        "year": 2023,
+        "count": 0,
+        "corpus_share": 0.0,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2023&included_in_trends=True"
+        ],
+        "previous_count": 1,
+        "absolute_change": -1,
+        "growth_rate": -1.0,
+        "moving_average_3": 1
+      },
+      {
+        "year": 2024,
+        "count": 0,
+        "corpus_share": 0.0,
+        "evidence": [
+          "evidence_matrix.csv#year_used=2024&included_in_trends=True"
+        ],
+        "previous_count": 0,
+        "absolute_change": 0,
+        "growth_rate": null,
+        "moving_average_3": 0.333333
+      }
+    ],
+    "total_counted": 9,
+    "cagr": -1.0,
+    "change_point_method": {
+      "test": "two-sided permutation on segment mean count difference",
+      "multiplicity": "Bonferroni across candidate years",
+      "min_segment": 2,
+      "alpha": 0.05
+    },
+    "change_point_candidates": [
+      {
+        "year": 2020,
+        "left_years": [
+          2018,
+          2019
+        ],
+        "right_years": [
+          2020,
+          2024
+        ],
+        "left_mean": 2.0,
+        "right_mean": 1.0,
+        "absolute_difference": -1.0,
+        "relative_difference": -0.5,
+        "p_value": 0.42857142857142855,
+        "permutations": 21,
+        "method": "exact_two_sided_permutation",
+        "left_values": [
+          2.0,
+          2.0
+        ],
+        "right_values": [
+          2.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bonferroni_p": 1.0,
+        "multiplicity": 4,
+        "alpha": 0.05,
+        "supported": false,
+        "interpretation": "not distinguished from discrete fluctuation",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      },
+      {
+        "year": 2021,
+        "left_years": [
+          2018,
+          2020
+        ],
+        "right_years": [
+          2021,
+          2024
+        ],
+        "left_mean": 2.0,
+        "right_mean": 0.75,
+        "absolute_difference": -1.25,
+        "relative_difference": -0.625,
+        "p_value": 0.14285714285714285,
+        "permutations": 35,
+        "method": "exact_two_sided_permutation",
+        "left_values": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "right_values": [
+          2.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bonferroni_p": 0.5714285714285714,
+        "multiplicity": 4,
+        "alpha": 0.05,
+        "supported": false,
+        "interpretation": "not distinguished from discrete fluctuation",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      },
+      {
+        "year": 2022,
+        "left_years": [
+          2018,
+          2021
+        ],
+        "right_years": [
+          2022,
+          2024
+        ],
+        "left_mean": 2.0,
+        "right_mean": 0.333333,
+        "absolute_difference": -1.666667,
+        "relative_difference": -0.833333,
+        "p_value": 0.02857142857142857,
+        "permutations": 35,
+        "method": "exact_two_sided_permutation",
+        "left_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "right_values": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bonferroni_p": 0.11428571428571428,
+        "multiplicity": 4,
+        "alpha": 0.05,
+        "supported": false,
+        "interpretation": "not distinguished from discrete fluctuation",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      },
+      {
+        "year": 2023,
+        "left_years": [
+          2018,
+          2022
+        ],
+        "right_years": [
+          2023,
+          2024
+        ],
+        "left_mean": 1.8,
+        "right_mean": 0.0,
+        "absolute_difference": -1.8,
+        "relative_difference": -1.0,
+        "p_value": 0.047619047619047616,
+        "permutations": 21,
+        "method": "exact_two_sided_permutation",
+        "left_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          1.0
+        ],
+        "right_values": [
+          0.0,
+          0.0
+        ],
+        "bonferroni_p": 0.19047619047619047,
+        "multiplicity": 4,
+        "alpha": 0.05,
+        "supported": false,
+        "interpretation": "not distinguished from discrete fluctuation",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      }
+    ],
+    "supported_change_points": [],
+    "phases": [
+      {
+        "phase_id": "observed_window",
+        "start_year": 2018,
+        "end_year": 2024,
+        "basis": "single descriptive phase: no turning point survived multiplicity correction",
+        "statement_type": "inference",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "window_change",
+        "statement_type": "fact",
+        "text": "在 2018–2024 的既定口径内，纳入计数由 2 变为 0；净变化 -2，CAGR 为 -1.0。",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2024"
+        ],
+        "scope": "included, deduplicated records with the declared year basis only"
+      },
+      {
+        "id": "turning_point_verdict",
+        "statement_type": "inference",
+        "text": "没有候选拐点经 Bonferroni 校正后达到声明阈值；年度变化保留为波动候选，不写成确定性衰退或爆发。",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ],
+        "confidence": "bounded_by_small_time_series_and_corpus_coverage"
+      }
+    ],
+    "incomplete_years_excluded": [],
+    "year_basis_sensitivity": [
+      {
+        "year_basis": "online",
+        "records_with_year": 9,
+        "annual_counts": [
+          {
+            "year": 2018,
+            "count": 2,
+            "corpus_share": 0.25,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2018&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2019,
+            "count": 2,
+            "corpus_share": 0.25,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2019&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2020,
+            "count": 2,
+            "corpus_share": 0.25,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2020&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2021,
+            "count": 1,
+            "corpus_share": 0.125,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2021&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2022,
+            "count": 1,
+            "corpus_share": 0.125,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2022&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2023,
+            "count": 0,
+            "corpus_share": 0.0,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2023&included_in_trends=True"
+            ]
+          },
+          {
+            "year": 2024,
+            "count": 0,
+            "corpus_share": 0.0,
+            "evidence": [
+              "evidence_matrix.csv#year_used=2024&included_in_trends=True"
+            ]
+          }
+        ],
+        "supported_change_points": [],
+        "primary_supported_change_points": [],
+        "classification_changed": false,
+        "note": "sensitivity table, not a pooled mixture of date definitions"
+      }
+    ],
+    "limits": [
+      "observational bibliometric counts do not identify causes",
+      "zero means no included record in this fixed corpus, not global absence"
+    ]
+  },
+  "topic_evolution": {
+    "assignments": [
+      {
+        "record_id": "R001",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R001"
+      },
+      {
+        "record_id": "R002",
+        "topic": "graph kernels",
+        "variant": "graph kernels",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R002"
+      },
+      {
+        "record_id": "R002",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R002"
+      },
+      {
+        "record_id": "R003",
+        "topic": "graph neural networks",
+        "variant": "GNN",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R003"
+      },
+      {
+        "record_id": "R003",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R003"
+      },
+      {
+        "record_id": "R004",
+        "topic": "graph neural networks",
+        "variant": "graph neural network",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R004"
+      },
+      {
+        "record_id": "R004",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R004"
+      },
+      {
+        "record_id": "R005",
+        "topic": "graph neural networks",
+        "variant": "GNN",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R005"
+      },
+      {
+        "record_id": "R005",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R005"
+      },
+      {
+        "record_id": "R006",
+        "topic": "graph neural networks",
+        "variant": "GNN",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R006"
+      },
+      {
+        "record_id": "R006",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R006"
+      },
+      {
+        "record_id": "R007",
+        "topic": "graph transformers",
+        "variant": "graph transformer",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R007"
+      },
+      {
+        "record_id": "R007",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R007"
+      },
+      {
+        "record_id": "R007",
+        "topic": "graph transformers",
+        "variant": "transformer",
+        "method": "context_disambiguated",
+        "context": "graph",
+        "evidence": "record:R007 disambiguation"
+      },
+      {
+        "record_id": "R008",
+        "topic": "graph neural networks",
+        "variant": "GNN",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R008"
+      },
+      {
+        "record_id": "R008",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R008"
+      },
+      {
+        "record_id": "R009",
+        "topic": "graph neural networks",
+        "variant": "GNN",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R009"
+      },
+      {
+        "record_id": "R009",
+        "topic": "porous coating",
+        "variant": "porous coating",
+        "method": "declared_topic_normalized",
+        "evidence": "evidence_matrix.csv#R009"
+      }
+    ],
+    "topic_year_matrix": [
+      {
+        "topic": "graph kernels",
+        "year": 2018,
+        "count": 1,
+        "annual_included_count": 2,
+        "share": 0.5,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2018"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2019,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2019"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2020,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2020"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2021,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2021"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2022,
+        "count": 0,
+        "annual_included_count": 1,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2022"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2023,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2023"
+        ]
+      },
+      {
+        "topic": "graph kernels",
+        "year": 2024,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2024"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2018,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2018"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2019,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2019"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2020,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2020"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2021,
+        "count": 1,
+        "annual_included_count": 2,
+        "share": 0.5,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2021"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2022,
+        "count": 1,
+        "annual_included_count": 1,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2022"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2023,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2023"
+        ]
+      },
+      {
+        "topic": "graph neural networks",
+        "year": 2024,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2024"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2018,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2018"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2019,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2019"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2020,
+        "count": 0,
+        "annual_included_count": 2,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2020"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2021,
+        "count": 1,
+        "annual_included_count": 2,
+        "share": 0.5,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2021"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2022,
+        "count": 0,
+        "annual_included_count": 1,
+        "share": 0.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2022"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2023,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2023"
+        ]
+      },
+      {
+        "topic": "graph transformers",
+        "year": 2024,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2024"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2018,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2018"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2019,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2019"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2020,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2020"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2021,
+        "count": 2,
+        "annual_included_count": 2,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2021"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2022,
+        "count": 1,
+        "annual_included_count": 1,
+        "share": 1.0,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2022"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2023,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2023"
+        ]
+      },
+      {
+        "topic": "porous coating",
+        "year": 2024,
+        "count": 0,
+        "annual_included_count": 0,
+        "share": null,
+        "share_denominator": "all included trend-counted records in that year",
+        "multi_label": true,
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2024"
+        ]
+      }
+    ],
+    "topic_summaries": [
+      {
+        "topic": "graph kernels",
+        "total_assignments": 1,
+        "first_observed_year": 2018,
+        "last_observed_year": 2018,
+        "peak_years": [
+          2018
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2018"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph kernels&year=2018",
+            "topic_year_matrix.csv#topic=graph kernels&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "graph neural networks",
+        "total_assignments": 6,
+        "first_observed_year": 2019,
+        "last_observed_year": 2022,
+        "peak_years": [
+          2019,
+          2020
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2019",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2020",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2021",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2022"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph neural networks&year=2022",
+            "topic_year_matrix.csv#topic=graph neural networks&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "graph transformers",
+        "total_assignments": 1,
+        "first_observed_year": 2021,
+        "last_observed_year": 2021,
+        "peak_years": [
+          2021
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2021"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph transformers&year=2021",
+            "topic_year_matrix.csv#topic=graph transformers&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "porous coating",
+        "total_assignments": 9,
+        "first_observed_year": 2018,
+        "last_observed_year": 2022,
+        "peak_years": [
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2018",
+          "topic_year_matrix.csv#topic=porous coating&year=2019",
+          "topic_year_matrix.csv#topic=porous coating&year=2020",
+          "topic_year_matrix.csv#topic=porous coating&year=2021",
+          "topic_year_matrix.csv#topic=porous coating&year=2022"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=porous coating&year=2022",
+            "topic_year_matrix.csv#topic=porous coating&year=2024"
+          ]
+        }
+      }
+    ],
+    "terminology": [
+      {
+        "variant": "graph kernels",
+        "canonical_topic": "graph kernels",
+        "records": [
+          "R002"
+        ],
+        "first_year": 2018,
+        "last_year": 2018,
+        "note": "alias normalized only under the declared mapping"
+      },
+      {
+        "variant": "GNN",
+        "canonical_topic": "graph neural networks",
+        "records": [
+          "R003",
+          "R005",
+          "R006",
+          "R008",
+          "R009"
+        ],
+        "first_year": 2019,
+        "last_year": 2022,
+        "note": "alias normalized only under the declared mapping"
+      },
+      {
+        "variant": "graph neural network",
+        "canonical_topic": "graph neural networks",
+        "records": [
+          "R004"
+        ],
+        "first_year": 2019,
+        "last_year": 2019,
+        "note": "alias normalized only under the declared mapping"
+      },
+      {
+        "variant": "graph transformer",
+        "canonical_topic": "graph transformers",
+        "records": [
+          "R007"
+        ],
+        "first_year": 2021,
+        "last_year": 2021,
+        "note": "alias normalized only under the declared mapping"
+      },
+      {
+        "variant": "transformer",
+        "canonical_topic": "graph transformers",
+        "records": [
+          "R007"
+        ],
+        "first_year": 2021,
+        "last_year": 2021,
+        "note": "alias normalized only under the declared mapping"
+      },
+      {
+        "variant": "porous coating",
+        "canonical_topic": "porous coating",
+        "records": [
+          "R001",
+          "R002",
+          "R003",
+          "R004",
+          "R005",
+          "R006",
+          "R007",
+          "R008",
+          "R009"
+        ],
+        "first_year": 2018,
+        "last_year": 2022,
+        "note": "alias normalized only under the declared mapping"
+      }
+    ],
+    "multi_label_note": "a record may have multiple topics; topic shares need not sum to one",
+    "homonym_note": "ambiguous terms without context remain unassigned and generate findings",
+    "events": [
+      {
+        "event_id": "E1",
+        "type": "merge",
+        "year": 2021,
+        "topics": [
+          "graph neural networks",
+          "porous coating"
+        ],
+        "basis": "两篇记录的方法段同时出现图结构与涂层描述符；这是本语料内共现合并证据，不是因果机制。",
+        "evidence": [
+          {
+            "record_id": "R005",
+            "quote": "Graph neural networks were combined with porous coating descriptors.",
+            "locator": "Sec. 2, p.4",
+            "role": "cooccurrence"
+          },
+          {
+            "record_id": "R007",
+            "quote": "A graph transformer combines graph structure with coating features.",
+            "locator": "Sec. 2, p.3",
+            "role": "cooccurrence"
+          }
+        ],
+        "statement_type": "inference",
+        "scope": "evolution within the included corpus; no unobserved causal mechanism inferred"
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "observed_window",
+        "start_year": 2018,
+        "end_year": 2024,
+        "basis": "single descriptive phase: no turning point survived multiplicity correction",
+        "statement_type": "inference",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ]
+      }
+    ],
+    "generated_interpretations": [
+      {
+        "topic": "graph kernels",
+        "total_assignments": 1,
+        "first_observed_year": 2018,
+        "last_observed_year": 2018,
+        "peak_years": [
+          2018
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph kernels&year=2018"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph kernels&year=2018",
+            "topic_year_matrix.csv#topic=graph kernels&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "graph neural networks",
+        "total_assignments": 6,
+        "first_observed_year": 2019,
+        "last_observed_year": 2022,
+        "peak_years": [
+          2019,
+          2020
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph neural networks&year=2019",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2020",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2021",
+          "topic_year_matrix.csv#topic=graph neural networks&year=2022"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph neural networks&year=2022",
+            "topic_year_matrix.csv#topic=graph neural networks&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "graph transformers",
+        "total_assignments": 1,
+        "first_observed_year": 2021,
+        "last_observed_year": 2021,
+        "peak_years": [
+          2021
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=graph transformers&year=2021"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=graph transformers&year=2021",
+            "topic_year_matrix.csv#topic=graph transformers&year=2024"
+          ]
+        }
+      },
+      {
+        "topic": "porous coating",
+        "total_assignments": 9,
+        "first_observed_year": 2018,
+        "last_observed_year": 2022,
+        "peak_years": [
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "first_observation_scope": "first appearance in this fixed corpus, not invention date",
+        "evidence": [
+          "topic_year_matrix.csv#topic=porous coating&year=2018",
+          "topic_year_matrix.csv#topic=porous coating&year=2019",
+          "topic_year_matrix.csv#topic=porous coating&year=2020",
+          "topic_year_matrix.csv#topic=porous coating&year=2021",
+          "topic_year_matrix.csv#topic=porous coating&year=2022"
+        ],
+        "decline_candidate": {
+          "statement_type": "inference",
+          "text": "latest declared year has zero assignments after earlier presence; absence is corpus-bounded",
+          "evidence": [
+            "topic_year_matrix.csv#topic=porous coating&year=2022",
+            "topic_year_matrix.csv#topic=porous coating&year=2024"
+          ]
+        }
+      }
+    ]
+  },
+  "representative_works": [
+    {
+      "record_id": "R007",
+      "title": "Graph transformer for coating structure",
+      "year": 2021,
+      "phase_id": "observed_window",
+      "phase_window": [
+        2018,
+        2024
+      ],
+      "selection_method": "phase-aware method-first + contribution + evidence + within-phase citation",
+      "weights": {
+        "method_first": 4.0,
+        "contribution": 2.0,
+        "evidence": 2.0,
+        "citation": 1.0
+      },
+      "selection_score": 8.61111111111111,
+      "score": 8.611111,
+      "citation_percentile_within_phase": 0.6111111111111112,
+      "reasons": [
+        "method-first flag preserved even for a low-citation/long-tail work",
+        "contribution type declared: method",
+        "exact source locator available",
+        "within-phase citation percentile 0.611, only a weighted component"
+      ],
+      "locators": [
+        "Sec. 2, p.3",
+        "p.3"
+      ],
+      "evidence": [
+        "evidence_matrix.csv#R007"
+      ],
+      "statement_type": "inference",
+      "scope": "representative of this declared phase/corpus, not a global best-work list"
+    },
+    {
+      "record_id": "R003",
+      "title": "A first GNN for porous coating fingerprints",
+      "year": 2019,
+      "phase_id": "observed_window",
+      "phase_window": [
+        2018,
+        2024
+      ],
+      "selection_method": "phase-aware method-first + contribution + evidence + within-phase citation",
+      "weights": {
+        "method_first": 4.0,
+        "contribution": 2.0,
+        "evidence": 2.0,
+        "citation": 1.0
+      },
+      "selection_score": 8.166666666666666,
+      "score": 8.166667,
+      "citation_percentile_within_phase": 0.16666666666666666,
+      "reasons": [
+        "method-first flag preserved even for a low-citation/long-tail work",
+        "contribution type declared: method",
+        "exact source locator available",
+        "within-phase citation percentile 0.167, only a weighted component"
+      ],
+      "locators": [
+        "Sec. 1, p.4",
+        "p.4"
+      ],
+      "evidence": [
+        "evidence_matrix.csv#R003"
+      ],
+      "statement_type": "inference",
+      "scope": "representative of this declared phase/corpus, not a global best-work list"
+    }
+  ],
+  "research_gaps": [
+    {
+      "gap_id": "G1",
+      "type": "repeated_unresolved",
+      "candidate": "图模型向不同多孔介质尺度迁移仍缺少可复核解决方案",
+      "statement_type": "inference",
+      "computed_status": "supported_bounded_gap",
+      "evidence": [
+        {
+          "record_id": "R005",
+          "quote": "The transfer of graph models across scales remains unresolved.",
+          "locator": "Sec. 5, p.8"
+        },
+        {
+          "record_id": "R008",
+          "quote": "Cross-scale transfer remains unresolved for porous media.",
+          "locator": "Sec. 4, p.6"
+        }
+      ],
+      "exclusion_checks": [
+        {
+          "source": "synthetic-fixed-index",
+          "query": "(graph OR GNN) AND (cross-scale OR transfer) AND (resolved OR validated)",
+          "covered_years": [
+            2018,
+            2024
+          ],
+          "outcome": "not_found",
+          "note": "仅排除本固定索引内的已解决答案"
+        }
+      ],
+      "counterevidence_response": null,
+      "bounded_conclusion": "图模型向不同多孔介质尺度迁移仍缺少可复核解决方案；仅限已声明文献、年份、对象与解决性检索范围，不主张全局新颖性。",
+      "uncertainty": []
+    }
+  ],
+  "sources": [
+    {
+      "record_id": "R001",
+      "title": "Porous coating uptake baseline",
+      "doi": "10.0000/demo.001",
+      "year": 2018,
+      "year_basis": "publication",
+      "source_file": "synthetic/R001.pdf",
+      "locators": [
+        "Sec. 1, p.2"
+      ]
+    },
+    {
+      "record_id": "R002",
+      "title": "Graph kernels for coating data",
+      "doi": "10.0000/demo.002",
+      "year": 2018,
+      "year_basis": "publication",
+      "source_file": "synthetic/R002.pdf",
+      "locators": [
+        "Sec. 2, p.3"
+      ]
+    },
+    {
+      "record_id": "R003",
+      "title": "A first GNN for porous coating fingerprints",
+      "doi": "10.0000/demo.003",
+      "year": 2019,
+      "year_basis": "publication",
+      "source_file": "synthetic/R003.pdf",
+      "locators": [
+        "Sec. 1, p.4"
+      ]
+    },
+    {
+      "record_id": "R004",
+      "title": "Review of graph neural network coatings",
+      "doi": "10.0000/demo.004",
+      "year": 2019,
+      "year_basis": "publication",
+      "source_file": "synthetic/R004.pdf",
+      "locators": [
+        "Sec. 1, p.2"
+      ]
+    },
+    {
+      "record_id": "R005",
+      "title": "GNN coating descriptors at laboratory scale",
+      "doi": "10.0000/demo.005",
+      "year": 2020,
+      "year_basis": "publication",
+      "source_file": "synthetic/R005.pdf",
+      "locators": [
+        "Sec. 2, p.4",
+        "Sec. 5, p.8"
+      ]
+    },
+    {
+      "record_id": "R006",
+      "title": "Benchmarking porous coating graph models",
+      "doi": "10.0000/demo.006",
+      "year": 2020,
+      "year_basis": "publication",
+      "source_file": "synthetic/R006.pdf",
+      "locators": [
+        "Table 1, p.5"
+      ]
+    },
+    {
+      "record_id": "R007",
+      "title": "Graph transformer for coating structure",
+      "doi": "10.0000/demo.007",
+      "year": 2021,
+      "year_basis": "publication",
+      "source_file": "synthetic/R007.pdf",
+      "locators": [
+        "Sec. 2, p.3"
+      ]
+    },
+    {
+      "record_id": "R008",
+      "title": "Cross-scale GNN transfer in porous media",
+      "doi": "10.0000/demo.008",
+      "year": 2021,
+      "year_basis": "publication",
+      "source_file": "synthetic/R008.pdf",
+      "locators": [
+        "Sec. 4, p.6"
+      ]
+    },
+    {
+      "record_id": "R009",
+      "title": "Long-tail graph method for sparse coating data",
+      "doi": "10.0000/demo.009",
+      "year": 2022,
+      "year_basis": "publication",
+      "source_file": "synthetic/R009.pdf",
+      "locators": [
+        "Sec. 3, p.4"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "declared",
+      "message": "合成示例不用于证明真实领域的新颖性或实际产出趋势"
+    },
+    {
+      "kind": "boundary",
+      "message": "fixed-corpus results do not establish global novelty, completeness or causality"
+    }
+  ],
+  "checked": {
+    "input_records": 10,
+    "evidence_rows": 10,
+    "annual_cells": 7,
+    "topic_year_cells": 28,
+    "phases": 1,
+    "representatives": 2,
+    "gap_candidates": 1,
+    "rule": "all tables recomputed from normalized records; no external facts added"
+  },
+  "limits": [
+    "observational bibliometric counts do not identify causes",
+    "zero means no included record in this fixed corpus, not global absence",
+    "automated relevance screening runs only when screening_protocol auto_apply is true",
+    "representative and gap verdicts are bounded inferences, not global priority/novelty certificates",
+    "output_contract field 'reconciliation' remains null: not derivable from this run"
+  ],
+  "change_records": [
+    {
+      "version": "demo-v1",
+      "action": "constructed synthetic interface fixture",
+      "reason": "worked example only"
+    }
+  ],
+  "evidence_matrix_file": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\evidence_matrix.csv",
+  "research_product": {
+    "report_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\trend_report.md",
+    "format": "markdown",
+    "contains": [
+      "time_trend",
+      "topic_evolution",
+      "representative_works",
+      "research_gaps"
+    ],
+    "summary": [
+      {
+        "id": "window_change",
+        "statement_type": "fact",
+        "text": "在 2018–2024 的既定口径内，纳入计数由 2 变为 0；净变化 -2，CAGR 为 -1.0。",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2024"
+        ],
+        "scope": "included, deduplicated records with the declared year basis only"
+      },
+      {
+        "id": "turning_point_verdict",
+        "statement_type": "inference",
+        "text": "没有候选拐点经 Bonferroni 校正后达到声明阈值；年度变化保留为波动候选，不写成确定性衰退或爆发。",
+        "evidence": [
+          "annual_counts.csv#year=2018",
+          "annual_counts.csv#year=2019",
+          "annual_counts.csv#year=2020",
+          "annual_counts.csv#year=2021",
+          "annual_counts.csv#year=2022",
+          "annual_counts.csv#year=2023",
+          "annual_counts.csv#year=2024"
+        ],
+        "confidence": "bounded_by_small_time_series_and_corpus_coverage"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "kind": "research_product",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\trend_report.md",
+      "bytes": 5756,
+      "sha256": "1dc84f806dfca3a440935537c1d39c0f2487373f4663994187c64242f9f2b4e9"
+    },
+    {
+      "kind": "evidence_matrix",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\evidence_matrix.csv",
+      "bytes": 3134,
+      "sha256": "ea71b8aa5c8927e0904cbf4a20b8fb7fe888af351f7f6adaa40544a482d2cfc6"
+    },
+    {
+      "kind": "time_slice_statistics",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\annual_counts.csv",
+      "bytes": 755,
+      "sha256": "a2d745b7246ffe34cba33301a83cfd20beb51cd9f6db44638c5e18dfedb31d40"
+    },
+    {
+      "kind": "topic_year_statistics",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\topic_year_matrix.csv",
+      "bytes": 4208,
+      "sha256": "7542bce17b56ce875d6272f98df9d96cf5f4bf7729ee6eed8809eb6f38d97187"
+    },
+    {
+      "kind": "independent_reconciliation",
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\reconciliation.json",
+      "bytes": 12940,
+      "sha256": "6323146dee5b0cad5b3b6e8795bba2e4a0a2915dd6b065060046887167594445"
+    }
+  ],
+  "case_id": "trend-worked-001",
+  "output_contract": {
+    "case_id": "输入标识",
+    "status": "运行状态",
+    "research_product": "研究产物",
+    "evidence_matrix": "证据矩阵",
+    "uncertainty": "不确定性",
+    "time_trend": "时间趋势",
+    "topic_evolution": "主题演化",
+    "representative_works": "代表性工作",
+    "research_gaps": "研究空白",
+    "screening_results": "筛选结果",
+    "review_note": "复核说明",
+    "reconciliation": "序列化统计独立复算结果"
+  },
+  "output_contract_fields": [
+    "case_id",
+    "status",
+    "research_product",
+    "evidence_matrix",
+    "uncertainty",
+    "time_trend",
+    "topic_evolution",
+    "representative_works",
+    "research_gaps",
+    "screening_results",
+    "review_note",
+    "reconciliation"
+  ],
+  "screening_results": {
+    "identified": 10,
+    "included": 9,
+    "excluded": 1,
+    "undetermined": 0,
+    "duplicates": 0,
+    "time_counted": 9
+  },
+  "review_note": "合成 worked example，仅演示真实计算与契约，不是固定案例答案",
+  "reconciliation": {
+    "status": "pass",
+    "summary": {
+      "checks": 116,
+      "errors": 0,
+      "records": 10,
+      "annual_cells": 7,
+      "topic_cells": 28,
+      "direct_evidence_links": 0
+    },
+    "report_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p69-trend-analysis-v2\\examples\\output-v2\\reconciliation.json"
+  }
+}

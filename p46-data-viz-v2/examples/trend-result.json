@@ -1,0 +1,181 @@
+{
+  "schema_version": "data-viz/v3",
+  "status": "clean",
+  "findings": [],
+  "severity_counts": {},
+  "encoding": {
+    "chart_kind": "line",
+    "channels": {
+      "x": "date",
+      "y": "response",
+      "y_err": "response_sd"
+    },
+    "rows_in_source": 3,
+    "marks_drawn": 3,
+    "field_types": {
+      "date": {
+        "type": "temporal",
+        "reason": "all present values parse as calendar datetimes (bare years remain numeric)",
+        "non_null": 3,
+        "missing": 0,
+        "distinct": 3
+      },
+      "response": {
+        "type": "quantitative",
+        "reason": "all non-missing values parse as finite numbers",
+        "non_null": 3,
+        "missing": 0,
+        "distinct": 3
+      },
+      "response_sd": {
+        "type": "quantitative",
+        "reason": "all non-missing values parse as finite numbers",
+        "non_null": 3,
+        "missing": 0,
+        "distinct": 3
+      }
+    },
+    "selection": null,
+    "group_layout": "per-series",
+    "transforms": {
+      "x": "matplotlib_date",
+      "y": "linear"
+    }
+  },
+  "artifacts": {
+    "svg": "<output>\\figure.svg",
+    "pdf": "<output>\\figure.pdf",
+    "png": "<output>\\figure.png",
+    "caption": "<output>\\caption.txt",
+    "source_snapshot": "<output>\\source_snapshot.csv",
+    "mark_to_row": "<output>\\mark_to_row.json",
+    "resolved_spec": "<output>\\resolved_spec.json"
+  },
+  "mark_to_row": [
+    {
+      "mark": "pt0",
+      "row": 0,
+      "x": 19723.0,
+      "y": 2.0,
+      "series": null,
+      "x_err": null,
+      "y_err": 0.2,
+      "rendered": {
+        "x": 19723.0,
+        "y": 2.0
+      },
+      "source_x": "2024-01-01",
+      "x_unit": null,
+      "rendered_uncertainty": {
+        "y_lower_artist": 1.8,
+        "y_upper_artist": 2.2,
+        "y_lower_data": 1.8,
+        "y_upper_data": 2.2,
+        "y_artist": "data_readback"
+      }
+    },
+    {
+      "mark": "pt1",
+      "row": 1,
+      "x": 19724.0,
+      "y": 3.0,
+      "series": null,
+      "x_err": null,
+      "y_err": 0.3,
+      "rendered": {
+        "x": 19724.0,
+        "y": 3.0
+      },
+      "source_x": "2024-01-02",
+      "x_unit": null,
+      "rendered_uncertainty": {
+        "y_lower_artist": 2.7,
+        "y_upper_artist": 3.3,
+        "y_lower_data": 2.7,
+        "y_upper_data": 3.3,
+        "y_artist": "data_readback"
+      }
+    },
+    {
+      "mark": "pt2",
+      "row": 2,
+      "x": 19725.0,
+      "y": 4.0,
+      "series": null,
+      "x_err": null,
+      "y_err": 0.4,
+      "rendered": {
+        "x": 19725.0,
+        "y": 4.0
+      },
+      "source_x": "2024-01-03",
+      "x_unit": null,
+      "rendered_uncertainty": {
+        "y_lower_artist": 3.6,
+        "y_upper_artist": 4.4,
+        "y_lower_data": 3.6,
+        "y_upper_data": 4.4,
+        "y_artist": "data_readback"
+      }
+    }
+  ],
+  "mark_to_row_sha256": "f33afc589582eaff22e054d0502a799aef66f765397109cef658d9521d626ff0",
+  "aggregates": [],
+  "layout": {
+    "text_overflow": [],
+    "caption_dynamically_wrapped": true
+  },
+  "accessibility": {
+    "palette": "Okabe-Ito",
+    "redundant_series_encoding": "colour + shape/dash/hatch + legend text",
+    "svg_title_description": true,
+    "description": "line chart; x=Date; y=Response; series=none; source rows=3; uncertainty=SD. Points are source-row means; error bars are SD. This is a demonstration, not an official case. | Declared sample size n = 3 | Uncertainty = SD",
+    "note": "programmatic encoding checks are not a claim of human visual inspection"
+  },
+  "limits": [
+    "Programmatic geometry and artefact checks do not constitute human visual inspection or validate the scientific hypothesis."
+  ],
+  "spec": {
+    "case_id": "demo-trend-001",
+    "output_contract": [
+      "status",
+      "findings",
+      "encoding",
+      "mark_to_row",
+      "artifacts",
+      "provenance"
+    ],
+    "kind": "line",
+    "title": "Response over time",
+    "caption": "Points are source-row means; error bars are SD. This is a demonstration, not an official case.",
+    "x_label": "Date",
+    "y_label": "Response",
+    "y_unit": "a.u.",
+    "errorbar_meaning": "SD",
+    "caption_n": 3,
+    "panel": "a",
+    "encoding": {
+      "x": "date",
+      "y": "response",
+      "y_err": "response_sd"
+    },
+    "_x_type": "temporal"
+  },
+  "provenance": {
+    "engine": "chartguard/v3",
+    "matplotlib": "3.10.8",
+    "spec_file": "<output>\\resolved_spec.json",
+    "spec_sha256": "769f61e89780c37d0adc1ce48ef00db31aff7339bc9ad4440a1d876ce2f0dbc0",
+    "data_file": "<input>/trend-data.csv",
+    "data_sha256": "5e6eb1ad28f1dfca579a053fa991c6a72fd201b36ca98385a2b9276e7d61dee4",
+    "rows_in_source": 3,
+    "font": {
+      "family": "Microsoft YaHei",
+      "path": "C:\\Windows\\Fonts\\msyh.ttc"
+    },
+    "dpi": 300,
+    "source_snapshot": "<output>\\source_snapshot.csv"
+  },
+  "case_id": "demo-trend-001",
+  "example_note": "Actual local run of the documented CLI; paths normalised. This is not an official case or a prepared official answer."
+}

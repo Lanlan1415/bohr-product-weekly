@@ -1,5 +1,5 @@
 {
-  "schema_version": "data-viz/v2",
+  "schema_version": "data-viz/v3",
   "status": "clean",
   "findings": [],
   "severity_counts": {},
@@ -73,7 +73,10 @@
       "rendered": {
         "x": -0.20499999999999996,
         "y": 12.4,
-        "width": 0.38539999999999996
+        "width": 0.38539999999999996,
+        "y_err_upper_data": 13.5,
+        "y_err_upper_artist": 13.5,
+        "y_err_artist": "read"
       }
     },
     {
@@ -86,7 +89,10 @@
       "rendered": {
         "x": 0.7950000000000002,
         "y": 31.2,
-        "width": 0.3854000000000001
+        "width": 0.3854000000000001,
+        "y_err_upper_data": 33.6,
+        "y_err_upper_artist": 33.6,
+        "y_err_artist": "read"
       }
     },
     {
@@ -99,7 +105,10 @@
       "rendered": {
         "x": 0.205,
         "y": 10.1,
-        "width": 0.38539999999999996
+        "width": 0.38539999999999996,
+        "y_err_upper_data": 11.0,
+        "y_err_upper_artist": 11.0,
+        "y_err_artist": "read"
       }
     },
     {
@@ -112,11 +121,14 @@
       "rendered": {
         "x": 1.205,
         "y": 14.8,
-        "width": 0.38539999999999996
+        "width": 0.38539999999999996,
+        "y_err_upper_data": 16.1,
+        "y_err_upper_artist": 16.1,
+        "y_err_artist": "read"
       }
     }
   ],
-  "mark_to_row_sha256": "b63054b5ed4be475a1a97e1918d819631d3a13c16b5c297b39fda84677e1cc11",
+  "mark_to_row_sha256": "86a11512111cee171b16527babd2346ae0925dabb2196ff21c24d67136a01af7",
   "aggregates": [],
   "layout": {
     "text_overflow": [],
@@ -164,8 +176,8 @@
     }
   },
   "provenance": {
-    "engine": "chartguard/v2",
-    "matplotlib": "3.10.0",
+    "engine": "chartguard/v3",
+    "matplotlib": "3.10.8",
     "spec_file": "<output>\\resolved_spec.json",
     "spec_sha256": "999485857f2128493ec6cc68d6f89d582fb5ff24b9dad5d7822febaa8628bfc9",
     "data_file": "<input>/example-data.csv",

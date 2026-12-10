@@ -1,4 +1,4 @@
-"""Full regression for screening-rank/v2, not an official score.
+"""Full regression for screening-rank/v3, not an official score.
 
 python -B -I -X utf8 scripts/bench_filter_rank_v2.py
 """
@@ -268,6 +268,91 @@ def main():
             return exc.rule == "screening.top_k_invalid" and exc.exit_code == 4
         return False
 
+    def contrary_title_abstract_pending():
+        item = record("contrary", "Protein folding in membranes", "This paper is not about protein folding; it studies thermal insulation only.")
+        result = build(case(records=[item]))
+        row = result["pending_records"][0]
+        match = row["criteria_matches"][0]
+        quotes = [e["quote"] for e in match["evidence"]]
+        return (row["reason_code"] == "EVIDENCE-CONTRADICTION" and row["criterion_conflict"]
+                and match["contrary_evidence"] and "protein folding" in quotes and "Protein folding" in quotes
+                and {e["polarity"] for e in match["evidence"]} == {"positive", "negated"})
+
+    def contrast_clause_restores_positive_evidence():
+        item = record("contrast", "Protein folding methods", "This is not about protein folding, but protein folding rates are measured here.")
+        result = build(case(records=[item]))
+        return result["ranked_included"][0]["final_decision"] == "include"
+
+    def semicolon_negation_is_not_positive():
+        item = record("semicolon-neg", "Unrelated methods", "No protein folding evidence is reported; protein folding is only mentioned as future work.")
+        result = build(case(records=[item]))
+        return result["excluded_records"][0]["reason_code"] == "EX-MISSING"
+
+    def formal_version_from_type_only_pending():
+        first = record("preprint-type", "Protein folding version study", "protein folding study", publication_type="posted content")
+        second = record("formal-type", "Protein folding version study", "protein folding study", type="journal article")
+        result = build(case(records=[first, second]))
+        row = result["pending_records"][0]
+        return (row["record_id"] == "formal-type" and row["reason_code"] == "VERSION-CONFLICT"
+                and row["metadata"]["derived_version_type"] == "published_article" and len(row["member_ids"]) == 2)
+
+    def uneven_human_votes_not_silent_majority():
+        reviews = [{"record_id": "crossref-alphafold", "decision": "include", "reviewer": "A", "rationale": "include fixture"},
+                   {"record_id": "crossref-alphafold", "decision": "exclude", "reviewer": "B", "rationale": "exclude fixture"},
+                   {"record_id": "crossref-alphafold", "decision": "exclude", "reviewer": "C", "rationale": "exclude fixture"}]
+        result = build(case(review_decisions=reviews))
+        row = result["pending_records"][0]
+        queue = result["review_queue"][0]
+        return (row["review_vote_summary"]["by_decision"] == {"exclude": 2, "include": 1}
+                and row["review_resolution"] == "unresolved_human_label_conflict"
+                and row["review_resolution_required"] and queue["resolution_required"]
+                and not any(f["rule"] == "screening.review_required" and f.get("work_id") == row["work_id"] and "consistent" in f["message"] for f in result["findings"]))
+
+    def duplicate_human_votes_are_not_independent():
+        first, second = copy.deepcopy(PUBLIC[0]), copy.deepcopy(PUBLIC[0])
+        second["id"] = "duplicate-export-second"
+        reviews = [{"record_id": "crossref-alphafold", "decision": "include", "reviewer": "A", "rationale": "include fixture"},
+                   {"record_id": "duplicate-export-second", "decision": "exclude", "reviewer": "B", "rationale": "exclude fixture"}]
+        result = build(case(records=[first, second], review_decisions=reviews))
+        return result["pending_records"][0]["review_vote_summary"]["by_decision"] == {"exclude": 1, "include": 1}
+
+    def resolved_include_does_not_keep_mechanical_review_open():
+        value = case(review_decisions=[{"record_id": "crossref-alphafold", "decision": "include",
+                                        "reviewer": "reviewer", "rationale": "confirmed frozen criterion"}])
+        value["records"][0]["abstract"] = None
+        result = build(value)
+        row = result["ranked_included"][0]
+        return row["human_history"] and not row["review_resolution_required"] and all(not q["resolution_required"] for q in result["review_queue"])
+
+    def zero_retained_has_reason_and_no_remote_claim():
+        result = build(case(records=[record("off", "Unrelated", "unrelated only")]))
+        empty = result["状态说明"]["空结果"]
+        return (empty["included_empty"] and empty["reason"] == "no_final_included_after_review_or_pending"
+                and empty["remote_hit_count"] is None and empty["next_actions"]
+                and result["candidate_set_summary"]["remote_hit_count"] is None
+                and result["candidate_set_summary"]["screening_completed"])
+
+    def refusal_contract_is_structured_not_empty_success():
+        result = C.refusal_result(case(), "screening.protocol_missing", "fixture failure")
+        summary = result["candidate_set_summary"]
+        state = result["状态说明"]
+        return (result["ranked_included"] == [] and result["screening_log"] == []
+                and state["空结果"]["candidate_set_empty"] is None and state["空结果"]["included_empty"] is None
+                and state["空结果"]["reason"] == "not_evaluated_due_to_failure"
+                and not summary["screening_completed"] and not summary["all_raw_rows_accounted"]
+                and not state["计数闭合"]["passed"] and state["失败"]["message"] == "fixture failure")
+
+    def invalid_integer_protocol_values_refused():
+        for update in ({"minimum_should_match": 1.5}, {"minimum_should_match": True}, {"priority": -1}):
+            value = case(screening_protocol={"inclusion_criteria": [{"id": "INC", "terms": ["protein"], **update}]})
+            try:
+                build(value)
+            except C.RetrievalError as exc:
+                if exc.rule in {"screening.minimum_match_invalid", "screening.criterion_priority_invalid"} and exc.exit_code == 4:
+                    continue
+            return False
+        return True
+
     scenarios = [
         ("clean_baseline_zero_findings", clean_baseline),
         ("all_raw_rows_accounted", all_raw_rows_accounted),
@@ -300,6 +385,16 @@ def main():
         ("contract_engine_status_priority", contract_and_engine_status_priority),
         ("deterministic_replay", deterministic_replay),
         ("negative_topk_refused", topk_negative_refused),
+        ("contrary_title_abstract_pending", contrary_title_abstract_pending),
+        ("contrast_clause_restores_positive", contrast_clause_restores_positive_evidence),
+        ("semicolon_negation_not_positive", semicolon_negation_is_not_positive),
+        ("type_only_version_conflict_pending", formal_version_from_type_only_pending),
+        ("uneven_human_votes_not_majority", uneven_human_votes_not_silent_majority),
+        ("duplicate_human_votes_not_independent", duplicate_human_votes_are_not_independent),
+        ("resolved_include_review_closed", resolved_include_does_not_keep_mechanical_review_open),
+        ("zero_retained_reason_no_remote_claim", zero_retained_has_reason_and_no_remote_claim),
+        ("refusal_structured_failure_contract", refusal_contract_is_structured_not_empty_success),
+        ("invalid_integer_protocol_values_refused", invalid_integer_protocol_values_refused),
     ]
     rows = []
     for name, fn in scenarios:
@@ -310,7 +405,7 @@ def main():
         rows.append({"scenario": name, "pass": ok, "why": why})
         print(("PASS" if ok else "FAIL") + f"  {name:<46}" + why)
     passed = sum(x["pass"] for x in rows)
-    report = {"schema_version": "screening-rank-v2-bench/v1", "official_score": False,
+    report = {"schema_version": "screening-rank-v3-bench/v1", "official_score": False,
               "scenarios": rows, "totals": {"passed": passed, "of": len(rows)}}
     (HERE / "report_filter_rank_v2.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n{passed}/{len(rows)} scenarios pass")

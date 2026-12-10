@@ -421,16 +421,22 @@ def breusch_pagan(residuals, exog_het):
         return {"computable": False, "reason": str(exc)}
 
 
-def ramsey_reset(y, x, power=3):
+def ramsey_reset(y, x, power=3, complete_cases=False):
     try:
         power = int(power)
         if power < 2 or power > 5:
             return {"computable": False, "reason": "RESET power must be an integer from 2 to 5"}
-        reduced = ols(y, x, add_intercept=True)
+        reduced = ols(y, x, add_intercept=True, complete_cases=complete_cases)
         augmented = [row + [fit ** p for p in range(2, power + 1)]
                      for row, fit in zip(reduced["design"], reduced["fitted"])]
-        # Reuse the reduced model's complete-case mask so RESET, BP and the
-        # reported coefficients always describe exactly the same observations.
+        # augmented already contains only the reduced model's complete rows.
+        if complete_cases:
+            keep = []
+            for i, row in enumerate(x):
+                vals = [number(row)] if number(row) is not None else [number(v) for v in row]
+                if vals is not None and all(v is not None for v in vals) and number(y[i]) is not None:
+                    keep.append(i)
+            y = [y[i] for i in keep]
         full = ols(y, augmented, add_intercept=False, complete_cases=True)
         q = power - 1
         numerator = (reduced["sse"] - full["sse"]) / q
@@ -438,7 +444,7 @@ def ramsey_reset(y, x, power=3):
         if denominator <= 0:
             return {"computable": False, "reason": "augmented model has zero residual variance"}
         statistic = numerator / denominator
-        return {"computable": True, "test": "ramsey_reset_f_fitted_powers",
+        return {"computable": True, "test": "ramsey_reset_f_fitted_powers", "n": full["n"],
                 "statistic": statistic, "df1": q, "df2": full["df_resid"],
                 "p_value": f_sf(statistic, q, full["df_resid"]),
                 "powers": list(range(2, power + 1)),
@@ -457,11 +463,16 @@ def durbin_watson(residuals):
             "interpretation_limit": "descriptive first-order serial-correlation screening; no p-value is computed here"}
 
 
-def variance_inflation(x):
+def variance_inflation(x, complete_cases=False):
     if not isinstance(x, list) or not x or not isinstance(x[0], (list, tuple)):
         return {"computable": False, "reason": "full predictor matrix is required; intercept column is optional"}
     rows = [[number(v) for v in row] for row in x]
-    if any(any(v is None for v in row) for row in rows) or len(x) < 3:
+    if not complete_cases and any(any(v is None for v in row) for row in rows):
+        return {"computable": False, "reason": "predictor matrix contains nonnumeric values"}
+    if complete_cases:
+        rows = [row for row in rows if all(v is not None for v in row)]
+    x = rows
+    if len(x) < 3:
         return {"computable": False, "reason": "numeric predictor matrix with at least three rows is required"}
     # Remove a column that acts exactly like an intercept.
     predictors = list(range(len(rows[0])))

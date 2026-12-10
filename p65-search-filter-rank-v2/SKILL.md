@@ -1,11 +1,11 @@
 ---
 name: search-filter-rank
 description: >
-  文献筛选与智能排序 v2：对给定候选集逐条完成标题/摘要级纳排、分层、去重与可解释排序。
+  文献筛选与智能排序 v3：对给定候选集逐条完成标题/摘要级纳排、分层、去重与可解释排序。
   显式 inclusion/exclusion criteria 与派生词面规则严格区分；缺少派生条件只能进入待定，不能以标题
   词面直接误排。输出每条 criterion/字段/quote、直接/间接/不相关标签、include/pending/exclude、
   BM25 相关性、标准覆盖、元数据完整性、来源可追溯性和完整加权分数。处理 DOI/题名重复、预印本正式版、
-  规范冲突、同分/近同分、置信阈值与真实人工复核；没有 reviewer+rationale 就不会记成人工完成。
+  规范冲突、同分/近同分、置信阈值与真实人工复核；正反证据、分号/转折否定、复核票型和结构化失败契约均可审计；没有 reviewer+rationale 就不会记成人工完成。
   借鉴 ASReview 原始行、duplicate_of/group_id 和决策历史，保证全记录计数闭合。Use for deterministic,
   replayable candidate triage, not full-text systematic-review adjudication, learned relevance claims,
   remote database hits or invented metadata/human decisions.
@@ -91,8 +91,10 @@ minimum_should_match、权重、thresholds 非法会结构化退出 4，不能�
 ### 字段加权 BM25
 
 k1=1.2、 b=0.75、title/abstract/keywords 权重 4/2/2.5；按实际命中项计算字段和词项贡献，
-normalized_relevance=bm25/(bm25+4)。范围否定紧邻的“不是/不属于/not a/no/off-scope”不算正向
-命中或 tf；其他复杂语言表达仍可能误判，需要读 quote。
+normalized_relevance=bm25/(bm25+4)。否定按子句边界处理，覆盖“不是/不属于/not a/no/off-scope”、
+“not about … but …”转折和带 only/future 的分号续句；否定出现不算正向命中或 tf。每条标准同时保留
+positive_evidence 与 negated_evidence 的原文切片、polarity 和 locator；同题名正向而摘要否定的条件转为
+EVIDENCE-CONTRADICTION/pending，不能只展示有利 quote。复杂表达仍可能误判，需要读 quote。
 
 ### 默认加权总分（可配置）
 
@@ -149,8 +151,10 @@ include/pending/exclude` 三个层各自编号，`top_k 只作用于最终 inclu
  "note":"真实理由","user_id":"reviewer-B"}
 
 
-同工作组相反票保持 pending；只有带 `adjudication:true` 或 `role:adjudicator` 的合法决定及理由才作
-真实声明的裁决。`review_resolution` 区分 consistent human review、adjudicated、unresolved conflict。
+同工作组不同决定保持 pending，不采用 2:1 静默多数；只有恰好一个带 `adjudication:true` 或
+`role:adjudicator` 的合法决定及理由才作真实声明的裁决，多个不一致裁决仍 pending。
+`review_vote_summary` 保存总票、决定分布和 reviewer 分布；真实复核解决标签冲突后，
+`review_resolution_required=false`，不会因机械置信门槛永久占住队列。`review_resolution` 区分 consistent human review、adjudicated、unresolved conflict。
 普通记录里的 decision/included 不是足够的人工证据，不会自动生成 human history。
 
 ## 6. 输出文件、计数闭合与 contract
@@ -187,8 +191,10 @@ rubric 三段：
 | undetermined | 5 | case/材料不可读、PDF 未抽取、不支持格式或内部错误 |
 | usage | 2 | argparse 缺参等用法错误 |
 
-这些失败都会写 result.json；控制台仅一行 JSON，不打印 traceback。`included_empty=true` 与运行失败
-严格分开。`candidate_set_empty` 不用于掩盖空输入；真正的空输入直接 blocked。
+这些失败都会写 result.json；控制台仅一行 JSON，不打印 traceback。失败结构包含 refusal.rule/message、
+`candidate_set_summary.screening_completed=false`、`计数闭合.evaluated=false`；`空结果` 的
+candidate_set_empty/included_empty 为 null，reason=not_evaluated_due_to_failure，绝不伪装零结果成功。
+真正完成但无保留时 included_empty=true，并给 reason、remote_hit_count=null 和下一步；空输入直接 blocked。
 
 ## 8. 最小完整示例（九行合成筛选夹具，非正式答案）
 
@@ -226,7 +232,7 @@ local negative evidence 不能自动证明不相关；元数据缺失不等于�
 | `retrieval.contract_field_missing` | 未知契约字段保持 null 加 limits，status 转 review |
 | `screening.protocol_missing`、`screening.criterion_empty`、`screening.criterion_invalid` | 无协议、空标准或标准类型非法 |
 | `screening.criterion_id_duplicate`、`screening.criterion_kind_invalid`、`screening.criterion_fields_invalid` | 重复标准 ID、非法纳排类型或字段 |
-| `screening.minimum_match_invalid`、`screening.thresholds_invalid`、`screening.rank_weights_invalid` | 非法最小命中数、复核阈值或权重不满足非负且总和 1 |
+| `screening.minimum_match_invalid`、`screening.criterion_priority_invalid`、`screening.thresholds_invalid`、`screening.rank_weights_invalid` | 非法最小命中数、复核阈值或权重不满足非负且总和 1 |
 | `screening.top_k_invalid`、`screening.reviews_invalid`、`screening.review_invalid` | 非法 top-k、复核容器或单条复核缺目标/reviewer/理由/合法决定 |
 | `screening.metadata_incomplete`、`screening.evidence_locator_unresolved` | 元数据缺项；或分数/标准证据无法切片，后者为高等级发现 |
 | `screening.version_conflict_review`、`screening.human_label_conflict` | 版本元数据冲突或未裁决人工票冲突，均进入 review |
@@ -242,7 +248,7 @@ local negative evidence 不能自动证明不相关；元数据缺失不等于�
 
 ```bash
 python -B -I -X utf8 scripts/bench_filter_rank.py      # 旧兼容 8/8
-python -B -I -X utf8 scripts/bench_filter_rank_v2.py   # v2 31/31，含 clean 零发现基线
+python -B -I -X utf8 scripts/bench_filter_rank_v2.py   # v3 41/41，含正反证据、票型与失败契约
 python -B -I -X utf8 scripts/probe_filter_rank_v2.py   # 敌意/复核/退出码 26/26
 python -B -I -X utf8 scripts/smoke_filter_rank_v2.py   # 冷复制/中文/重复标签/确定性 7/7
 ```

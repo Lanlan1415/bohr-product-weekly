@@ -5,7 +5,8 @@ description: >
   候选方案转成可排期、可复核的前瞻性实验计划。保留假设与操作化变量，匹配对照，展开
   有限参数域，复算独立样本量/重复/成本/时间，生成带种子的随机运行顺序、盲法、步骤依赖、
   设备材料、统计计划、判定阈值、安全伦理确认、风险止损与备选、优化循环和版本记录。
-  先用设备量程、预算、时间窗和样本上限做硬门控，再按声明的量表/权重比较完整候选设计；
+  先用设备量程、设备/材料可用性、成本完整性、预算、时间窗和样本上限做硬门控，
+  再按声明的量表/权重比较完整候选设计；
   不从全因子中挑选单个“最优”点，不把预测写成实测。Use for generate_and_revise_plan,
   experiment plan generation, protocol design/revision, DoE planning, or prospective plan
   optimisation with real source and resource constraints. Do NOT use for parameter-only tuning,
@@ -141,8 +142,15 @@ Decimal 步进包含上界，避免浮点累加漂移。水平可带独立 sourc
 | `safety`, `ethics` | 状态、来源、审批边界；`pending/required_not_approved` 使执行 HOLD；`not_required` 须理由 |
 
 `parameter_bindings` 不替某个步骤暗定一个值：最终步骤显示因子水平数组，执行时由当前
-run 的 design_matrix 列取值。步骤依赖做未知引用与环检测，并计算最早开始/结束分钟；
-队列、准备和返工可同时纳入独立时间项，避免只算“上机时间”。
+run 的 design_matrix 列取值。步骤依赖做未知引用、重复 ID 和环检测；每步必须有有限非负
+`duration_minutes`。资源引用必须能解析到已声明的材料/设备，参数绑定必须指向已声明因子。
+`selected_plan.schedule.run_schedules[]` 为每个 run 生成独立 DAG 最早开始/结束时间；
+共享准备被保守地重复计入各 run，因此 `per_run_elapsed_hours_total` **不是**设备队列关键路径。
+队列、准备和返工同时纳入独立时间项，避免只算“上机时间”。
+
+v2 将候选版本的 `materials/equipment` 空列表、缺失/partial 状态和无效状态作为硬门控；
+候选显式给出空集合表示覆盖模板，不会悄悄继承回模板资源。缺成本项、缺币种、负数成本、
+非有限 JSON 数值、未知父版本、缺改动记录和审批声明缺来源均产生明确 finding 或结构化拒绝。
 
 ### 样本量、重复与对照/中心点
 
@@ -177,7 +185,7 @@ run 的 design_matrix 列取值。步骤依赖做未知引用与环检测，并�
 门控顺序固定：
 
 1. 生成某版本的**整个全因子设计**；
-2. 检查设备每个因子水平的量程，以及总成本、总时间、样本上限和其他硬约束；
+2. 检查设备每个因子水平的量程、设备/材料可用性、成本完整性与币种、预算币种、总成本、总时间、样本上限和其他硬约束；
 3. 任一组合失败，整个候选版本不进入加权排序；未知量程/未知成本不是通过；
 4. 仅在全部组合通过的版本中按声明 criteria 选择；
 5. 全部不可行时 `selected_plan=null`、exit 4，不选择“最不差”的失败方案。
@@ -204,7 +212,7 @@ run 的 design_matrix 列取值。步骤依赖做未知引用与环检测，并�
 
 | 字段 | 内容 |
 |---|---|
-| `selected_plan` | 目标、假设、变量、对照、参数域、样本量、随机化/盲法、步骤、材料设备、排程、成本、统计、阈值、风险、安全伦理、门控与选择依据 |
+| `selected_plan` | 目标、假设、变量、对照、参数域、样本量、随机化/盲法、步骤、材料设备、模板与逐 run 排程、成本、统计、阈值、风险、安全伦理、门控与选择依据 |
 | `plan_versions[]`, `change_records[]` | 源版本、基于关系、具体改动与选中设计的物化记录 |
 | `candidate_summaries[]` | 每版本每组合的约束原值/要求/状态；失败不被隐藏 |
 | `design_matrix[]` | cell、independent_replicate、run_id、run_order、因子水平、已声明额外对照/中心点 |
@@ -219,14 +227,14 @@ run 的 design_matrix 列取值。步骤依赖做未知引用与环检测，并�
 
 | 类别 | 规则示例与意义 |
 |---|---|
-| 设计输入 | `spec.refused`（exit 5）；`candidate.malformed`；输入不可读时绝不 traceback |
+| 设计输入 | `spec.refused`（exit 5）；`candidate.malformed/unknown_parent/changes_missing`；重复 ID/非有限数值拒绝；输入不可读时绝不 traceback |
 | 样本量 | `sample_size.missing/basis_missing/technical_invalid/underpowered/power_model_mismatch/power_inputs_invalid` |
 | 假设变量对照 | `hypothesis.missing/not_falsifiable`、`variable.undefined/measurement_missing/confounder_uncontrolled`、`control.missing/incomplete` |
 | 分配与盲法 | `randomization.incomplete/rationale_missing`、`blinding.incomplete` |
-| 步骤资源 | `steps.missing/incomplete/decision_missing/unknown_dependency/dependency_cycle`、`materials/equipment.missing/provenance_missing/unavailable` |
-| 统计判据 | `statistics.incomplete/multiplicity_missing`、`threshold.missing/incomplete` |
-| 风险审批 | `risk.missing/incomplete`、`safety/ethics.status_missing/approval_pending/rationale_missing` |
-| 成本时间 | `cost.invalid_item/unknown_multiplier/currency_mixed`、`time.invalid_item/invalid_multiplier` |
+| 步骤资源 | `steps.missing/incomplete/decision_missing/duration_invalid/dependency_invalid/duplicate_id/unknown_dependency/dependency_cycle/unknown_resource_reference/unknown_parameter_binding`、`materials/equipment.missing/duplicate_id/state_invalid/provenance_missing/unavailable`、`resource.constraint_failed` |
+| 统计判据 | `statistics.incomplete/alpha_invalid/multiplicity_missing`、`threshold.missing/incomplete/invalid_operator` |
+| 风险审批 | `risk.missing/incomplete`、`safety/ethics.status_missing/approval_pending/rationale_missing/approval_provenance_missing/boundary_missing` |
+| 成本时间 | `cost.missing/invalid_item/unknown_multiplier/currency_missing/currency_mixed`、`time.invalid_item/invalid_multiplier` |
 | 约束选择 | `optimize.no_feasible_plan`、`optimize.criteria_missing`、`criterion.value_missing/evidence_missing/rationale_missing/bounds_derived` |
 | 额外设计行 | `design.control_conditions_mismatch`、`design.center_values_missing` |
 
@@ -242,12 +250,14 @@ python scripts/plan_cli.py --spec examples/spec.json --out /tmp/plan-demo
 ```
 
 该示例含三个版本、2×2 全因子、每细胞 3 个独立批次和 2 次技术测量，输出 12 个独立 run /
-24 次测量，展示 case 值直通和未知契约字段 null+limits。它不是正式测试答案。
+24 次测量，展示 case 值直通和未知契约字段 null+limits。每个 run 的保守步骤排程为
+3.25 h，12 个 run 合计 39 h；该值与含排队/返工期望的 12 h 合同总时间口径不同。
+它不是正式测试答案；实际生成工件见 `examples/example-output/`。
 
 本机实际验证命令：
 
 ```bash
-# Round 1: full bench + clean baseline，75/75
+# Round 1: full bench + clean baseline + v2 regressions，101/101
 python scripts/bench_generate.py --report examples/bench-report.json
 # Round 2: hostile/contract/exit/idempotence，21/21
 python scripts/verify_independent.py probe --report examples/probe-report.json
@@ -255,9 +265,10 @@ python scripts/verify_independent.py probe --report examples/probe-report.json
 python scripts/verify_independent.py smoke --report examples/smoke-report.json
 ```
 
-最新随包报告为 **75/75、21/21、12/12 通过**，覆盖 clean baseline、全因子/样本量/成本/时间/功效算术、
+最新随包报告为 **101/101、21/21、12/12 通过**，覆盖 clean baseline、全因子/样本量/成本/时间/功效算术、
 审批与资源、统计与风险规则、输出契约、CLI 0/3/4/5、敌意 JSON/UTF-8、case 适配器、
-cold import、双目录字节重跑和真实感 smoke；这些数字只指本地断言，不是平台得分。
+cold import、双目录字节重跑和真实感 smoke；v2 新增候选资源硬门控、空集合覆盖、成本完整性、
+逐 run DAG 排程、lineage、步骤引用和非有限 JSON 拒绝。这些数字只指本地断言，不是平台得分。
 
 ## Requirements 与 limits
 

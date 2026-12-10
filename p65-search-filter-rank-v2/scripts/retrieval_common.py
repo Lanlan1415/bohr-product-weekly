@@ -427,19 +427,6 @@ def normalize_record(raw: Any, index: int, dataset_id: str = "inline") -> dict[s
     if isinstance(raw.get("primary_location"), dict):
         url = url or _as_text(raw["primary_location"].get("landing_page_url"))
     doi_syntax = (not doi) or re.match(r"^10\.\d{4,9}/\S+$", doi, flags=re.I) is not None
-    status_value = _first(raw, "publication_status", "status", "subtype", "type", "publication_type", "pubType")
-    if isinstance(raw.get("pubTypeList"), dict):
-        status_value = status_value or raw["pubTypeList"].get("pubType")
-    status_text = _as_text(status_value).casefold()
-    derived_type = None
-    if any(token in status_text for token in ("preprint", "posted", "posted content", "working paper")):
-        derived_type = "preprint"
-    elif any(token in status_text for token in ("journal", "published", "versionofrecord", "version of record", "article", "review")) and status_text:
-        derived_type = "published_article"
-    declared_type = _as_text(metadata["publication_type"]).casefold()
-    if not metadata["publication_type"] and derived_type:
-        metadata["publication_type"] = derived_type
-    metadata["derived_version_type"] = derived_type
     fields = {"title": title, "abstract": abstract, "keywords": "\n".join(keywords), "body": body}
     metadata = {
         "title": title or None, "authors": authors, "year": year, "journal": journal or None,
@@ -452,6 +439,16 @@ def normalize_record(raw: Any, index: int, dataset_id: str = "inline") -> dict[s
         "publisher": _as_text(raw.get("publisher")) or None,
         "citation_count": raw.get("cited_by_count", raw.get("citation_count")),
     }
+    status_value = _first(raw, "publication_status", "status", "subtype", "type", "publication_type", "pubType")
+    if isinstance(raw.get("pubTypeList"), dict):
+        status_value = status_value or raw["pubTypeList"].get("pubType")
+    status_text = _as_text(status_value).casefold()
+    derived_type = None
+    if any(token in status_text for token in ("preprint", "posted", "posted content", "working paper")):
+        derived_type = "preprint"
+    elif any(token in status_text for token in ("journal", "published", "versionofrecord", "version of record", "article")) and status_text:
+        derived_type = "published_article"
+    metadata["derived_version_type"] = derived_type
     required = {"title": title, "authors": authors, "year": year, "journal": journal,
                 "doi": doi if doi_syntax else None, "abstract": abstract}
     missing = [name for name, value in required.items() if value in (None, "", [])]
@@ -671,7 +668,8 @@ def _scope_start(text: str, position: int) -> int:
     classifier; unresolved cases still need a human reader.
     """
     before = text[:position]
-    boundaries = list(re.finditer(r"[.!?;！？；\n]|\b(?:but|however|although|though|yet|whereas|nevertheless)\b"
+    boundaries = list(re.finditer(r"[.!?；\n]|[,，]\s*(?:but|however|although|though|yet|whereas|nevertheless)\b"
+                                  r"|\b(?:but|however|although|though|yet|whereas|nevertheless)\b"
                                   r"|但是|但|不过|然而|尽管|虽然|而是|但书", before, flags=re.I))
     return boundaries[-1].end() if boundaries else 0
 
@@ -686,7 +684,11 @@ def _negation_trigger(prefix: str) -> bool:
     fillers += r"and|or|关于|研究|文献|论文|证据|结果|的|是|在|中|和|或|与)\s*)*"
     if re.search(r"(?:不是|并非|不属于|不包括|没有|无关|离题)" + fillers + r"$", prefix):
         return True
-    if re.search(r"(?:^|[\s,，])(?:not|no|never|without|off[- ]scope|irrelevant)" + fillers + r"\W*$", prefix):
+    # English copulas may intervene between the determiner and denial:
+    # "not an additive manufacturing study", "no actual protein evidence".
+    english_fillers = r"(?:(?:a|an|the|this|that|these|those|any|actual|real|study|research|paper|article|"
+    english_fillers += r"evidence|data|results?|of|on|about|regarding|concerning|for|in|into|to|is|are|was|were|be|been)\s*)*"
+    if re.search(r"(?:^|[\s,，])(?:not|no|never|without|off[- ]scope|irrelevant)\s*" + english_fillers + r"\W*$", prefix):
         # "not only X but Y" is additive, not a denial of Y.
         return re.search(r"\bnot\s+only\b", prefix) is None
     return False
@@ -695,7 +697,23 @@ def _negation_trigger(prefix: str) -> bool:
 def negated_prefix(text: str, start: int) -> bool:
     """Conservative clause-scoped negation before a term, not topic sentiment."""
     prefix = text[_scope_start(text, start):start]
-    return _negation_trigger(prefix)
+    if _negation_trigger(prefix):
+        return True
+    if re.search(r"\b(?:is|are|was|were)\s+(?:also\s+)?(?:only|merely)\b|仅|只是", text[start:start + 80]):
+        return True
+    # A semicolon often continues the denial of the first clause rather than
+    # opening a new topic.  Restrict this carry-over to denial/meta-study cues;
+    # a new semicolon clause that asserts a measurement is not itself a denial.
+    before = text[:start]
+    last_sentence = max(before.rfind("."), before.rfind("!"), before.rfind("?"), before.rfind("\n"))
+    last_semicolon = max(before.rfind(";"), before.rfind("；"))
+    if last_semicolon > last_sentence and not re.search(r"\b(?:but|however|although|though|yet|whereas)\b|但是|但|不过|然而", before[last_semicolon:], flags=re.I):
+        previous = text[_scope_start(text, last_semicolon):last_semicolon]
+        if _negation_trigger(previous) and re.search(r"\b(?:only|merely|future|planned|not\s+studied|not\s+investigated|no\s+evidence)\b|仅|只是|未来|计划", text[start:start + len(term) + 40], flags=re.I):
+            return True
+        if _negation_trigger(previous) and re.search(r"\b(?:is|are|was|were)\s+(?:also\s+)?(?:only|merely)\b|仅|只是", text[start:start + len(term) + 40], flags=re.I):
+            return True
+    return False
 
 
 def term_spans_with_polarity(text: str, term: str) -> list[dict[str, Any]]:
@@ -1125,6 +1143,13 @@ def score_evidence(work: dict[str, Any], score: dict[str, Any], limit: int = 40)
                     start = token_spans[0][0]
                     locators.append((start, start + len(token), "positive"))
                     break
+        if not locators:
+            # Criterion matching can use the non-literal token fallback.  When
+            # all literal occurrences are negated, retain one exact contrary
+            # locator rather than pretending no evidence exists.
+            if occurrences:
+                start, end = occurrences[0]["start"], occurrences[0]["end"]
+                locators.append((start, end, "negated"))
         if not locators:
             evidence.append({"record_id": work["record_id"], "work_id": work["work_id"],
                              "term": term, "field": item["field"],

@@ -1,0 +1,590 @@
+{
+  "schema_version": "trend-reconciliation/v2",
+  "status": "pass",
+  "checks": [
+    {
+      "check": "evidence_matrix_row_count",
+      "pass": true,
+      "csv_rows": 10,
+      "json_rows": null
+    },
+    {
+      "check": "annual_total_equals_evidence_rows",
+      "pass": true,
+      "annual_total": 9,
+      "evidence_rows": 9
+    },
+    {
+      "check": "annual_years_contiguous_unique",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2018",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "annual_change_2018",
+      "pass": true,
+      "expected_change": null,
+      "expected_growth": null
+    },
+    {
+      "check": "annual_moving_average_2018",
+      "pass": true,
+      "expected": 2
+    },
+    {
+      "check": "annual_share_2018",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2019",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "annual_change_2019",
+      "pass": true,
+      "expected_change": 0,
+      "expected_growth": 0.0
+    },
+    {
+      "check": "annual_moving_average_2019",
+      "pass": true,
+      "expected": 2
+    },
+    {
+      "check": "annual_share_2019",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2020",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "annual_change_2020",
+      "pass": true,
+      "expected_change": 0,
+      "expected_growth": 0.0
+    },
+    {
+      "check": "annual_moving_average_2020",
+      "pass": true,
+      "expected": 2
+    },
+    {
+      "check": "annual_share_2020",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2021",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "annual_change_2021",
+      "pass": true,
+      "expected_change": 0,
+      "expected_growth": 0.0
+    },
+    {
+      "check": "annual_moving_average_2021",
+      "pass": true,
+      "expected": 2
+    },
+    {
+      "check": "annual_share_2021",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2022",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "annual_change_2022",
+      "pass": true,
+      "expected_change": -1,
+      "expected_growth": -0.5
+    },
+    {
+      "check": "annual_moving_average_2022",
+      "pass": true,
+      "expected": 1.666667
+    },
+    {
+      "check": "annual_share_2022",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2023",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "annual_change_2023",
+      "pass": true,
+      "expected_change": -1,
+      "expected_growth": -1.0
+    },
+    {
+      "check": "annual_moving_average_2023",
+      "pass": true,
+      "expected": 1
+    },
+    {
+      "check": "annual_share_2023",
+      "pass": true
+    },
+    {
+      "check": "annual_count_2024",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "annual_change_2024",
+      "pass": true,
+      "expected_change": 0,
+      "expected_growth": null
+    },
+    {
+      "check": "annual_moving_average_2024",
+      "pass": true,
+      "expected": 0.333333
+    },
+    {
+      "check": "annual_share_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2018",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "topic_denominator_graph kernels_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2019",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2020",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2021",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2022",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2023",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph kernels_2024",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph kernels_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph kernels_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2018",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2019",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2020",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2021",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2022",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2023",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph neural networks_2024",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph neural networks_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph neural networks_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2018",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2019",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2020",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2021",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "topic_denominator_graph transformers_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2022",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2023",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_count_graph transformers_2024",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_graph transformers_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_share_graph transformers_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2018",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_porous coating_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2018",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2019",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_porous coating_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2019",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2020",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_porous coating_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2020",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2021",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "topic_denominator_porous coating_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2021",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2022",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "topic_denominator_porous coating_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2022",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2023",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_porous coating_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2023",
+      "pass": true
+    },
+    {
+      "check": "topic_count_porous coating_2024",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "topic_denominator_porous coating_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_share_porous coating_2024",
+      "pass": true
+    },
+    {
+      "check": "topic_totals_are_multi_label",
+      "pass": true,
+      "assignments": 17,
+      "records": 9
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "checks": 116,
+    "errors": 0,
+    "records": 10,
+    "annual_cells": 7,
+    "topic_cells": 28,
+    "direct_evidence_links": 0
+  },
+  "inputs": [
+    {
+      "path": "evidence_matrix.csv",
+      "sha256": "ea71b8aa5c8927e0904cbf4a20b8fb7fe888af351f7f6adaa40544a482d2cfc6"
+    },
+    {
+      "path": "annual_counts.csv",
+      "sha256": "a2d745b7246ffe34cba33301a83cfd20beb51cd9f6db44638c5e18dfedb31d40"
+    },
+    {
+      "path": "topic_year_matrix.csv",
+      "sha256": "7542bce17b56ce875d6272f98df9d96cf5f4bf7729ee6eed8809eb6f38d97187"
+    }
+  ]
+}

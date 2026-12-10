@@ -11,7 +11,10 @@ description: >
   Do NOT use to claim global novelty, fabricate executed searches, or substitute for completed experiments.
 ---
 
-# topic-evaluation：综合证据，也说明边界
+# topic-evaluation v3：综合证据，也说明边界
+
+本版针对 `challenge-041f89c5` 的个人最佳 63.6667 基线改进；该分数是用户提供的历史信息，
+不是本包重新测得或承诺的公开分数。改进聚焦创新证据归属、迁移结论边界、失败留档和契约可核验性。
 
 正式入口是 `scripts/topicrun.py` + `scripts/topic_engine.py`。旧 `secrun.py` 只保留通用 proposal
 文本审计兼容，**不是本题的正式选题评估入口**。新引擎直接生成研究产物、比较矩阵、证据矩阵、
@@ -23,6 +26,10 @@ description: >
 - `not_covered_in_declared_scope` 只表示声明范围内未直接覆盖；`P/A/M/U` 只表示原文/摘要/元数据/不可核验，不是研究质量评分。
 - 前瞻性检索、固定语料和已执行检索分开记录。未执行来源的 `hit_count` 必须为 null，不能写 0。
 - 创新碰撞与可行性是独立门：资源充足不能把已被覆盖的方法变成创新，创新也不能抵消关键数据缺失。
+- v3 新增：碰撞/反证引用必须属于该行 `work_id`；常规适配或场景迁移不能给出 `go_within_scope`，
+  至少含一条迁移型主张时决策降为 `pre_study_required`；直接碰撞或迁移碰撞必须写明剩余差异边界。
+- 每条 quote 记录 `substring_verified`、`mismatch` 或 `not_checked_no_source_excerpt`；无原文汇总时不冒充已核验。
+- 失败也保留空证据表、失败报告、`failure_record` 和契约校验；契约缺字段/无法推导字段使运行状态 blocked。
 
 ## 文件与产物
 
@@ -30,8 +37,9 @@ description: >
 |-|-|
 | `scripts/topicrun.py` | 正式 CLI；读取 spec/case，写全部产物与结构化拒绝 |
 | `scripts/topic_engine.py` | 问题、检索、比较、碰撞、反证、可行性及独立分级决策 |
-| `scripts/case_contract.py` | 原 case_id 和 output_contract 全字段直通 |
+| `scripts/case_contract.py` | 原 case_id 和 output_contract 全字段镜像，输出逐字段 provenance 与 contract_validation |
 | `examples/topic-spec.json` / `examples/case.json` | 完整**合成**接口示例，非组织方案例答案 |
+| `examples/topic-evaluation-v3.md` | 由上述合成输入实际生成的完整报告示例，不是正式案例结果 |
 | `references/novelty_protocol.md` | 碰撞类型、P/A/M/U、决策等级和外部方法来源 |
 | `references/comparison_template.md` | 旧版逐面模板；新矩阵在此基础上扩成每篇五字段+五行证据 |
 
@@ -41,7 +49,10 @@ description: >
 2. `comparison_matrix.csv`：每篇工作的五维字段、可比性、不可比原因和证据 ID；
 3. `evidence_matrix.csv`：逐字段原文 quote、精确 locator、来源、纳排理由和 P/A/M/U；
 4. `novelty_audit.csv`：创新点×最近工作碰撞、同约束判断、剩余差异、反证与回应；
-5. `result.json`：全部机读结果、决策等级、findings、artifacts SHA-256 和原平台字段。
+5. `result.json`：全部机读结果、决策等级、evidence_coverage、contract_validation、findings、artifacts SHA-256 和原平台字段。
+
+失败路径同样保留上述五个文件（CSV 只有表头、报告明确失败），并增加 `failure_record`；
+空数组是已运行的合法结果，null 才是无法推导。成功与失败路径都做跨进程字节确定性测试。
 
 ## 六步运行时入口（交付路径，不含自测）
 
@@ -149,7 +160,7 @@ verified 必须有 source+locator；assumed/planned 必须有 assumption+validat
 |-|-|
 | `go_within_scope` | 问题、协议、碰撞、反证与全部关键前提通过，且没有待验证资源假设；仍不表示全球首创 |
 | `conditional_go` | 有明确假设/计划，但每项都有验证和回退；只有验证通过才推进 |
-| `pre_study_required` | 关键资源缺失，需先做最低成本预研究 |
+| `pre_study_required` | 关键资源缺失，或至少一条核心创新仅为常规适配/场景迁移；需先做最低成本预研究 |
 | `revise_and_recheck` | 至少一条核心创新被直接覆盖，必须缩小或重写创新点后重检 |
 | `undetermined` | 证据、检索、反证或关键前提不足；不强行给肯定/否定结论 |
 
@@ -173,7 +184,7 @@ verified 必须有 source+locator；assumed/planned 必须有 assumption+validat
 |-|-|-|
 | clean | 0 | 无结构审计发现，可交付有界结论 |
 | review | 3 | medium/low 发现，需读 findings 和限制 |
-| blocked | 4 | high 发现，产物保留但不能宣称完整评估 |
+| blocked | 4 | high 发现或契约不完整，产物保留但不能宣称完整评估 |
 | undetermined | 5 | spec/case 不可读、结构不可运行或输出失败；写结构化 result.json，不 traceback |
 
 常见修复：检索为空只能写空白和后续检索，不能写首创；文献过少保留范围限制；证据冲突必须并列并写回应；
@@ -188,7 +199,7 @@ verified 必须有 source+locator；assumed/planned 必须有 assumption+validat
 | `topic.screening_*` / `topic.exclusion_*` | 纳排条款与逐篇理由 |
 | `topic.work_*` / `topic.comparison_*` / `topic.comparability_*` | 工作集合、五维字段、可比性与不可比原因 |
 | `topic.evidence_*` / `topic.quote_*` | P/A/M/U、原文 quote、精确定位与原文子串验证 |
-| `topic.innovation_*` / `topic.collision_*` / `topic.claim_*` | 创新类型、最近工作碰撞、差异与反证证据回链 |
+| `topic.innovation_*` / `topic.collision_*` / `topic.claim_*` | 创新类型、最近工作碰撞、跨文献引用阻断、差异边界与反证回链 |
 | `topic.prerequisite_*` / `topic.verified_*` / `topic.assumption_*` / `topic.critical_*` | 五类可行性前提、来源或假设验证 |
 | `topic.route_*` / `topic.impact_*` | 成本化路线、风险回退、科学/实际影响 |
 
@@ -219,6 +230,7 @@ python -I -X utf8 scripts/probe_topic_v2.py       # 敌意 CLI、退出码与幂
 3. **独立决策门**： novelty、feasibility、counter-evidence 不加权互相补偿，允许全部候选被拒或 undetermined。
 4. **真实检索状态**：executed/fixed_corpus/prospective 分离，未执行命中数强制为空，堵塞伪检索计数。
 5. **可复用资源**：完整 spec、比较矩阵、证据表、碰撞表、P/A/M/U 与决策等级、CLI 和独立回归脚本。
+6. **v3 可核验增量**：逐字段契约 provenance、quote 子串验证状态、证据覆盖计数、迁移降级和失败留档。
    方法来源及落地差异见 `references/novelty_protocol.md`；未复制外部项目代码或答案。
 
 ## 交付先行与验收清单

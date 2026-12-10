@@ -3,9 +3,10 @@ name: search-systematic
 description: >
   系统性文献检索与纳排筛选：对本地固定题录和实际查询输入，保存数据库/平台/完整检索式/
   字段/时间范围/检索日期/语种限制，执行版本化标准、保守去重与预印本版本归并、题录及全文
-  双阶段筛选、真实双人独立判断、第三方分歧仲裁和 PRISMA-style 计数闭合。逐条理由码必须
-  指向真实题录或全文字段证据；旧标准版本自动触发重筛，缺 reviewer 或第二意见不能伪造成
-  双人完成。适用于可复跑纳排和流程审计；不用于虚构数据库检索、无证据自动排除、全文质量
+  双阶段筛选、真实双人独立判断、独立第三方分歧仲裁和 PRISMA-style 计数闭合。逐条理由码
+  必须指向真实题录或全文字段证据；全文票不接受题录/元数据充数，同一 reviewer 重复票不冒充
+  独立意见，仲裁人不得是投票人。检索 IDs/历史 hit_count 与本地快照逐轮核对，无效票、失败
+  日志和中断检查点可留档；旧标准版本自动触发重筛。适用于可复跑纳排和流程审计；不用于虚构数据库检索、无证据自动排除、全文质量
   评价、数据提取、统计合并或完整系统综述写作。
 ---
 
@@ -19,7 +20,11 @@ description: >
 - `search_protocol.json`：数据库/平台/原查询式/字段/覆盖窗/检索日期/语种及其他限制，以及去重日志；
 - `screening_decisions.jsonl`：每个去重后研究簇一行，分别保留题录和全文阶段意见、machine suggestion、最终判断；
 - `flow_audit.json`：识别、去重/版本归并、题录、全文、最终纳入/排除/待定的闭合等式；
-- `adjudication_and_agreement.json`：双人一致性、include/exclude 分歧、理由码分歧、仲裁人及版本。
+- `adjudication_and_agreement.json`：双人一致性、include/exclude 分歧、理由码分歧、仲裁人及版本；
+- `review_audit.json`：所有收到的票、无效票及可参与仲裁的留档，包含版本、理由、原输入与证据定位；
+- `run_checkpoint.json`：running/failed/completed 检查点，失败时保留前一检查点；`failure_log.json` 记录稳定 rule、message 与重跑提示。
+
+结果模式为 `search-systematic/v3`。原有 result 字段与 output_contract 保持兼容；早期 partial 也会先回填 case_id 和 output_contract 全字段，未知字段仍为 null+limit，不伪装为完成。
 
 流程可审计不等于流程已完成。`pending` 一直保留到真实 reviewer 作出判断；自动词面建议从不冒充双人筛选。该工具不做实时数据库请求，也不生成缺失的 query、文献或 reviewer。
 
@@ -44,7 +49,7 @@ description: >
  "returned_ids":["rec-001"],"hit_count":1}
 ```
 
-数据库、完整 query_string、fields、date_searched 缺任一项时进入 review；这些字段描述调用者提供的检索事实，不证明本工具重新访问了数据库。每轮 `returned_ids` 与去重后的 record/工作簇能对接，hit_count 保留原声明而不拿来补造本工具实际扫描条数。
+数据库、完整 query_string、fields、date_searched 缺任一项时进入 review；这些字段描述调用者提供的检索事实，不证明本工具重新访问了数据库。`search_protocol.query_reconciliation` 将每轮 `returned_ids` 解析为快照中的 record IDs，缺失 ID 触发 `query_returned_ids_missing`；历史 `hit_count` 原样保存，但与 returned_ids 数量不符时触发 `query_hit_count_mismatch`。两者都不能拿来补造本工具实际扫描、去重或工作簇条数。
 
 标准中含 `inclusion_criteria` 和/或 `exclusion_criteria`。结构化判据示例：
 
@@ -80,6 +85,8 @@ description: >
 
 `stage` 分为 `title_abstract`、`full_text`。reviewer 身份不可缺，排除必须有理由码；声明的 quote 找不到时该票无效并触发 `reviewer_evidence_unverified`。原字段证据使用 `{document_id, unit, source_field, start, end}` 或可核对的结构化 `source_field`；词面 slice 满足 `quote == source_text[start:end]`。全文的最终排除与题录排除分阶段记码。
 
+v3 的证据范围按 stage 隔离：题录票可用实际题录/摘要文本或原始 design/population/publication_status 字段；全文票只接受 `full_text/fullText/body/content/text/sections/paragraphs/pages` 中的实际文本。只有摘要或元数据的研究簇，其全文票触发 `full_text_evidence_unavailable`；用摘要 quote 支持全文决定触发 `reviewer_evidence_unverified`。两种票都保留在 `invalid_votes` 和 `review_audit.json`，不进入 consensus、agreement 或最终纳入。
+
 ### 第五步：双人独立分歧、仲裁和流程计数
 
 默认 `dual_independent`。两位真实 reviewer 一致才形成该阶段 consensus；不同意见保留逐人判断，不能多数覆盖或简单平均：
@@ -90,6 +97,8 @@ description: >
 - 未解决分歧或缺第二全文票 → pending，不能算最终纳入/排除。
 
 协议同时计算双人 agreement_rate 和可估计时的 Cohen's kappa；每人记录不足两名 reviewer 时 metric 为 null。多于两名时用排序后的前两名进行描述性统计并明确这一口径，最终决策仍不按多数票。
+
+同一研究簇、同一阶段、同一 reviewer（忽略首尾空格与大小写）只允许第一票参与决策；后续重复票保留并触发 `duplicate_reviewer_vote`，不能冒充第二名独立 reviewer。具名仲裁人不得是该簇该阶段任一有效投票人，且同一阶段只接受一条仲裁；违反时触发 `adjudicator_independence_invalid`，相关记录保持 pending。仲裁缺排除理由或 rationale 同样不定稿。
 
 ### 第六步：运行 CLI，闭合计数并按原契约交付
 
@@ -139,7 +148,7 @@ full_text assessed = full_text excluded + included + full_text pending
 `examples/case.json` 有 5 条导入：正式发表 RCT、同 DOI 重复导出、显式关联预印本、队列研究和一个人为制造双人意见分歧的错误人群 RCT。fixture 的查询、票及第三人都是**明确标注的合成输入**，不是真实人工审核或正式案例证据。
 
 ```json
-{"case_id":"systematic-synthetic-example-v2","status":"clean",
+{"case_id":"systematic-synthetic-example-v2","status":"clean","schema_version":"search-systematic/v3",
  "flow_counts":{"identification":{"raw_records":5,"duplicates_removed":1,
                 "other_versions_linked":1,"unique_work_clusters":3},
                 "title_abstract":{"screened":3,"excluded":2,"advanced_to_full_text":1,"pending":0},
@@ -165,9 +174,12 @@ full_text assessed = full_text excluded + included + full_text pending
 | `systematic.case_unreadable` / `case_not_object` / `unknown_section` | exit 5 / 4 / 5，结构化拒绝 |
 | `systematic.protocol_invalid` / `no_criteria` / `no_records` | 协议形状错误、无标准或无记录，exit 5 |
 | `systematic.search_protocol_missing` / `search_protocol_incomplete` | 只能复跑部分流程，exit 3；不补数据库/日期 |
+| `systematic.query_returned_ids_missing` / `query_hit_count_mismatch` | 检索声明与本地快照不符，exit 3；原值与解析结果均保留 |
 | `systematic.identifier_conflict` | 同标识但强题名冲突，不合并，exit 3 |
 | `systematic.criteria_version_conflict` / `adjudication_version_conflict` | 旧票/旧仲裁不能沿用，重筛，exit 3 |
-| `systematic.reviewer_identity_missing` / `reviewer_evidence_unverified` | 无名 reviewer 或伪 quote 的票无效，exit 3 |
+| `systematic.reviewer_identity_missing` / `reviewer_evidence_unverified` | 无名 reviewer、伪 quote 或全文证据范围不符的票无效，exit 3 |
+| `systematic.full_text_evidence_unavailable` | 研究簇无实际全文，全文票无效，exit 3 |
+| `systematic.duplicate_reviewer_vote` / `adjudicator_independence_invalid` | 同人重复票或非独立仲裁，不参与定稿，exit 3 |
 | `systematic.review_version_unspecified` / `adjudication_version_unspecified` | 未声明来源版本，保留但必须复核，exit 3 |
 | `systematic.exclusion_reason_missing` / `adjudication_reason_missing` / `adjudication_rationale_missing` | 缺排除理由或仲裁依据，不定稿，exit 3 |
 | `systematic.decision_disagreement` / `reason_code_disagreement` | 分歧原样保留；无有效仲裁则 pending |
@@ -175,16 +187,16 @@ full_text assessed = full_text excluded + included + full_text pending
 | `systematic.count_not_closed` | 复算不符，exit 3，不隐藏差异 |
 | `systematic.records_omitted` / `records_consolidated` | 无效条目或去重/版本归并逐项留痕 |
 | `systematic.human_review_absent` | 只有建议，没有实际双人结论，exit 3 |
-| `systematic.internal_error` | 未预见异常封装 exit 5 + result.json，不泄漏 traceback |
+| `systematic.internal_error` | 未预见异常封装 exit 5 + result.json/failure_log.json/run_checkpoint.json，不泄漏 traceback |
 
-限制：text match 不等于科学语义裁决；去重不识别未声明的所有预印本关系；agreement/kappa 只描述输入票，不代表真实研究质量；无查询日志时只能复跑筛选子流程；不能证明全球召回、当前撤稿状态或数据库最新结果；不做全文偏倚评价、数据提取、统计综合或论文写作（这些也不属于本题）。
+限制：text match 不等于科学语义裁决；去重不识别未声明的所有预印本关系；agreement/kappa 只描述输入票，不代表真实研究质量；无查询日志时只能复跑筛选子流程；不能证明全球召回、当前撤稿状态或数据库最新结果；不做全文偏倚评价、数据提取、统计综合或论文写作（这些也不属于本题）。v3 对 reviewer 身份只做字符串规范化和第一票规则，不能验证真实人员身份；全文证据范围检查验证“确实来自所供全文”，不验证 PDF OCR 完整性或科学结论正确性；`hit_count` 核对只发现声明不一致，不替代数据库重跑。
 
 ## 7. Verification（作者测试，不是运行时必经步骤）
 
 ```bash
 python -I -X utf8 scripts/bench_systematic.py           # 通用布尔回归 8/8
-python -I -X utf8 scripts/bench_systematic_analysis.py  # 专项协议/纳排/去重/仲裁/闭合 16/16
-python -I -X utf8 scripts/probe_systematic.py           # 敌意/契约/退出/幂等 17/17
+python -I -X utf8 scripts/bench_systematic_analysis.py  # 协议/纳排/证据/去重/仲裁/闭合 23/23
+python -I -X utf8 scripts/probe_systematic.py           # 敌意/契约/退出/失败留档 21/21
 python -I -X utf8 -c "import sys;sys.path.insert(0,'scripts');import systematic,systematic_cli;print(systematic.SCHEMA_VERSION)"
 ```
 

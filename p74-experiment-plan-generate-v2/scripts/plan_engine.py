@@ -41,9 +41,21 @@ def _finding(findings, rule, severity, message, path=None, **locator):
     findings.append(item)
 
 
+def _check_finite_json(value, path="spec"):
+    """Reject non-standard NaN/Infinity anywhere, including passthrough fields."""
+    if isinstance(value, float) and not math.isfinite(value):
+        raise SpecError(f"{path} contains a non-finite number; JSON output must remain valid")
+    if isinstance(value, dict):
+        for key, child in value.items():
+            _check_finite_json(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            _check_finite_json(child, f"{path}[{index}]")
+
+
 def _sha(spec):
     return hashlib.sha256(json.dumps(spec, ensure_ascii=False, sort_keys=True,
-                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+                                     separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
 
 
 def _round(value):
@@ -356,6 +368,8 @@ def _resource_constraints(plan, spec, findings, path="candidate"):
                          f"{kind} '{item['id']}' needs state present/missing/partial.", f"{path}.{kind}[{i}].state")
                 continue
             if state != "present":
+                _finding(findings, f"{kind}.unavailable", "high",
+                         f"Required {kind} '{item['id']}' is {state}; resolve availability before execution.", f"{path}.{kind}[{i}].state")
                 cid = f"resource.{kind}.{item['id']}.availability"
                 if cid not in seen:
                     seen.add(cid)
@@ -794,6 +808,7 @@ def _contract(result, spec):
 def generate(spec):
     if not isinstance(spec, dict):
         raise SpecError("spec must be a JSON object")
+    _check_finite_json(spec)
     if "output_contract" in spec:
         contract = spec["output_contract"]
         valid_list = isinstance(contract, list) and all(isinstance(x, str) or (isinstance(x, dict) and isinstance(x.get("field", x.get("name")), str)) for x in contract)
@@ -924,6 +939,12 @@ def generate(spec):
         selected = sorted(eligible, key=lambda a: (a["plan_id"], a["design_id"]))[0]
     if selected is None:
         blocked_ids = sorted({m["plan_id"] for m in alternatives if m["gate_status"] == "failed"})
+        resource_rules = {"materials.unavailable", "equipment.unavailable", "materials.state_invalid",
+                          "equipment.state_invalid", "materials.missing", "equipment.missing"}
+        if any(m["plan_id"] in blocked_ids for m in alternatives) and any(f["rule"] in resource_rules for f in findings):
+            _finding(findings, "resource.constraint_failed", "high",
+                     "At least one candidate was eliminated because a required material/equipment contract was missing, invalid, or unavailable.",
+                     "candidate_plans", blocked_plan_ids=blocked_ids)
         _finding(findings, "optimize.no_feasible_plan", "high",
                  "No candidate/design cell passed every hard constraint with a complete score; revise resources or domains with expert approval.",
                  "candidate_plans", blocked_plan_ids=blocked_ids)

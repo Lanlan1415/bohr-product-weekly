@@ -1,5 +1,23 @@
 # 方法来源、落地映射与 schema 复核
 
+## 0. v2 可靠性修订（2026-12-11，schema `experiment-plan-generate/v2`）
+
+v2 保留 v1 的全因子、样本量、WSM 与来源纪律，重点修补正式案例中会误选或误排期的缺口：
+
+| 缺口 | v2 实现 | 可核验输出 |
+|---|---|---|
+| 候选设备/材料缺失只在选中后审计，甚至可能因 `or` 回退模板而漏报 | 候选资源参与硬门控；显式空列表是覆盖，不是继承 | `candidate_summaries[].gate_status`、`resource.*.availability`、`materials/equipment.missing/unavailable/state_invalid` |
+| 缺成本、缺币种或负成本可能被误当作 0 或低分 | 成本项必需、数量/单价非负、币种逐项声明；预算币种与成本币种不一致也淘汰 | `cost.missing/currency_missing/currency_mixed`、`resource.budget.currency` |
+| 只有模板步骤时间，无法核对每个 run 的参数绑定和耗时 | 每 run 独立 DAG 最早开始排程，绑定值从该 run 取；共享准备保守重复 | `selected_plan.schedule.run_schedules[]`、`per_run_elapsed_hours_total` |
+| 步骤时长、依赖、资源引用和参数绑定缺失仍可能 clean | 有限非负时长、唯一 step ID、依赖列表、已声明资源/因子引用校验 | `steps.duration_invalid/dependency_invalid/duplicate_id/unknown_*` |
+| 版本父子关系、改动记录、重复 ID 未核验 | 候选 ID 唯一；based_on 必须可解析；版本需 changes | `candidate.unknown_parent/changes_missing`、结构化拒绝 |
+| approved/reviewed 无来源也可通过 | 审批状态需 approval_reference/source；需声明边界 | `safety/ethics.approval_provenance_missing/boundary_missing` |
+| JSON 其他字段带 NaN/Infinity 会破坏标准 JSON | 全 spec 递归非有限数值拒绝；输出 `allow_nan=False` | `spec.refused`、合法 UTF-8 JSON |
+
+兼容性注意：v1 中“缺成本也可 clean”或“候选缺设备仍可排名”的结果在 v2 会变为 finding/淘汰。
+逐 run 排程不是共享设备队列优化；`total_time_hours` 仍是声明的准备/执行/排队/返工合同时间。
+本地报告为 101/101、21/21、12/12，属于回归断言，不是平台得分；正式三案例仍需平台运行验证。
+
 ## 1. 外部开源案例（2026-11-24 实际查阅）
 
 ### pyDOE3 — relf/pyDOE3（BSD-3-Clause）

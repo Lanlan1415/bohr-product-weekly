@@ -19,6 +19,11 @@
     "svg_traceable": true,
     "generate_only_honest": true,
     "execution_duration_logged_separately": true,
+    "refusal_has_complete_contract": true,
+    "refusal_execution_shape": true,
+    "contract_provenance_explicit": true,
+    "sqlite_deadline_recorded": true,
+    "isolation_hardening_recorded": true,
     "package_text_budget": true
   },
   "cold_imports": [
@@ -48,19 +53,21 @@
     }
   ],
   "evidence": {
-    "result_sha256": "6280625161f6b3fde50cbeec7f39f6b50c87f4437df2ff7dc19c50a283e8988d",
+    "result_sha256": "bd9e77218a568fca33a702af8e12a02bc1d6efea7e361bfb7534a067aecf933e",
     "analysis_sha256": "3a005968a9514c06481f49b4e2fbc1c6f1480c9074e5623690c9a8b91af49d9d",
-    "code_sha256": "4e30148de68f977505b31c046b5a13914fd841e19444cab0f63f2c3c9b6a3924",
+    "code_sha256": "33b326f4d9d46a9ad9e021cd4c2d6551c6e0f8f9c37bd7adaca25bf9b906860e",
     "validation": {
-      "passed": 13,
+      "passed": 16,
       "failed": 0
     },
     "missing_contract_fields": [],
-    "missing_artifacts": []
+    "missing_artifacts": [],
+    "refusal_contract_complete": true,
+    "refusal_execution_shape": true
   },
   "package": {
-    "files": 14,
-    "bytes": 168748,
+    "files": 16,
+    "bytes": 204516,
     "issues": [],
     "passed": true
   }

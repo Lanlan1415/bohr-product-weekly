@@ -1,9 +1,9 @@
 {
-  "schema_version": "topic-hostile-probes/v2",
+  "schema_version": "topic-hostile-probes/v3",
   "synthetic_only": true,
   "totals": {
-    "passed": 14,
-    "of": 14
+    "passed": 17,
+    "of": 17
   },
   "probes": [
     {
@@ -73,6 +73,21 @@
     },
     {
       "probe": "no_fake_counts_or_novelty",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "probe": "failure_path_determinism",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "probe": "transfer_not_go",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "probe": "cross_work_evidence_blocked",
       "pass": true,
       "detail": ""
     }

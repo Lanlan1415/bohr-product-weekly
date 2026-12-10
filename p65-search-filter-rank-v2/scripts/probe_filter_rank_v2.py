@@ -129,7 +129,9 @@ def main():
         check("zero_retained_review_not_blocked", lambda: (lambda p, r: p.returncode == 3 and r["status"] == "review" and
                                                             r["candidate_set_summary"]["include"] == 0 and len(r["excluded_records"]) == 1 and no_trace(p))(*run(off_case, tmp / "off-out")))
         check("refusal_not_empty_success", lambda: (lambda p, r: r["status"] == "blocked" and
-                                                     not r["状态说明"]["空结果"] and r["refusal"]["rule"] == "screening.protocol_missing")(*run(no_protocol, tmp / "no-protocol-out2")))
+                                                     r["状态说明"]["空结果"]["reason"] == "not_evaluated_due_to_failure"
+                                                     and not r["candidate_set_summary"]["screening_completed"]
+                                                     and r["refusal"]["rule"] == "screening.protocol_missing")(*run(no_protocol, tmp / "no-protocol-out2")))
 
         def review_valid():
             value = json.loads(clean.read_text(encoding="utf-8-sig"))
@@ -206,7 +208,7 @@ def main():
             code = "import sys;sys.dont_write_bytecode=True;sys.path.insert(0,sys.argv[1]);import retrieval_common,screening_engine;print(screening_engine.SCHEMA_VERSION)"
             proc = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", "-c", code, str(HERE)], cwd=tmp,
                                   env=ENV, capture_output=True, text=True, timeout=120)
-            return proc.returncode == 0 and proc.stdout.strip() == "screening-rank/v2" and "Traceback" not in proc.stderr
+            return proc.returncode == 0 and proc.stdout.strip() == "screening-rank/v3" and "Traceback" not in proc.stderr
         check("cold_isolated_import", cold_import)
 
         def socket_guard():
@@ -246,7 +248,7 @@ runpy.run_path(cli,run_name='__main__')
         check("artifact_hashes_exact", artifacts)
 
     passed = sum(x["pass"] for x in rows)
-    report = {"schema_version": "screening-rank-v2-hostile/v1", "official_score": False,
+    report = {"schema_version": "screening-rank-v3-hostile/v1", "official_score": False,
               "probes": rows, "totals": {"passed": passed, "of": len(rows)}}
     (HERE / "report_filter_rank_hostile.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n{passed}/{len(rows)} probes pass")

@@ -44,9 +44,9 @@ def _failure_record(out_dir, message: str, case: dict, case_id=None, stage="inpu
     out = Path(out_dir)
     try:
         out.mkdir(parents=True, exist_ok=True)
-        (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         result["failure_record"]["artifacts_written"] = True
         result["failure_record"]["result_json"] = str(out / "result.json")
+        (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         # Timestamp only the failure receipt, never normal scientific results.
         receipt = {**result["failure_record"], "case_id": identity,
                    "recorded_at_utc": datetime.now(timezone.utc).isoformat()}
@@ -104,7 +104,8 @@ def render_report(result: dict, case_id) -> str:
         "# 研究前沿与趋势分析报告", "",
         "> 本报告只覆盖声明的固定语料、检索协议与年份口径；不构成全球完备性、因果关系或全局新颖性证明。",
         "", f"- case_id：{case_id}", f"- 研究问题：{_md(result.get('research_question'))}",
-        f"- 运行状态：{result.get('status')}", "",
+              f"- 运行状态：{result.get('status')}",
+              "- 独立复算：reconciliation.json（由序列化 CSV 复算年度/主题表并检查证据定位）", "",
         "## 1. 检索范围、年份口径与系统筛选", "",
     ]
     protocol = result.get("search_protocol") or {}
@@ -174,7 +175,9 @@ def render_report(result: dict, case_id) -> str:
         lines += ["", "### 未解决审计发现", ""]
         for finding in result["findings"]:
             lines.append(f"- {finding['severity']} / {finding['rule']}：{_md(finding.get('message'))}")
-    lines += ["", "- evidence_matrix.csv：逐篇来源、纳排、年份口径、比较字段和定位。",
+    reconciliation = result.get("reconciliation") or {}
+    lines += ["", "- 独立复算结果见 reconciliation.json 与 result.json 的 reconciliation 字段。",
+              "- evidence_matrix.csv：逐篇来源、纳排、年份口径、比较字段和定位。",
               "- annual_counts.csv：年度计数、增长和可复算来源单元。",
               "- topic_year_matrix.csv：主题层级、年度计数、占比与分母。",
               "- result.json：完整机器可读结果、检索协议、代表作权重、空白证据和运行状态。", ""]
@@ -237,6 +240,11 @@ def build_and_audit(spec_path, out_dir, case_path=None, case_id=None) -> dict:
     try:
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
+        # Reconcile only this run's tables, not a stale result.json from a prior run.
+        previous_result = out / "result.json"
+        pending_result = out / ".result.pending.json"
+        if previous_result.exists():
+            previous_result.replace(pending_result)
         reconciliation = R.reconcile(out / "evidence_matrix.csv", out / "annual_counts.csv",
                                      out / "topic_year_matrix.csv")
         result["reconciliation"] = {"status": reconciliation["status"],
@@ -250,6 +258,8 @@ def build_and_audit(spec_path, out_dir, case_path=None, case_id=None) -> dict:
                                        "errors": reconciliation["errors"][:20]})
         result["artifacts"].append(_artifact(out / "reconciliation.json", "independent_reconciliation"))
         (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        if pending_result.exists():
+            pending_result.unlink()
     except OSError as exc:
         return _refused(out_dir, f"result.json could not be written: {exc}", identity, case)
     return result

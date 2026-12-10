@@ -67,17 +67,18 @@ def _refused(out_dir: Path, message: str, case: dict | None = None,
     if case_error:
         result["limits"].append(case_error)
     try:
-        validation = C.complete(result, {}, case)
-        failure["contract_valid"] = validation["valid"]
-        failure["contract_null_fields"] = validation["null_fields"]
-        report = render_report(result)
         matrix_path = Path(out_dir) / "comparison_matrix.csv"
         evidence_path = Path(out_dir) / "evidence_matrix.csv"
         novelty_path = Path(out_dir) / "novelty_audit.csv"
         report_path = Path(out_dir) / "topic_evaluation.md"
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
         result["deliverables"] = [str(report_path), str(matrix_path), str(evidence_path), str(novelty_path)]
         result["evidence_matrix_file"] = str(evidence_path)
         result["research_product"]["report_path"] = str(report_path)
+        validation = C.complete(result, {}, case)
+        failure["contract_valid"] = validation["valid"]
+        failure["contract_null_fields"] = validation["null_fields"]
+        report = render_report(result)
         _write_csv(matrix_path, [], ["work_id", "title", "decision"])
         _write_csv(evidence_path, [], ["evidence_id", "work_id", "aspect", "quote", "locator"])
         _write_csv(novelty_path, [], ["claim_id", "work_id", "collision"])
@@ -281,9 +282,22 @@ def build_and_audit(spec_path: Path, out_dir: Path, case_path: Path | None = Non
         result = E.analyze(spec)
         result["case_id"] = identity
         result = write_artifacts(result, Path(out_dir))
-        C.complete(result, spec, case)
+        validation = C.complete(result, spec, case)
+        if not validation["valid"]:
+            result["findings"].append({
+                "rule": "topic.output_contract_incomplete", "severity": "high",
+                "message": f"output contract incomplete: missing={validation['missing_fields']}, "
+                           f"null={validation['null_fields']}, warnings={validation['warning_count']}",
+            })
+            result["severity_counts"]["high"] += 1
+            result["status"] = "blocked"
         if case_error:
             result.setdefault("limits", []).append(case_error)
+        # The report must include final contract findings, not a pre-validation snapshot.
+        report_path = Path(out_dir) / "topic_evaluation.md"
+        report_path.write_text(render_report(result), encoding="utf-8")
+        result["artifacts"] = [_artifact(report_path, "research_product"),
+                               *[row for row in result["artifacts"] if row["kind"] != "research_product"]]
         _write_result(Path(out_dir), result)
     except Exception as exc:
         return _refused(out_dir, f"topic engine boundary: {type(exc).__name__}: {exc}",
@@ -302,6 +316,8 @@ def main(argv=None) -> int:
                              Path(args.case) if args.case else None, args.case_id)
     print(json.dumps({"status": result.get("status"), "case_id": result.get("case_id"),
                       "decision": (result.get("decision") or {}).get("grade"),
+                      "contract_valid": (result.get("contract_validation") or {}).get("valid"),
+                      "failure_recorded": bool(result.get("failure_record")),
                       "findings": [row.get("rule") for row in result.get("findings", [])],
                       "wrote": str(Path(args.out) / "result.json")}, ensure_ascii=False))
     return EXIT.get(result.get("status"), 5)

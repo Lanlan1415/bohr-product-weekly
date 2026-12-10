@@ -810,17 +810,17 @@
       "numeric_ok": [
         {
           "index": 3,
-          "name": "raw fit with missing y",
+          "name": "raw fit with missing z",
           "type": "regression",
-          "reason": "no complete numeric X/y rows remain"
+          "reason": "X contains a nonnumeric value"
         }
       ],
       "pass": [
         {
           "index": 3,
-          "name": "raw fit with missing y",
+          "name": "raw fit with missing z",
           "type": "regression",
-          "reason": "no complete numeric X/y rows remain"
+          "reason": "X contains a nonnumeric value"
         }
       ]
     },
@@ -887,8 +887,8 @@
       "grade": "review_incomplete",
       "expected_grade": "review_incomplete",
       "contract_ok": true,
-      "numeric_ok": false,
-      "pass": false
+      "numeric_ok": true,
+      "pass": true
     },
     {
       "scenario": "v3_pdf_hyphenated_quote_verified",
@@ -962,11 +962,11 @@
     },
     {
       "scenario": "v3_paired_t_independent_anchor",
-      "pass": false
+      "pass": true
     },
     {
       "scenario": "v3_paired_ci_anchor",
-      "pass": false
+      "pass": true
     },
     {
       "scenario": "v3_source_hyphen_match",
@@ -986,7 +986,7 @@
     }
   ],
   "totals": {
-    "passed": 62,
+    "passed": 65,
     "of": 65
   },
   "clean_baseline_findings": [],
@@ -999,8 +999,8 @@
       0.03,
       0.04
     ],
-    "paired_t_p": 0.003097111716333435,
-    "paired_t_ci_lower": 1.5932185103860428
+    "paired_t_p": 0.005933544517592252,
+    "paired_t_ci_lower": 1.536685693019678
   },
   "note": "Qualified designs and known numeric/model errors cross-check false positives; non-computable inputs never become method defects."
 }

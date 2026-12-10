@@ -83,14 +83,14 @@ def main(argv: list[str] | None = None) -> int:
         if case.get("section") not in ALLOWED_SECTIONS:
             _refuse(out, case, "systematic.unknown_section", f"unknown section '{case.get('section')}'")
             return 5
-        C.write_json(out / "result.json", {
+        C.write_json(out / "result.json", C.complete_contract({
             "schema_version": engine.SCHEMA_VERSION, "status": "undetermined",
             "case_id": case.get("case_id"), "run_phase": "started",
             "limits": ["screening is still running; this partial is replaced only after completion"],
-        })
+        }, case, "systematic"))
         C.write_json(out / "run_checkpoint.json", {
             "case_id": case.get("case_id"), "schema_version": engine.SCHEMA_VERSION,
-            "phase": "screening", "status": "running",
+            "phase": "screening", "status": "running", "previous_checkpoint": previous_checkpoint,
         })
         result = run_case(case, Path(args.case).resolve().parent, out)
         print(json.dumps({"status": result["status"], "case_id": result.get("case_id"),
@@ -105,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
         C.write_json(out / "run_checkpoint.json", {
             "case_id": case.get("case_id"), "schema_version": engine.SCHEMA_VERSION,
             "phase": "failed", "status": "undetermined", "rule": exc.rule,
-            "message": str(exc)[:1000], "previous_checkpoint": previous_checkpoint,
+            "message": str(exc)[:1000],
+            "previous_checkpoint": json.loads(checkpoint_path.read_text(encoding="utf-8")) if checkpoint_path.is_file() else None,
         })
         return exc.exit_code
     except Exception as exc:
@@ -113,7 +114,8 @@ def main(argv: list[str] | None = None) -> int:
         C.write_json(out / "run_checkpoint.json", {
             "case_id": case.get("case_id"), "schema_version": engine.SCHEMA_VERSION,
             "phase": "failed", "status": "undetermined", "rule": "systematic.internal_error",
-            "message": f"{type(exc).__name__}: {exc}"[:1000], "previous_checkpoint": previous_checkpoint,
+            "message": f"{type(exc).__name__}: {exc}"[:1000],
+            "previous_checkpoint": json.loads(checkpoint_path.read_text(encoding="utf-8")) if checkpoint_path.is_file() else None,
         })
         return 5
 

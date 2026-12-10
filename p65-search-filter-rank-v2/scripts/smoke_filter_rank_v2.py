@@ -120,7 +120,7 @@ def main():
             code = "import sys;sys.dont_write_bytecode=True;sys.path.insert(0,sys.argv[1]);import retrieval_common,screening_engine;print(screening_engine.SCHEMA_VERSION)"
             proc = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", "-c", code, str(cold / "scripts")],
                                   cwd=tmp, env=ENV, capture_output=True, text=True, timeout=120)
-            return proc.returncode == 0 and proc.stdout.strip() == "screening-rank/v2" and not list(cold.rglob("*.pyc"))
+            return proc.returncode == 0 and proc.stdout.strip() == "screening-rank/v3" and not list(cold.rglob("*.pyc"))
         check("cold_import_no_private_paths_or_pyc", cold_import)
 
         clean = tmp / "clean.json"
@@ -140,7 +140,7 @@ def main():
         check("clean_real_metadata_exit0_artifacts_hashes", clean_replay)
 
     passed = sum(x["pass"] for x in rows)
-    report = {"schema_version": "screening-rank-v2-smoke/v1", "official_score": False,
+    report = {"schema_version": "screening-rank-v3-smoke/v1", "official_score": False,
               "scenarios": rows, "totals": {"passed": passed, "of": len(rows)}}
     (HERE / "report_filter_rank_smoke.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n{passed}/{len(rows)} smoke scenarios pass")

@@ -119,6 +119,96 @@ def s_transfer_not_method_first(tmp, name):
     return result["novelty_assessment"][0]["computed_status"] == "incremental_transfer_not_method_first"
 
 
+def s_transfer_requires_prestudy(tmp, name):
+    data = spec()
+    claim = data["innovation_claims"][0]
+    claim["type"] = "scene_transfer"
+    claim["nearest_comparisons"][0]["collision"] = "routine_adaptation"
+    claim["nearest_comparisons"][1]["collision"] = "scene_transfer"
+    result = E.analyze(data)
+    return (result["novelty_assessment"][0]["computed_status"] == "incremental_transfer_not_method_first"
+            and result["decision"]["grade"] == "pre_study_required"
+            and any("场景迁移" in gap for gap in result["research_gaps"]))
+
+
+def s_collision_cross_work_evidence(tmp, name):
+    data = spec()
+    data["innovation_claims"][0]["nearest_comparisons"][1]["evidence_refs"] = ["W001:method"]
+    result = E.analyze(data)
+    return (has_rule(result, "topic.collision_evidence_work_mismatch")
+            and result["decision"]["grade"] == "undetermined")
+
+
+def s_counterevidence_cross_work_evidence(tmp, name):
+    data = spec()
+    comp = data["innovation_claims"][0]["nearest_comparisons"][1]
+    comp["counterevidence_refs"] = ["W001:conclusion"]
+    result = E.analyze(data)
+    return has_rule(result, "topic.counterevidence_work_mismatch")
+
+
+def s_transfer_requires_difference_boundary(tmp, name):
+    data = spec()
+    comp = data["innovation_claims"][0]["nearest_comparisons"][1]
+    comp["collision"] = "routine_adaptation"
+    comp["remaining_difference"] = ""
+    result = E.analyze(data)
+    return (has_rule(result, "topic.collision_difference_missing")
+            and result["novelty_assessment"][0]["computed_status"] == "undetermined")
+
+
+def s_search_date_order(tmp, name):
+    data = spec()
+    data["search_protocol"]["start_date"] = "2027-01-01"
+    result = E.analyze(data)
+    return has_rule(result, "topic.search_date_order_invalid") and result["status"] == "blocked"
+
+
+def s_route_prerequisite_unknown(tmp, name):
+    data = spec()
+    data["feasibility"]["route"][0]["validates"] = ["P999"]
+    result = E.analyze(data)
+    return has_rule(result, "topic.route_prerequisite_unknown")
+
+
+def s_route_validation_unlinked(tmp, name):
+    data = spec()
+    data["feasibility"]["route"][0].pop("validates")
+    result = E.analyze(data)
+    return has_rule(result, "topic.route_validation_unlinked")
+
+
+def s_duplicate_claim_id(tmp, name):
+    data = spec()
+    data["innovation_claims"].append(copy.deepcopy(data["innovation_claims"][0]))
+    result = E.analyze(data)
+    return has_rule(result, "topic.claim_id_duplicate")
+
+
+def s_duplicate_prerequisite_id(tmp, name):
+    data = spec()
+    data["feasibility"]["prerequisites"].append(copy.deepcopy(data["feasibility"]["prerequisites"][0]))
+    result = E.analyze(data)
+    return has_rule(result, "topic.prerequisite_id_duplicate")
+
+
+def s_quote_verification_coverage(tmp, name):
+    result = E.analyze(spec())
+    coverage = result["evidence_coverage"]
+    return (coverage["substring_checked"] == coverage["evidence_rows"] == 10
+            and coverage["quote_mismatches"] == 0
+            and all(row["quote_verification"] == "substring_verified" for row in result["evidence_matrix"]))
+
+
+def s_missing_excerpt_not_claimed_verified(tmp, name):
+    data = spec()
+    for work in data["works"]:
+        work.pop("source_excerpt")
+    result = E.analyze(data)
+    return (result["evidence_coverage"]["not_checked_without_excerpt"] == 10
+            and all(row["quote_verification"] == "not_checked_no_source_excerpt" for row in result["evidence_matrix"]))
+
+
 def s_counterevidence(tmp, name):
     data = spec()
     comp = data["innovation_claims"][0]["nearest_comparisons"][1]
@@ -190,7 +280,23 @@ def s_refusal_contract(tmp, name):
             and result["case_id"] == CASE["case_id"]
             and result["output_contract_fields"] == CONTRACT_NAMES
             and all(name in result for name in CONTRACT_NAMES)
+            and result["contract_validation"]["valid"] is True
+            and result["failure_record"]["status"] == "failed"
+            and result["failure_record"]["partial_results_preserved"] is True
+            and result["decision"]["grade"] == "undetermined"
+            and (out / "topic_evaluation.md").exists()
+            and "失败留档" in (out / "topic_evaluation.md").read_text(encoding="utf-8")
             and "Traceback" not in proc.stderr)
+
+
+def s_contract_null_blocks(tmp, name):
+    case = copy.deepcopy(CASE)
+    case["output_contract"].append("not_derivable_anywhere")
+    proc, result, out = run_cli(tmp, case=case)
+    return (proc.returncode == 4 and result["status"] == "blocked"
+            and result["contract_validation"]["valid"] is False
+            and result["contract_validation"]["null_fields"] == ["not_derivable_anywhere"]
+            and has_rule(result, "topic.output_contract_incomplete"))
 
 
 def s_idempotent_bytes(tmp, name):
@@ -219,12 +325,22 @@ SCENARIOS = [
     ("prospective_fake_count", s_prospective_fake_count),
     ("executed_requires_real_count", s_executed_requires_real_count),
     ("direct_collision", s_direct_collision), ("transfer_not_method_first", s_transfer_not_method_first),
+    ("transfer_requires_prestudy", s_transfer_requires_prestudy),
+    ("collision_cross_work_evidence", s_collision_cross_work_evidence),
+    ("counterevidence_cross_work_evidence", s_counterevidence_cross_work_evidence),
+    ("transfer_requires_difference_boundary", s_transfer_requires_difference_boundary),
+    ("search_date_order", s_search_date_order), ("route_prerequisite_unknown", s_route_prerequisite_unknown),
+    ("route_validation_unlinked", s_route_validation_unlinked), ("duplicate_claim_id", s_duplicate_claim_id),
+    ("duplicate_prerequisite_id", s_duplicate_prerequisite_id),
+    ("quote_verification_coverage", s_quote_verification_coverage),
+    ("missing_excerpt_not_claimed_verified", s_missing_excerpt_not_claimed_verified),
     ("counterevidence", s_counterevidence), ("quote_tamper", s_quote_tamper),
     ("incomparable_reason", s_incomparable_reason), ("single_source_no_clear_gate", s_single_source_no_clear_gate),
     ("assumption_needs_validation", s_assumption_needs_validation),
     ("missing_critical_prestudy", s_missing_critical_prestudy),
     ("unknown_evidence_ref", s_unknown_evidence_ref), ("duplicate_work_id", s_duplicate_work_id),
-    ("refusal_contract", s_refusal_contract), ("idempotent_bytes", s_idempotent_bytes),
+    ("refusal_contract", s_refusal_contract), ("contract_null_blocks", s_contract_null_blocks),
+    ("idempotent_bytes", s_idempotent_bytes),
     ("cold_import", s_cold_import),
 ]
 
@@ -242,7 +358,7 @@ def main():
             rows.append({"scenario": name, "pass": ok, "why": why})
             print(("PASS" if ok else "FAIL") + f"  {name:<32}" + why)
     passed = sum(row["pass"] for row in rows)
-    report = {"schema_version": "topic-engine-bench/v2", "synthetic_only": True,
+    report = {"schema_version": "topic-engine-bench/v3", "synthetic_only": True,
               "scenarios": rows, "totals": {"passed": passed, "of": len(rows)}}
     (HERE / "report_topic_engine.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(rows)} scenarios pass")

@@ -1,6 +1,8 @@
 ---
 name: scientific-code-execution
 description: >
+  v2 adds interruptible SQLite deadlines, bounded cleanup, stale-output prevention,
+  honest empty/refusal execution records and explicit output-contract provenance.
   科研代码生成与执行：从真实 CSV/TSV/JSON 或本地只读 SQLite 快照和显式数据字典生成
   独立、标准库 Python 分析代码；经静态检查后，以无 shell、隔离 Python、最小环境、
   超时和输出上限真实执行，并独立复算均值、核对行数/列名/输入哈希/金标准。交付代码、
@@ -12,11 +14,15 @@ description: >
   database, or unsupported custom algorithms; this is a bounded generator, not a general sandbox.
 ---
 
-# scientific-code-execution（科研代码生成与执行）
+# scientific-code-execution v2（科研代码生成与执行）
 
-本 Skill 解决的是“代码看起来对，却没有真的跑；真的跑了，却静默算错”。默认一条命令完成
-**声明式 spec → 生成 `analysis.py` → 真实子进程执行 → 独立校验 → `result.json`**。
+本 Skill 解决的是“代码看起来对，却没有真的跑；真的跑了，却静默算错；跑失败后还误用旧结果”。
+默认一条命令完成 **声明式 spec → 生成 `analysis.py` → 真实子进程执行 → 独立校验 → `result.json`**。
 生成器只表达本页声明的分析操作，不接受或执行调用方贴来的 Python。
+
+v2 的可靠性改进是：SQLite 长查询可中断、锁等待有界、超时清理有界、失败重跑不串用旧产物、
+空结果不误报通过、所有路径保留完整执行/契约骨架，并逐字段标注结果来源。详细实测见
+`examples/verification-report.json`、`examples/bench-report.json` 和 `examples/v2-change-report.json`。
 
 ## 运行时入口（每个案例）
 
@@ -85,7 +91,9 @@ description: >
 |-|-|
 | `input.path` | 相对 spec/case 目录，或在 `--allow-input-root` 内；禁止 URL、输出目录内输入和越界路径 |
 | `input.format` | `csv` / `tsv` / `json` / `sqlite`；可按扩展名推断，但显式声明更好 |
-| `input.query` | SQLite 必需；单条 SELECT/WITH。连接使用 `mode=ro` 和 `query_only=ON` |
+| `input.query` | SQLite 必需；单条 SELECT/WITH。连接使用 `mode=ro`、`query_only=ON` 和可中断 progress handler |
+| `input.sqlite_timeout_ms` | SQLite 锁等待上限，默认 2000 ms，范围 50–10000；同时受查询 deadline 约束 |
+| `input.query_timeout_seconds` | 由 `--timeout` 推导并写入 spec：`min(max(timeout/2, 0.1), 30)`；不接受任意长查询绕过 |
 | `input.max_bytes` | 默认 25 MB，CLI 上限是硬上限；最大 100 MB |
 | `input.max_rows` | 默认 10000，范围 1–50000；真正截断会 blocked，恰好等于上限不误报 |
 | `columns[]` | `name` 是分析列名，`source` 是原列名；类型 numeric/categorical/text/id/date |
@@ -120,7 +128,10 @@ python /skills/weekly-skill/scripts/scicode.py \
 
 输入不在 case/spec 目录时，只能对题目材料根目录增加
 `--allow-input-root /path/to/authorized/materials`；不得借此开放 home、凭据或系统目录。
-输出必须是独立目录（平台为 `/app/output`），引擎只写固定文件名，不删除输入或任意文件。
+输出必须是独立目录（平台为 `/app/output`），引擎只写固定文件名。execute 重跑会先删除本引擎
+上次的 `analysis.json`、`extracted_rows.csv`、`cleaned.csv`、`figure.svg`、`execution-log.json`，
+防止失败时误读旧结果；不删除输入、`result.json` 或其他文件。输出路径不可写/不是目录时返回
+结构化 console refusal（exit 5），不伪造已写入 `result.json`。
 
 ### Step 4 — 按真实记录修正，而不是补写“成功”
 
@@ -136,10 +147,14 @@ python /skills/weekly-skill/scripts/scicode.py \
 
 1. 顶层有 `case_id`；缺标识时为 `null` 且有 limit，而不是编造。
 2. `output_contract` 点名的字段**逐一存在**，无论成功或拒绝。取值优先级严格为
-   **引擎实际值 > case 顶层原值 > `null` + `limits` 说明**。
-3. `execution_result.executed=true` 才能把代码称为“已执行”；`generate` 模式必须保持 false。
-4. `validation.status=passed` 才能说通过本包校验；这不等于科学结论为真或平台得分。
-5. `code/analysis_result/execution_result/validation/environment/artifacts/sources/limits`
+   **引擎实际值 > case 顶层原值 > `null` + `limits` 说明**；每个字段在
+   `output_contract_provenance` 中标注 `engine` / `case_passthrough` / `unavailable`。
+3. `execution_result.executed=true` 才能把代码称为“已执行”；`generate` 和拒绝路径必须保持 false。
+   所有路径都有 `exit_code/timed_out/command/shell/stdout/stderr` 等完整执行键。
+4. `validation.status=passed` 才能说通过本包校验；空结果是 `not_run`，不是 passed。
+   独立校验不通过时不等于科学结论为真或平台得分。
+5. 非 undetermined 分析必须提供 `cleaned.csv`；缺文件、缺指标列、非法数值均使校验失败，不能跳过。
+6. `code/analysis_result/execution_result/validation/environment/artifacts/sources/limits`
    与实际文件一致；部分产物必须说明部分性。
 
 ## 受控执行的真实边界
@@ -147,12 +162,13 @@ python /skills/weekly-skill/scripts/scicode.py \
 | 机制 | 实际实现 | 不应夸大成 |
 |-|-|-|
 | 代码来源 | 只执行 `codegen.py` 根据有界 spec 生成的代码；生成前后 AST 检查 | 任意代码安全运行 |
-| 导入边界 | 仅 csv/hashlib/html/io/json/math/sqlite3/statistics/pathlib；禁 eval/exec/open builtin 等 | 完备对抗恶意 Python 的沙箱 |
+| 导入/调用 | 仅标准库白名单；方法调用必须出现在固定模板调用清单，禁动态调用 | 完备对抗恶意 Python 的沙箱 |
 | 文件边界 | 输入需要在允许根内，禁止 URL 与输入/输出重叠；输出为固定文件名 | 任意路径可安全读取 |
-| 进程 | `python -I -B analysis.py`、`shell=False`、stdin 关闭、独立 cwd | 支持任意 shell 命令 |
-| 环境 | 不转发调用方 token/代理/AWS 等变量；固定 hash seed、UTF-8、禁 pyc | OS 级凭据隔离或网络命名空间 |
+| 进程 | `python -I -B analysis.py`、`shell=False`、stdin 关闭、独立 cwd；超时有界清理子进程 | 支持任意 shell 命令 |
+| 环境 | 不转发 token/代理/AWS；固定 hash seed、UTF-8、禁 pyc、禁 user site 和不安全脚本目录 | OS 级凭据隔离或网络命名空间 |
 | 资源 | 默认 20 s（1–120），每流 4000 字符（100–50000），输入/行数均有界 | 无限任务、分布式或长训练 |
-| 数据库 | 本地文件 hash + SQLite `mode=ro` / `query_only=ON` + SELECT/WITH 检查 | 远程数据库、写库、任意存储过程 |
+| 数据库 | hash + `mode=ro` / `query_only=ON` + SELECT/WITH 检查 + busy timeout + progress-handler deadline | 远程数据库、写库、任意存储过程 |
+| 重跑 | 只清除上次固定产物后再执行；旧 analysis 不会被失败运行复用 | 通用文件清理或事务型输出 |
 
 **网络不能被该生成器表达，凭据不会进入子进程环境；但本包不是通用 OS 安全沙箱。**
 不要绕过 CLI 用 `runner.py` 执行外来代码。生成器无法表达任务时，交付结构化拒绝或明确
@@ -203,8 +219,9 @@ Rubric 三段原词对接：
 | `blocked` | 4 | high finding、零方差、截断、golden/复算/结构校验失败；不得当完成品 |
 | `undetermined` | 5 | 输入/spec/case 不可读、空输入、危险查询、超时或无法产生可信结果 |
 
-所有上述运行路径都写结构化 `result.json`（输出目录本身不可写除外，此时无法落盘）。
-子进程分析异常也被捕获为结构化 finding；不会以顶层 traceback 代替交付。
+输出目录可写时，所有上述运行路径都写结构化 `result.json`。输出目录不可写或不是目录时，
+返回结构化 console refusal 和 exit 5，不声称已落盘。子进程分析异常也被捕获为结构化 finding；
+不会以顶层 traceback 代替交付。
 
 ## 主要审计规则
 
@@ -218,10 +235,13 @@ Rubric 三段原词对接：
 | `input.row_limit` | high | 真实截断，完整性不可声称 |
 | `input.no_rows` | high | 空表/空查询 undetermined，不造均值 |
 | `query.not_read_only` | high | 非只读 SQL 在执行前拒绝 |
+| `query.timeout` | high | SQL 超过可中断查询 deadline；undetermined，不等待外层强杀 |
+| `query.locked` / `query.failed` | high | 锁等待耗尽或 SQL 执行失败；保留具名原因 |
 | `stats.sample_too_small` / `stats.zero_variance` | high | 不输出无定义的 t/p 或 r |
 | `stats.small_sample` | medium | t/p 可计算但提示分布与样本限制 |
 | `execution.timeout` / `execution.result_missing` | high | 终止或 undetermined，保留日志 |
 | `validation.code_sha256` / `validation.input_sha256` | high | 防止代码或数据快照不一致 |
+| `validation.cleaned_artifact` / `validation.cleaned_column.<列>` | high | 非 undetermined 分析缺清洗表或指标列即失败 |
 | `validation.mean_recomputed.<列>` | high | 从 cleaned.csv 独立复算均值，与报告不符即 blocked |
 | `validation.count_accounting.<列>` | high | `rows = n + missing + unparsed` |
 | `validation.expected_rows` / `validation.expected_columns` | high | 对照题面声明的结构 |
@@ -242,8 +262,21 @@ python scripts/scicode.py --case examples/case.json --spec examples/spec.json \
 ```
 
 本机实测 `status=clean`、exit 0，`response.mean=14.5`、control 组均值 12.5、treatment 组
-均值 16.5，Welch df=10、p=0.0040863304，13 项独立校验通过。示例统计/结果见
+均值 16.5，Welch df=10、p=0.0040863304，16 项独立校验通过。示例统计/结果见
 `examples/example-result.json`；它们是**合成示例的真实运行结果，不是平台固定案例或预测分数**。
+
+空查询的结构化示例（不是完整正式案例）：
+
+```json
+{
+  "case_id": "demo-empty-query",
+  "status": "undetermined",
+  "analysis_result": {"status": "undetermined", "statistics": {}},
+  "execution_result": {"execution_attempted": true, "executed": true, "timed_out": false},
+  "validation": {"status": "not_run", "checks": []},
+  "findings": [{"rule": "input.no_rows", "severity": "high"}]
+}
+```
 
 ## Limits
 
@@ -254,8 +287,13 @@ python scripts/scicode.py --case examples/case.json --spec examples/spec.json \
   为 unparsed；必须先按真实字典形成一致数值列，不能猜测倍率。
 - Welch 只适用于两独立组；不证明正态、方差齐性或因果。Pearson r 不附带因果或显著性断言。
 - 重复定义是声明列组成的**完全相同行**；同键不同测量不是可自动删除的副本。
-- 只读 SQL 检查是保守词法边界，可能拒绝含某些关键词的合法 SELECT；拒绝优于误写。BLOB 以
-  十六进制文本保留，不解释为图像。远程凭据数据库不在范围。
+- 只读 SQL 检查是保守词法边界，可能拒绝含某些关键词的合法 SELECT；拒绝优于误写。
+  progress handler 的 deadline 是查询级软上限，不是精确 wall-clock；busy timeout 与查询 deadline
+  同时存在。BLOB 以十六进制文本保留，不解释为图像。远程凭据数据库不在范围。
+- 超时清理是 best-effort；Windows 对测试用子进程使用 `taskkill /T /F`，但生成语法不允许派生进程。
+  本包仍不是 OS 级沙箱，不承诺对恶意 Python 的完整隔离。
+- execute 的旧产物清理不是事务性的：进程被外部强杀可能留下部分文件；下次运行会再次清理，
+  但本次 `result.json` 若未完成最终写入，应以执行日志和文件状态为准。
 - SVG 是可检查文本预览，不声称期刊排版或 PNG/PDF 渲染。XLSX、Parquet、R 和大数据框架未支持。
 - SHA256 证明代码/输入一致，不消除 Python/SQLite 版本差异，也不证明分析方法选择正确。
 - 公开任务不随包提供固定案例的 case.json/output_contract 具体字段；运行时动态对接，不预制
@@ -269,14 +307,15 @@ Python 3.9+（本机 3.14 实测），仅标准库，无网络、无安装步骤
 ## Verification（作者自查，不是案例运行必经步骤）
 
 ```bash
-python scripts/bench_scicode.py       # 24 个功能场景；含 clean baseline 与数值锚点
-python scripts/test_scicode.py        # 26 个敌意/边界单元测试
-python scripts/verify_scicode.py      # 18 项独立 smoke/契约/确定性/打包检查 + 4 冷导入
+python scripts/bench_scicode.py       # 27 个功能场景；含 clean baseline、SQL 超时与失败重跑
+python scripts/test_scicode.py        # 35 个敌意/边界单元测试
+python scripts/verify_scicode.py      # 22 项独立 smoke/契约/确定性/打包检查 + 4 冷导入
 ```
 
 本机三轮全部通过。回归覆盖坏/非对象 JSON、缺失文件和字段、类型错位、空输入、超长输入、
-CJK、未知 section、恶意 SQL、越界路径、重复表头、宽行、超时、输出截断、退出码、重跑
-逐字节幂等、契约逐项和 generate-only 诚实性。需要文本证据时显式加
+CJK、未知 section、恶意 SQL、越界路径、重复表头、宽行、SQL 可中断超时、锁等待、输出截断、
+退出码、失败重跑不串用旧 analysis、空结果 not_run、清洗证据缺失必败、重跑逐字节幂等、
+契约逐项、来源标注和 generate-only 诚实性。需要文本证据时显式加
 `--report <path>`；测试默认只使用临时目录，不在运行时工作流中强制自测。
 
 ## 参考与可复用创新
@@ -293,7 +332,7 @@ CJK、未知 section、恶意 SQL、越界路径、重复表头、宽行、超�
    哈希、结构、golden 和图表溯源。
 4. **确定性运行证据**：结果不写易变耗时，耗时单独进入 execution-log；同输入同目录重跑结果
    与 analysis 逐字节一致。
-5. **拒绝也有完整契约**：只要 case 可读，失败同样保留 case_id、全部契约字段、结构化 finding
-   和接管说明，避免 traceback 让评审无法定位。
+5. **拒绝也有完整契约与来源标注**：只要 case 可读，失败同样保留 case_id、全部契约字段、
+   完整执行骨架、结构化 finding、接管说明和 engine/case/unavailable 来源，避免 traceback。
 6. **可迁移回归形态**：clean baseline、植入缺陷与 FP 孪生、数值锚点、敌意探针和真实端到端
    分层验证；测试资源与平台运行路径解耦。
