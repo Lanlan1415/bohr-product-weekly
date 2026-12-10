@@ -1,0 +1,868 @@
+{
+  "schema_version": "doc-filebatch/v2",
+  "status": "review",
+  "counts": {
+    "files": 2,
+    "classifications": 2,
+    "unplanned": 1,
+    "unclassified": 0,
+    "multi_label": 0,
+    "needs_review": 1,
+    "planned": 1,
+    "source_writes": 0,
+    "copied": 1,
+    "copy_already_done": 0
+  },
+  "files": [
+    {
+      "path": "metadata.json",
+      "inventory": {
+        "path": "metadata.json",
+        "size": 243,
+        "sha256": "d7a96fd987adf834097ec699a6477ad1bb47212c8ddf927c48bbc3ed0126360f",
+        "kind": "data",
+        "encrypted": false,
+        "usable": true
+      },
+      "classification": {
+        "id": "metadata.json",
+        "primary": "研究/实验方法",
+        "confidence": 0.5,
+        "evidence_share": 1.0,
+        "evidence_coverage": 0.5,
+        "confidence_formula": "evidence_share * min(top_weighted_evidence/2, 1); not a probability",
+        "multi_label": false,
+        "labels": [
+          {
+            "category": "研究/实验方法",
+            "level": 2,
+            "parent": "研究",
+            "cue_hits": 1,
+            "weighted_evidence": 1.0,
+            "matched_cues": [
+              "protocol"
+            ],
+            "matched_examples": [],
+            "repeated_evidence_deduplicated": 0,
+            "evidence": [
+              {
+                "kind": "cue",
+                "cue": "protocol",
+                "field": "text",
+                "start": 123,
+                "end": 131,
+                "quote": "protocol",
+                "field_weight": 1.0,
+                "specificity": 1.0,
+                "weight": 1.0
+              }
+            ],
+            "evidence_share": 1.0
+          }
+        ],
+        "candidate_labels": [],
+        "review_required": true,
+        "uncertainty": "low_or_single_source_evidence",
+        "ambiguity": {
+          "is_ambiguous": false,
+          "candidate_categories": []
+        },
+        "reason": "top label by field-weighted exact evidence (protocol); first evidence is text[123:131]",
+        "cue_hits_total": 1,
+        "source_evidence": [
+          {
+            "kind": "cue",
+            "cue": "protocol",
+            "field": "text",
+            "start": 123,
+            "end": 131,
+            "quote": "protocol",
+            "field_weight": 1.0,
+            "specificity": 1.0,
+            "weight": 1.0
+          }
+        ],
+        "index": 0,
+        "title": "",
+        "path": "metadata.json",
+        "metadata": {}
+      },
+      "metadata": {},
+      "metadata_provenance": {},
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      },
+      "planned": false
+    },
+    {
+      "path": "method.txt",
+      "inventory": {
+        "path": "method.txt",
+        "size": 90,
+        "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+        "kind": "text",
+        "encrypted": false,
+        "usable": true
+      },
+      "classification": {
+        "id": "method.txt",
+        "primary": "研究/实验方法",
+        "confidence": 1.0,
+        "evidence_share": 1.0,
+        "evidence_coverage": 1.0,
+        "confidence_formula": "evidence_share * min(top_weighted_evidence/2, 1); not a probability",
+        "multi_label": false,
+        "labels": [
+          {
+            "category": "研究/实验方法",
+            "level": 2,
+            "parent": "研究",
+            "cue_hits": 3,
+            "weighted_evidence": 4.0,
+            "matched_cues": [
+              "方法",
+              "protocol",
+              "we measured"
+            ],
+            "matched_examples": [],
+            "repeated_evidence_deduplicated": 0,
+            "evidence": [
+              {
+                "kind": "cue",
+                "cue": "方法",
+                "field": "text",
+                "start": 2,
+                "end": 4,
+                "quote": "方法",
+                "field_weight": 1.0,
+                "specificity": 1.0,
+                "weight": 1.0
+              },
+              {
+                "kind": "cue",
+                "cue": "protocol",
+                "field": "title",
+                "start": 14,
+                "end": 22,
+                "quote": "protocol",
+                "field_weight": 2.0,
+                "specificity": 1.0,
+                "weight": 2.0
+              },
+              {
+                "kind": "cue",
+                "cue": "we measured",
+                "field": "text",
+                "start": 5,
+                "end": 16,
+                "quote": "we measured",
+                "field_weight": 1.0,
+                "specificity": 1.0,
+                "weight": 1.0
+              }
+            ],
+            "evidence_share": 1.0
+          }
+        ],
+        "candidate_labels": [],
+        "review_required": false,
+        "uncertainty": null,
+        "ambiguity": {
+          "is_ambiguous": false,
+          "candidate_categories": []
+        },
+        "reason": "top label by field-weighted exact evidence (方法, protocol, we measured); first evidence is text[2:4]",
+        "cue_hits_total": 3,
+        "source_evidence": [
+          {
+            "kind": "cue",
+            "cue": "方法",
+            "field": "text",
+            "start": 2,
+            "end": 4,
+            "quote": "方法",
+            "field_weight": 1.0,
+            "specificity": 1.0,
+            "weight": 1.0
+          },
+          {
+            "kind": "cue",
+            "cue": "protocol",
+            "field": "title",
+            "start": 14,
+            "end": 22,
+            "quote": "protocol",
+            "field_weight": 2.0,
+            "specificity": 1.0,
+            "weight": 2.0
+          },
+          {
+            "kind": "cue",
+            "cue": "we measured",
+            "field": "text",
+            "start": 5,
+            "end": 16,
+            "quote": "we measured",
+            "field_weight": 1.0,
+            "specificity": 1.0,
+            "weight": 1.0
+          }
+        ],
+        "index": 1,
+        "title": "Buffer uptake protocol",
+        "path": "method.txt",
+        "metadata": {
+          "author": [
+            "Example Author"
+          ],
+          "year": 2024,
+          "title": "Buffer uptake protocol",
+          "journal": "Methods Notes",
+          "doi": "https://doi.org/10.1234/example.1",
+          "version": "preprint"
+        }
+      },
+      "metadata": {
+        "author": [
+          "Example Author"
+        ],
+        "year": 2024,
+        "title": "Buffer uptake protocol",
+        "journal": "Methods Notes",
+        "doi": "https://doi.org/10.1234/example.1",
+        "version": "preprint"
+      },
+      "metadata_provenance": {
+        "author": "metadata.json#1:authors",
+        "year": "metadata.json#1:publication_year",
+        "title": "metadata.json#1:article_title",
+        "journal": "metadata.json#1:container_title",
+        "doi": "metadata.json#1:doi_url",
+        "version": "metadata.json#1:pubstate"
+      },
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      },
+      "planned": true
+    }
+  ],
+  "classification_summary": {
+    "total_records": 2,
+    "per_category": {
+      "研究/实验方法": 2,
+      "研究/研究结果": 0,
+      "资料/数据集": 0,
+      "未分类": 0
+    },
+    "label_mentions": {
+      "研究/实验方法": 2,
+      "研究/研究结果": 0,
+      "资料/数据集": 0
+    },
+    "unclassified_ids": [],
+    "multi_label_ids": [],
+    "needs_review_ids": [
+      "metadata.json"
+    ],
+    "hierarchy": [
+      {
+        "category": "研究/实验方法",
+        "level": 2,
+        "parent": "研究",
+        "children": [],
+        "primary_direct": 2,
+        "primary_subtree": 2
+      },
+      {
+        "category": "研究/研究结果",
+        "level": 2,
+        "parent": "研究",
+        "children": [],
+        "primary_direct": 0,
+        "primary_subtree": 0
+      },
+      {
+        "category": "资料/数据集",
+        "level": 2,
+        "parent": "资料",
+        "children": [],
+        "primary_direct": 0,
+        "primary_subtree": 0
+      }
+    ]
+  },
+  "taxonomy_declared": [
+    {
+      "category": "研究/实验方法",
+      "level": 2,
+      "parent": "研究",
+      "cues": [
+        "方法",
+        "protocol",
+        "we measured"
+      ],
+      "examples": []
+    },
+    {
+      "category": "研究/研究结果",
+      "level": 2,
+      "parent": "研究",
+      "cues": [
+        "结果",
+        "increased",
+        "three-fold"
+      ],
+      "examples": []
+    },
+    {
+      "category": "资料/数据集",
+      "level": 2,
+      "parent": "资料",
+      "cues": [
+        "dataset",
+        "control"
+      ],
+      "examples": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "p001",
+      "path": "method.txt",
+      "old": "method.txt",
+      "new": "研究/实验方法/2024/Example-Author-2024-Buffer-uptake-protocol.txt",
+      "op": "move",
+      "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+      "category": "研究/实验方法",
+      "name_basis": "author-year-title",
+      "metadata_incomplete": false,
+      "missing_fields": [],
+      "why": "category 研究/实验方法 / year 2024; name from author-year-title",
+      "secondary_categories": [],
+      "classification_confidence": 1.0,
+      "classification_reason": "top label by field-weighted exact evidence (方法, protocol, we measured); first evidence is text[2:4]",
+      "classification_evidence": [
+        {
+          "kind": "cue",
+          "cue": "方法",
+          "field": "text",
+          "start": 2,
+          "end": 4,
+          "quote": "方法",
+          "field_weight": 1.0,
+          "specificity": 1.0,
+          "weight": 1.0
+        },
+        {
+          "kind": "cue",
+          "cue": "protocol",
+          "field": "title",
+          "start": 14,
+          "end": 22,
+          "quote": "protocol",
+          "field_weight": 2.0,
+          "specificity": 1.0,
+          "weight": 2.0
+        },
+        {
+          "kind": "cue",
+          "cue": "we measured",
+          "field": "text",
+          "start": 5,
+          "end": 16,
+          "quote": "we measured",
+          "field_weight": 1.0,
+          "specificity": 1.0,
+          "weight": 1.0
+        }
+      ],
+      "metadata_provenance": {
+        "author": "metadata.json#1:authors",
+        "year": "metadata.json#1:publication_year",
+        "title": "metadata.json#1:article_title",
+        "journal": "metadata.json#1:container_title",
+        "doi": "metadata.json#1:doi_url",
+        "version": "metadata.json#1:pubstate"
+      },
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      }
+    }
+  ],
+  "duplicates": [],
+  "near_duplicates": [],
+  "version_relations": [],
+  "findings": [
+    {
+      "rule": "cls.low_confidence",
+      "severity": "low",
+      "count": 1,
+      "ids": [
+        "metadata.json"
+      ],
+      "why": "single or limited evidence; the score formula and source spans are recorded and these classifications require review"
+    },
+    {
+      "rule": "inv.sidecar_control",
+      "severity": "low",
+      "path": "metadata.json",
+      "status": "extracted",
+      "why": "declared metadata sidecar is control data, not a document to organise",
+      "recovery": "inspect/permission-repair or extract the original separately; source remains untouched"
+    },
+    {
+      "rule": "plan.uncovered_files",
+      "severity": "low",
+      "count": 1,
+      "paths": [
+        "metadata.json"
+      ],
+      "why": "usable inventory files with no entry: they appear in the inventory and stay untouched, but the six-element check wants a stated reason for each"
+    }
+  ],
+  "unplanned_files": [
+    {
+      "path": "metadata.json",
+      "reason": "unusable inventory entry or no extractable content"
+    }
+  ],
+  "metadata_warnings": [],
+  "batch_sha256": "dfdf063251e7405031387a3130ab02d781d5aba77093df23ea0ff763ae390349",
+  "limits": [
+    "source filenames/extensions never supply classification evidence",
+    "confidence is deterministic evidence calibration, not a neural-model probability"
+  ],
+  "materialized": {
+    "status": "ok",
+    "changed": 1,
+    "already_done": 0,
+    "journal": [
+      {
+        "seq": 1,
+        "op": "copy",
+        "from": "method.txt",
+        "to": "研究/实验方法/2024/Example-Author-2024-Buffer-uptake-protocol.txt",
+        "destination_root": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-organized",
+        "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+        "sha256_verified": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+        "why": "category 研究/实验方法 / year 2024; name from author-year-title"
+      }
+    ],
+    "journal_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\copy_journal.jsonl",
+    "findings": [],
+    "input_writes": 0,
+    "destination": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-organized",
+    "idempotent": false,
+    "recovery": "source files are untouched; remove/review generated copies separately if required"
+  },
+  "operation_evidence": {
+    "source_mode": "read_only",
+    "source_writes": 0,
+    "copy_journal": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\copy_journal.jsonl",
+    "destination": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-organized",
+    "post_copy_hashes_verified": 1
+  },
+  "wrote": [
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\classification.json",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\operation_plan.json",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\summary.md",
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p52-doc-classify-v2\\examples\\example-output\\result.json"
+  ],
+  "case_id": "case-demo-52",
+  "deliverable": "classified library and non-destructive organised copies",
+  "library_schema": "doc-filebatch/v2",
+  "library_result": {
+    "files": [
+      {
+        "path": "metadata.json",
+        "inventory": {
+          "path": "metadata.json",
+          "size": 243,
+          "sha256": "d7a96fd987adf834097ec699a6477ad1bb47212c8ddf927c48bbc3ed0126360f",
+          "kind": "data",
+          "encrypted": false,
+          "usable": true
+        },
+        "classification": {
+          "id": "metadata.json",
+          "primary": "研究/实验方法",
+          "confidence": 0.5,
+          "evidence_share": 1.0,
+          "evidence_coverage": 0.5,
+          "confidence_formula": "evidence_share * min(top_weighted_evidence/2, 1); not a probability",
+          "multi_label": false,
+          "labels": [
+            {
+              "category": "研究/实验方法",
+              "level": 2,
+              "parent": "研究",
+              "cue_hits": 1,
+              "weighted_evidence": 1.0,
+              "matched_cues": [
+                "protocol"
+              ],
+              "matched_examples": [],
+              "repeated_evidence_deduplicated": 0,
+              "evidence": [
+                {
+                  "kind": "cue",
+                  "cue": "protocol",
+                  "field": "text",
+                  "start": 123,
+                  "end": 131,
+                  "quote": "protocol",
+                  "field_weight": 1.0,
+                  "specificity": 1.0,
+                  "weight": 1.0
+                }
+              ],
+              "evidence_share": 1.0
+            }
+          ],
+          "candidate_labels": [],
+          "review_required": true,
+          "uncertainty": "low_or_single_source_evidence",
+          "ambiguity": {
+            "is_ambiguous": false,
+            "candidate_categories": []
+          },
+          "reason": "top label by field-weighted exact evidence (protocol); first evidence is text[123:131]",
+          "cue_hits_total": 1,
+          "source_evidence": [
+            {
+              "kind": "cue",
+              "cue": "protocol",
+              "field": "text",
+              "start": 123,
+              "end": 131,
+              "quote": "protocol",
+              "field_weight": 1.0,
+              "specificity": 1.0,
+              "weight": 1.0
+            }
+          ],
+          "index": 0,
+          "title": "",
+          "path": "metadata.json",
+          "metadata": {}
+        },
+        "metadata": {},
+        "metadata_provenance": {},
+        "text_extraction": {
+          "status": "extracted",
+          "backend": "utf-8-sig",
+          "detail": ""
+        },
+        "planned": false
+      },
+      {
+        "path": "method.txt",
+        "inventory": {
+          "path": "method.txt",
+          "size": 90,
+          "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+          "kind": "text",
+          "encrypted": false,
+          "usable": true
+        },
+        "classification": {
+          "id": "method.txt",
+          "primary": "研究/实验方法",
+          "confidence": 1.0,
+          "evidence_share": 1.0,
+          "evidence_coverage": 1.0,
+          "confidence_formula": "evidence_share * min(top_weighted_evidence/2, 1); not a probability",
+          "multi_label": false,
+          "labels": [
+            {
+              "category": "研究/实验方法",
+              "level": 2,
+              "parent": "研究",
+              "cue_hits": 3,
+              "weighted_evidence": 4.0,
+              "matched_cues": [
+                "方法",
+                "protocol",
+                "we measured"
+              ],
+              "matched_examples": [],
+              "repeated_evidence_deduplicated": 0,
+              "evidence": [
+                {
+                  "kind": "cue",
+                  "cue": "方法",
+                  "field": "text",
+                  "start": 2,
+                  "end": 4,
+                  "quote": "方法",
+                  "field_weight": 1.0,
+                  "specificity": 1.0,
+                  "weight": 1.0
+                },
+                {
+                  "kind": "cue",
+                  "cue": "protocol",
+                  "field": "title",
+                  "start": 14,
+                  "end": 22,
+                  "quote": "protocol",
+                  "field_weight": 2.0,
+                  "specificity": 1.0,
+                  "weight": 2.0
+                },
+                {
+                  "kind": "cue",
+                  "cue": "we measured",
+                  "field": "text",
+                  "start": 5,
+                  "end": 16,
+                  "quote": "we measured",
+                  "field_weight": 1.0,
+                  "specificity": 1.0,
+                  "weight": 1.0
+                }
+              ],
+              "evidence_share": 1.0
+            }
+          ],
+          "candidate_labels": [],
+          "review_required": false,
+          "uncertainty": null,
+          "ambiguity": {
+            "is_ambiguous": false,
+            "candidate_categories": []
+          },
+          "reason": "top label by field-weighted exact evidence (方法, protocol, we measured); first evidence is text[2:4]",
+          "cue_hits_total": 3,
+          "source_evidence": [
+            {
+              "kind": "cue",
+              "cue": "方法",
+              "field": "text",
+              "start": 2,
+              "end": 4,
+              "quote": "方法",
+              "field_weight": 1.0,
+              "specificity": 1.0,
+              "weight": 1.0
+            },
+            {
+              "kind": "cue",
+              "cue": "protocol",
+              "field": "title",
+              "start": 14,
+              "end": 22,
+              "quote": "protocol",
+              "field_weight": 2.0,
+              "specificity": 1.0,
+              "weight": 2.0
+            },
+            {
+              "kind": "cue",
+              "cue": "we measured",
+              "field": "text",
+              "start": 5,
+              "end": 16,
+              "quote": "we measured",
+              "field_weight": 1.0,
+              "specificity": 1.0,
+              "weight": 1.0
+            }
+          ],
+          "index": 1,
+          "title": "Buffer uptake protocol",
+          "path": "method.txt",
+          "metadata": {
+            "author": [
+              "Example Author"
+            ],
+            "year": 2024,
+            "title": "Buffer uptake protocol",
+            "journal": "Methods Notes",
+            "doi": "https://doi.org/10.1234/example.1",
+            "version": "preprint"
+          }
+        },
+        "metadata": {
+          "author": [
+            "Example Author"
+          ],
+          "year": 2024,
+          "title": "Buffer uptake protocol",
+          "journal": "Methods Notes",
+          "doi": "https://doi.org/10.1234/example.1",
+          "version": "preprint"
+        },
+        "metadata_provenance": {
+          "author": "metadata.json#1:authors",
+          "year": "metadata.json#1:publication_year",
+          "title": "metadata.json#1:article_title",
+          "journal": "metadata.json#1:container_title",
+          "doi": "metadata.json#1:doi_url",
+          "version": "metadata.json#1:pubstate"
+        },
+        "text_extraction": {
+          "status": "extracted",
+          "backend": "utf-8-sig",
+          "detail": ""
+        },
+        "planned": true
+      }
+    ],
+    "classification_summary": {
+      "total_records": 2,
+      "per_category": {
+        "研究/实验方法": 2,
+        "研究/研究结果": 0,
+        "资料/数据集": 0,
+        "未分类": 0
+      },
+      "label_mentions": {
+        "研究/实验方法": 2,
+        "研究/研究结果": 0,
+        "资料/数据集": 0
+      },
+      "unclassified_ids": [],
+      "multi_label_ids": [],
+      "needs_review_ids": [
+        "metadata.json"
+      ],
+      "hierarchy": [
+        {
+          "category": "研究/实验方法",
+          "level": 2,
+          "parent": "研究",
+          "children": [],
+          "primary_direct": 2,
+          "primary_subtree": 2
+        },
+        {
+          "category": "研究/研究结果",
+          "level": 2,
+          "parent": "研究",
+          "children": [],
+          "primary_direct": 0,
+          "primary_subtree": 0
+        },
+        {
+          "category": "资料/数据集",
+          "level": 2,
+          "parent": "资料",
+          "children": [],
+          "primary_direct": 0,
+          "primary_subtree": 0
+        }
+      ]
+    },
+    "plan": [
+      {
+        "id": "p001",
+        "path": "method.txt",
+        "old": "method.txt",
+        "new": "研究/实验方法/2024/Example-Author-2024-Buffer-uptake-protocol.txt",
+        "op": "move",
+        "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+        "category": "研究/实验方法",
+        "name_basis": "author-year-title",
+        "metadata_incomplete": false,
+        "missing_fields": [],
+        "why": "category 研究/实验方法 / year 2024; name from author-year-title",
+        "secondary_categories": [],
+        "classification_confidence": 1.0,
+        "classification_reason": "top label by field-weighted exact evidence (方法, protocol, we measured); first evidence is text[2:4]",
+        "classification_evidence": [
+          {
+            "kind": "cue",
+            "cue": "方法",
+            "field": "text",
+            "start": 2,
+            "end": 4,
+            "quote": "方法",
+            "field_weight": 1.0,
+            "specificity": 1.0,
+            "weight": 1.0
+          },
+          {
+            "kind": "cue",
+            "cue": "protocol",
+            "field": "title",
+            "start": 14,
+            "end": 22,
+            "quote": "protocol",
+            "field_weight": 2.0,
+            "specificity": 1.0,
+            "weight": 2.0
+          },
+          {
+            "kind": "cue",
+            "cue": "we measured",
+            "field": "text",
+            "start": 5,
+            "end": 16,
+            "quote": "we measured",
+            "field_weight": 1.0,
+            "specificity": 1.0,
+            "weight": 1.0
+          }
+        ],
+        "metadata_provenance": {
+          "author": "metadata.json#1:authors",
+          "year": "metadata.json#1:publication_year",
+          "title": "metadata.json#1:article_title",
+          "journal": "metadata.json#1:container_title",
+          "doi": "metadata.json#1:doi_url",
+          "version": "metadata.json#1:pubstate"
+        },
+        "text_extraction": {
+          "status": "extracted",
+          "backend": "utf-8-sig",
+          "detail": ""
+        }
+      }
+    ],
+    "duplicates": [],
+    "version_relations": []
+  },
+  "failure_recovery": {
+    "findings": [
+      {
+        "rule": "cls.low_confidence",
+        "severity": "low",
+        "count": 1,
+        "ids": [
+          "metadata.json"
+        ],
+        "why": "single or limited evidence; the score formula and source spans are recorded and these classifications require review"
+      },
+      {
+        "rule": "inv.sidecar_control",
+        "severity": "low",
+        "path": "metadata.json",
+        "status": "extracted",
+        "why": "declared metadata sidecar is control data, not a document to organise",
+        "recovery": "inspect/permission-repair or extract the original separately; source remains untouched"
+      },
+      {
+        "rule": "plan.uncovered_files",
+        "severity": "low",
+        "count": 1,
+        "paths": [
+          "metadata.json"
+        ],
+        "why": "usable inventory files with no entry: they appear in the inventory and stay untouched, but the six-element check wants a stated reason for each"
+      }
+    ],
+    "metadata_warnings": [],
+    "limits": [
+      "source filenames/extensions never supply classification evidence",
+      "confidence is deterministic evidence calibration, not a neural-model probability"
+    ],
+    "recovery": "original files are untouched; review/remove only generated copies"
+  }
+}

@@ -1,0 +1,5 @@
+arm,day,n,mean
+Control,0,2,1.75
+Control,1,1,2.5
+Treated,0,2,3.25
+Treated,1,2,4.5

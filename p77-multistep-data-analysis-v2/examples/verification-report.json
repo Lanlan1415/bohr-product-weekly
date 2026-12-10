@@ -1,0 +1,29 @@
+{
+  "example_note": "Synthetic author verification only; not an official case result or benchmark score.",
+  "test_command": "python -I -X utf8 tests/bench_multistep.py",
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "example_command": "python -I -X utf8 scripts/multistep_analysis.py --case examples/runtime-input/case.json --out examples/example-output",
+  "example_status": "clean",
+  "example_exit_code": 0,
+  "example_stage_count": 4,
+  "example_findings": [],
+  "covered": [
+    "real SQLite schema and row discovery",
+    "dependency-ordered stages",
+    "read-only authorizer and write refusal",
+    "multi-statement and dangerous function refusal",
+    "independent Python group recomputation from raw evidence",
+    "verification failure blocks downstream stages",
+    "truncation blocks aggregate claims",
+    "missing source is undetermined, not empty success",
+    "contract echo and stale output cleanup",
+    "actual CSV profile with blanks preserved"
+  ],
+  "known_limits": [
+    "No official task/rubric file was available locally for agent-6aefb2fd; public ch_agent-f8fb8bda rubric guided the workflow.",
+    "No formal platform case was run; scores are not claimed.",
+    "Only declared metrics are independently recomputed.",
+    "No arbitrary code execution, network source, PDF, XLSX or non-SQLite database support."
+  ]
+}

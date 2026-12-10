@@ -1,0 +1,32 @@
+{
+  "coverage": {
+    "answered": 1,
+    "conflicted": 0,
+    "conflicted_subquestions": 0,
+    "insufficient_evidence": 1,
+    "material_limited": 0,
+    "material_unavailable": 0,
+    "partial": 1,
+    "partial_conflicted": 0,
+    "questions": 3,
+    "subquestions": 5,
+    "unanswered_subquestions": 3
+  },
+  "example_only": true,
+  "notes": [
+    "Synthetic example only, not an official case or answer.",
+    "All claims are verbatim source sentences with cold-verified anchors.",
+    "q2 explicitly abstains; q3 demonstrates a joint bridge chain."
+  ],
+  "schema_version": "kbqa-example-report/v4",
+  "source": "examples/case.json",
+  "status": "partial",
+  "verification": {
+    "anchors_checked": 3,
+    "claims_checked": 3,
+    "evidence_records": 2,
+    "locator_coverage": 3,
+    "ok": true,
+    "problems": []
+  }
+}

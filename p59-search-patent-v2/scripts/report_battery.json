@@ -1,0 +1,372 @@
+{
+  "fixture_notice": "Synthetic battery example only; not an official case answer or legal opinion.",
+  "case_id": "example-family-simple-v2",
+  "status": "clean",
+  "query_coverage": {
+    "mode": "union",
+    "query_count": 4,
+    "completed": 4,
+    "failed": 0,
+    "hit_documents": 4,
+    "empty_queries": [
+      "coverage-gap"
+    ],
+    "failed_queries": [],
+    "documents_indexed": 5,
+    "document_types": [
+      "patent",
+      "technical_paper"
+    ],
+    "note": "Union covers declared probes only; zero-hit and failed probes are reported separately."
+  },
+  "query_audit": [
+    {
+      "query_id": "number",
+      "label": "号码定位",
+      "outcome": "completed",
+      "hit_count": 1,
+      "hit_ids": [
+        "pat-US10132852B2"
+      ],
+      "empty_reason": "matched",
+      "documents_searched": 5,
+      "query": {
+        "all": [],
+        "any": [],
+        "not": [],
+        "number": "US10132852B2",
+        "number_kind": "any"
+      }
+    },
+    {
+      "query_id": "topic-patent",
+      "label": "主题专利",
+      "outcome": "completed",
+      "hit_count": 3,
+      "hit_ids": [
+        "pat-US10132852B2",
+        "pat-EP3061620A1",
+        "pat-WO2017166469A1"
+      ],
+      "empty_reason": "matched",
+      "documents_searched": 5,
+      "query": {
+        "all": [
+          "graphene coating"
+        ],
+        "any": [],
+        "not": [],
+        "document_type": "patent",
+        "require_fields": [
+          "publication_number",
+          "priority_date",
+          "claim_version",
+          "source"
+        ]
+      }
+    },
+    {
+      "query_id": "topic-paper",
+      "label": "比较论文",
+      "outcome": "completed",
+      "hit_count": 1,
+      "hit_ids": [
+        "paper-graphene-comparison"
+      ],
+      "empty_reason": "matched",
+      "documents_searched": 5,
+      "query": {
+        "all": [
+          "graphene"
+        ],
+        "any": [],
+        "not": [],
+        "document_type": "technical_paper"
+      }
+    },
+    {
+      "query_id": "coverage-gap",
+      "label": "明确无命中面",
+      "outcome": "completed",
+      "hit_count": 0,
+      "hit_ids": [],
+      "empty_reason": "no_match",
+      "documents_searched": 5,
+      "query": {
+        "all": [
+          "unobtainium"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  ],
+  "hits": [
+    {
+      "doc_id": "pat-US10132852B2",
+      "query_ids": [
+        "number",
+        "topic-patent"
+      ],
+      "document_type": "patent",
+      "score": 3,
+      "matched_terms": [
+        "graphene coating"
+      ],
+      "field_evidence": [
+        {
+          "field": "publication_number",
+          "values": [
+            "US10132852B2",
+            "US 10,132,852 B2"
+          ],
+          "verified": true,
+          "passage_count": 2
+        },
+        {
+          "field": "application_number",
+          "values": [
+            "US15123456",
+            "US 15/123,456"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "grant_number",
+          "values": [
+            "US10132852B2",
+            "US 10,132,852 B2"
+          ],
+          "verified": true,
+          "passage_count": 2
+        },
+        {
+          "field": "priority_number",
+          "values": [
+            "US62345678",
+            "US 62/345,678"
+          ],
+          "verified": true,
+          "passage_count": 1
+        }
+      ],
+      "first_passage": {
+        "term": "US10132852B2",
+        "locator": {
+          "doc_id": "pat-US10132852B2",
+          "paragraph": 0,
+          "start": 8,
+          "end": 20,
+          "field": "id",
+          "quote": "US10132852B2"
+        }
+      }
+    },
+    {
+      "doc_id": "pat-EP3061620A1",
+      "query_ids": [
+        "topic-patent"
+      ],
+      "document_type": "patent",
+      "score": 2,
+      "matched_terms": [
+        "graphene coating"
+      ],
+      "field_evidence": [
+        {
+          "field": "document_type",
+          "values": [
+            "patent"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "claim_version",
+          "values": [
+            "publication-2016-09-21"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "priority_date",
+          "values": [
+            "2015-03-20"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "publication_number",
+          "values": [
+            "EP3061620A1"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "source",
+          "values": [
+            "synthetic EP publication snapshot"
+          ],
+          "verified": true,
+          "passage_count": 1
+        }
+      ],
+      "first_passage": {
+        "term": "patent",
+        "locator": {
+          "doc_id": "pat-EP3061620A1",
+          "paragraph": 2,
+          "start": 15,
+          "end": 21,
+          "field": "document_type",
+          "quote": "patent"
+        }
+      }
+    },
+    {
+      "doc_id": "pat-WO2017166469A1",
+      "query_ids": [
+        "topic-patent"
+      ],
+      "document_type": "patent",
+      "score": 2,
+      "matched_terms": [
+        "graphene coating"
+      ],
+      "field_evidence": [
+        {
+          "field": "document_type",
+          "values": [
+            "patent"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "claim_version",
+          "values": [
+            "publication-2017-09-28"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "priority_date",
+          "values": [
+            "2016-03-17"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "publication_number",
+          "values": [
+            "WO2017166469A1",
+            "WO 2017/166469 A1"
+          ],
+          "verified": true,
+          "passage_count": 1
+        },
+        {
+          "field": "source",
+          "values": [
+            "synthetic WO merged OCR snapshot"
+          ],
+          "verified": true,
+          "passage_count": 1
+        }
+      ],
+      "first_passage": {
+        "term": "patent",
+        "locator": {
+          "doc_id": "pat-WO2017166469A1",
+          "paragraph": 2,
+          "start": 15,
+          "end": 21,
+          "field": "document_type",
+          "quote": "patent"
+        }
+      }
+    },
+    {
+      "doc_id": "paper-graphene-comparison",
+      "query_ids": [
+        "topic-paper"
+      ],
+      "document_type": "technical_paper",
+      "score": 2,
+      "matched_terms": [
+        "graphene"
+      ],
+      "field_evidence": [
+        {
+          "field": "document_type",
+          "values": [
+            "technical_paper"
+          ],
+          "verified": true,
+          "passage_count": 1
+        }
+      ],
+      "first_passage": {
+        "term": "id",
+        "locator": {
+          "doc_id": "paper-graphene-comparison",
+          "paragraph": 0,
+          "start": 0,
+          "end": 2,
+          "field": "id",
+          "quote": "id"
+        }
+      }
+    }
+  ],
+  "families": [
+    {
+      "scope": "inpadoc",
+      "family_id": "I901",
+      "doc_ids": [
+        "pat-EP3061620A1",
+        "pat-US10132852B2",
+        "pat-WO2017166469A1"
+      ],
+      "member_count": 3,
+      "coverage": "observed indexed members only; not an exhaustive family",
+      "claim_scope": "membership does not establish equal claim scope"
+    },
+    {
+      "scope": "simple",
+      "family_id": "F101",
+      "doc_ids": [
+        "pat-EP3061620A1",
+        "pat-US10132852B2"
+      ],
+      "member_count": 2,
+      "coverage": "observed indexed members only; not an exhaustive family",
+      "claim_scope": "membership does not establish equal claim scope"
+    },
+    {
+      "scope": "simple",
+      "family_id": "F103",
+      "doc_ids": [
+        "pat-WO2017166469A1"
+      ],
+      "member_count": 1,
+      "coverage": "observed indexed members only; not an exhaustive family",
+      "claim_scope": "membership does not establish equal claim scope"
+    }
+  ],
+  "status_note": {
+    "empty": false,
+    "empty_reason": "matched",
+    "completed": [
+      "searched 5 accessible record(s)",
+      "returned 4 ranked hit(s) with source locators"
+    ],
+    "unfinished": []
+  }
+}

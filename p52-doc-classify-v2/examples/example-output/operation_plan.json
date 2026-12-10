@@ -1,0 +1,73 @@
+{
+  "source_mode": "read_only",
+  "source_writes": 0,
+  "plan": [
+    {
+      "id": "p001",
+      "path": "method.txt",
+      "old": "method.txt",
+      "new": "研究/实验方法/2024/Example-Author-2024-Buffer-uptake-protocol.txt",
+      "op": "move",
+      "sha256": "c57b094b2ec5e3eb18a2e6ce1dd03f8375f9f34e6f00c66d8184c8e8d44fbdad",
+      "category": "研究/实验方法",
+      "name_basis": "author-year-title",
+      "metadata_incomplete": false,
+      "missing_fields": [],
+      "why": "category 研究/实验方法 / year 2024; name from author-year-title",
+      "secondary_categories": [],
+      "classification_confidence": 1.0,
+      "classification_reason": "top label by field-weighted exact evidence (方法, protocol, we measured); first evidence is text[2:4]",
+      "classification_evidence": [
+        {
+          "kind": "cue",
+          "cue": "方法",
+          "field": "text",
+          "start": 2,
+          "end": 4,
+          "quote": "方法",
+          "field_weight": 1.0,
+          "specificity": 1.0,
+          "weight": 1.0
+        },
+        {
+          "kind": "cue",
+          "cue": "protocol",
+          "field": "title",
+          "start": 14,
+          "end": 22,
+          "quote": "protocol",
+          "field_weight": 2.0,
+          "specificity": 1.0,
+          "weight": 2.0
+        },
+        {
+          "kind": "cue",
+          "cue": "we measured",
+          "field": "text",
+          "start": 5,
+          "end": 16,
+          "quote": "we measured",
+          "field_weight": 1.0,
+          "specificity": 1.0,
+          "weight": 1.0
+        }
+      ],
+      "metadata_provenance": {
+        "author": "metadata.json#1:authors",
+        "year": "metadata.json#1:publication_year",
+        "title": "metadata.json#1:article_title",
+        "journal": "metadata.json#1:container_title",
+        "doi": "metadata.json#1:doi_url",
+        "version": "metadata.json#1:pubstate"
+      },
+      "text_extraction": {
+        "status": "extracted",
+        "backend": "utf-8-sig",
+        "detail": ""
+      }
+    }
+  ],
+  "duplicates": [],
+  "near_duplicates": [],
+  "version_relations": []
+}

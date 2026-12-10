@@ -1,0 +1,1846 @@
+{
+  "schema_version": "multistep-data-analysis-result/v2",
+  "status": "clean",
+  "case_id": "example-multistep-001",
+  "input_discovery": {
+    "source_path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+    "source_format": "sqlite",
+    "sha256": "67a88ed4d61258470358dccaa0e9c0ee25486da5a6d41595ddc59f869b130e5d",
+    "size_bytes": 12288,
+    "tables": [
+      "experiments",
+      "measurements"
+    ],
+    "schema": {
+      "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "sha256": "67a88ed4d61258470358dccaa0e9c0ee25486da5a6d41595ddc59f869b130e5d",
+      "objects": {
+        "experiments": {
+          "type": "table",
+          "sql": "CREATE TABLE experiments (\n            experiment_id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            arm TEXT NOT NULL\n        )",
+          "columns": [
+            {
+              "cid": 0,
+              "name": "experiment_id",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "name",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "arm",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "row_count": 4
+        },
+        "measurements": {
+          "type": "table",
+          "sql": "CREATE TABLE measurements (\n            measurement_id INTEGER PRIMARY KEY,\n            experiment_id INTEGER NOT NULL REFERENCES experiments(experiment_id),\n            day INTEGER NOT NULL,\n            response REAL NOT NULL,\n            quality_flag TEXT NOT NULL,\n            note TEXT\n        )",
+          "columns": [
+            {
+              "cid": 0,
+              "name": "measurement_id",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "experiment_id",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "day",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "response",
+              "type": "REAL",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "quality_flag",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "note",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [
+            {
+              "from": "experiment_id",
+              "table": "experiments",
+              "to": "experiment_id"
+            }
+          ],
+          "row_count": 8
+        }
+      }
+    },
+    "dictionary_coverage": {
+      "declared_columns": 5,
+      "inferred_from": "actual sqlite_master/table_info"
+    },
+    "snapshot_artifact": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\example-output\\database_snapshot.sqlite",
+    "task_sha256": null,
+    "case_sha256": "0ce6dc389d559b01e92bea370dd589ddc447a3172a5e26bb00282cae9433e733"
+  },
+  "analysis_plan": {
+    "plan_id": "example-dose-response-v2",
+    "objective": "Discover the real snapshot, profile valid observations, compare arms, inspect day trends, independently recompute, and deliver bounded findings.",
+    "stop_conditions": [
+      "Stop after the frozen steps complete",
+      "Do not promote unverified or truncated aggregates to scientific conclusions"
+    ],
+    "steps": [
+      {
+        "id": "S01",
+        "question": "What tables, columns and relationships actually exist?",
+        "kind": "profile",
+        "sql": "SELECT 'experiments' AS table_name, COUNT(*) AS row_count FROM experiments UNION ALL SELECT 'measurements', COUNT(*) FROM measurements",
+        "checks": {
+          "row_count": 2,
+          "column_names": [
+            "table_name",
+            "row_count"
+          ],
+          "not_null": [
+            "table_name",
+            "row_count"
+          ]
+        },
+        "depends_on": [],
+        "required": true
+      },
+      {
+        "id": "S02",
+        "question": "What is the valid observation count by experimental arm?",
+        "kind": "group_summary",
+        "depends_on": [
+          "S01"
+        ],
+        "sql": "SELECT e.arm AS arm, COUNT(*) AS n FROM experiments e JOIN measurements m ON m.experiment_id=e.experiment_id WHERE m.quality_flag='valid' GROUP BY e.arm ORDER BY e.arm",
+        "group_by": [
+          "arm"
+        ],
+        "metrics": [
+          "n"
+        ],
+        "evidence_columns": [
+          "arm",
+          "response"
+        ],
+        "evidence_rows": [
+          {
+            "arm": "Control",
+            "response": 1.5
+          },
+          {
+            "arm": "Control",
+            "response": 2.5
+          },
+          {
+            "arm": "Control",
+            "response": 2.0
+          },
+          {
+            "arm": "Treated",
+            "response": 3.0
+          },
+          {
+            "arm": "Treated",
+            "response": 4.0
+          },
+          {
+            "arm": "Treated",
+            "response": 3.5
+          },
+          {
+            "arm": "Treated",
+            "response": 5.0
+          }
+        ],
+        "checks": {
+          "row_count": 2,
+          "unique_grain": [
+            "arm"
+          ],
+          "value_counts": {
+            "arm": {
+              "Control": 1,
+              "Treated": 1
+            }
+          }
+        },
+        "required": true
+      },
+      {
+        "id": "S03",
+        "question": "How does mean response differ by arm and day?",
+        "kind": "group_summary",
+        "depends_on": [
+          "S02"
+        ],
+        "sql": "SELECT e.arm AS arm, m.day AS day, COUNT(*) AS n, AVG(m.response) AS mean FROM experiments e JOIN measurements m ON m.experiment_id=e.experiment_id WHERE m.quality_flag='valid' GROUP BY e.arm,m.day ORDER BY e.arm,m.day",
+        "group_by": [
+          "arm",
+          "day"
+        ],
+        "metrics": [
+          "n",
+          "mean"
+        ],
+        "evidence_columns": [
+          "arm",
+          "day",
+          "response"
+        ],
+        "evidence_rows": [
+          {
+            "arm": "Control",
+            "day": 0,
+            "response": 1.5
+          },
+          {
+            "arm": "Control",
+            "day": 1,
+            "response": 2.5
+          },
+          {
+            "arm": "Control",
+            "day": 0,
+            "response": 2.0
+          },
+          {
+            "arm": "Treated",
+            "day": 0,
+            "response": 3.0
+          },
+          {
+            "arm": "Treated",
+            "day": 1,
+            "response": 4.0
+          },
+          {
+            "arm": "Treated",
+            "day": 0,
+            "response": 3.5
+          },
+          {
+            "arm": "Treated",
+            "day": 1,
+            "response": 5.0
+          }
+        ],
+        "checks": {
+          "row_count": 4,
+          "column_names": [
+            "arm",
+            "day",
+            "n",
+            "mean"
+          ],
+          "unique_grain": [
+            "arm",
+            "day"
+          ],
+          "not_null": [
+            "arm",
+            "day",
+            "n",
+            "mean"
+          ],
+          "numeric_ranges": {
+            "day": {
+              "min": 0
+            },
+            "n": {
+              "min": 1
+            },
+            "mean": {
+              "min": 0,
+              "max": 6
+            }
+          }
+        },
+        "required": true
+      },
+      {
+        "id": "S04",
+        "question": "Is day associated with response in valid observations?",
+        "kind": "relationship",
+        "depends_on": [
+          "S03"
+        ],
+        "sql": "SELECT (SELECT AVG(CASE WHEN day=1 THEN response END)-AVG(CASE WHEN day=0 THEN response END) FROM measurements WHERE quality_flag='valid') AS mean_delta, (SELECT AVG(response) FROM measurements WHERE quality_flag='valid' AND day=1)*1.0/(SELECT AVG(response) FROM measurements WHERE quality_flag='valid' AND day=0) AS ratio",
+        "pair": [
+          "day",
+          "response"
+        ],
+        "evidence_pair": [
+          "day",
+          "response"
+        ],
+        "evidence_expectations": [
+          {
+            "row": 0,
+            "field": "mean_delta",
+            "value": 1.3333333333333333
+          },
+          {
+            "row": 0,
+            "field": "ratio",
+            "value": 1.5333333333333334
+          }
+        ],
+        "evidence_rows": [
+          {
+            "day": 0,
+            "response": 1.5
+          },
+          {
+            "day": 1,
+            "response": 2.5
+          },
+          {
+            "day": 0,
+            "response": 2.0
+          },
+          {
+            "day": 0,
+            "response": 3.0
+          },
+          {
+            "day": 1,
+            "response": 4.0
+          },
+          {
+            "day": 0,
+            "response": 3.5
+          },
+          {
+            "day": 1,
+            "response": 5.0
+          }
+        ],
+        "checks": {
+          "row_count": 1,
+          "not_null": [
+            "mean_delta",
+            "ratio"
+          ],
+          "numeric_ranges": {
+            "mean_delta": {
+              "min": 0,
+              "max": 5
+            },
+            "ratio": {
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        "required": true
+      }
+    ],
+    "ready_batches": [
+      [
+        "S01"
+      ],
+      [
+        "S02"
+      ],
+      [
+        "S03"
+      ],
+      [
+        "S04"
+      ]
+    ],
+    "notes": []
+  },
+  "stage_results": {
+    "S01": {
+      "status": "completed",
+      "row_count": 2,
+      "column_count": 2,
+      "columns": [
+        "table_name",
+        "row_count"
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "42067acd69f1328a16305e78094af4dde0442587ad41900fb7e054483e89971d",
+      "rows_sha256": "eeb9247e3cb6ad59b84179cf720b240ae4b5a227a6f38b7513dbf7c6d295ba7a",
+      "summary": {
+        "row_count": 2,
+        "columns": {
+          "table_name": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "experiments",
+                "count": 1
+              },
+              {
+                "value": "measurements",
+                "count": 1
+              }
+            ]
+          },
+          "row_count": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 2,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 4.0,
+            "max": 8.0,
+            "sd": 2.8284271247461903
+          }
+        }
+      },
+      "analysis": {
+        "row_count": 2,
+        "column_count": 2,
+        "columns": {
+          "table_name": {
+            "inferred_role": "categorical",
+            "declared": {},
+            "null_count": 0,
+            "blank_count": 0,
+            "distinct_count": 2,
+            "storage_types": {
+              "str": 2
+            }
+          },
+          "row_count": {
+            "inferred_role": "numeric",
+            "declared": {},
+            "null_count": 0,
+            "blank_count": 0,
+            "distinct_count": 2,
+            "storage_types": {
+              "int": 2
+            },
+            "min": 4.0,
+            "max": 8.0,
+            "mean": 6.0,
+            "median": 6.0
+          }
+        }
+      },
+      "verification": {
+        "status": "not_requested",
+        "note": "No raw row evidence was declared; SQL aggregates were not independently recomputed.",
+        "step_id": "S01"
+      },
+      "truncated": false,
+      "rows_artifact": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\example-output\\steps\\S01-rows.json"
+    },
+    "S02": {
+      "status": "completed",
+      "row_count": 2,
+      "column_count": 2,
+      "columns": [
+        "arm",
+        "n"
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "ac07d04d8b496a98d1ed22709237388935d7ae8bafefc9d555693215d254f1a1",
+      "rows_sha256": "ce5e782712857b9d09662499a45b5da455a6d751406736b7e603db3546abfe42",
+      "summary": {
+        "row_count": 2,
+        "columns": {
+          "arm": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "Control",
+                "count": 1
+              },
+              {
+                "value": "Treated",
+                "count": 1
+              }
+            ]
+          },
+          "n": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 2,
+            "mean": 3.5,
+            "median": 3.5,
+            "min": 3.0,
+            "max": 4.0,
+            "sd": 0.7071067811865476
+          }
+        }
+      },
+      "analysis": {
+        "group_by": [
+          "arm"
+        ],
+        "metrics": [
+          "n"
+        ],
+        "groups": [
+          {
+            "group": [
+              "Control"
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 3.0,
+                "sd": null,
+                "median": 3.0,
+                "min": 3.0,
+                "max": 3.0
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated"
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 4.0,
+                "sd": null,
+                "median": 4.0,
+                "min": 4.0,
+                "max": 4.0
+              }
+            }
+          }
+        ]
+      },
+      "verification": {
+        "raw_n": 7,
+        "groups": 2,
+        "checks": [
+          {
+            "result_row": 0,
+            "group": [
+              "Control"
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 3,
+            "actual": 3,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "group": [
+              "Control"
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Treated"
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 4,
+            "actual": 4,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Treated"
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S02"
+      },
+      "truncated": false,
+      "rows_artifact": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\example-output\\steps\\S02-rows.json"
+    },
+    "S03": {
+      "status": "completed",
+      "row_count": 4,
+      "column_count": 4,
+      "columns": [
+        "arm",
+        "day",
+        "n",
+        "mean"
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "5d2f32f1c96ba82df4b097d154f094b8c6b36a31506f31951aff6eb3c398c29a",
+      "rows_sha256": "00ba2e3f03aac4a2c0afecb18b4facb4c6bcaea9a69df88553df7a725546dc52",
+      "summary": {
+        "row_count": 4,
+        "columns": {
+          "arm": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "Control",
+                "count": 2
+              },
+              {
+                "value": "Treated",
+                "count": 2
+              }
+            ]
+          },
+          "day": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 4,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "sd": 0.5773502691896257
+          },
+          "n": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 4,
+            "mean": 1.75,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 2.0,
+            "sd": 0.5
+          },
+          "mean": {
+            "null_count": 0,
+            "distinct_count": 4,
+            "count": 4,
+            "mean": 3.0,
+            "median": 2.875,
+            "min": 1.75,
+            "max": 4.5,
+            "sd": 1.1726039399558574
+          }
+        }
+      },
+      "analysis": {
+        "group_by": [
+          "arm",
+          "day"
+        ],
+        "metrics": [
+          "n",
+          "mean"
+        ],
+        "groups": [
+          {
+            "group": [
+              "Control",
+              0
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 1.75,
+                "sd": null,
+                "median": 1.75,
+                "min": 1.75,
+                "max": 1.75
+              }
+            }
+          },
+          {
+            "group": [
+              "Control",
+              1
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 1.0,
+                "sd": null,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.5,
+                "sd": null,
+                "median": 2.5,
+                "min": 2.5,
+                "max": 2.5
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated",
+              0
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 3.25,
+                "sd": null,
+                "median": 3.25,
+                "min": 3.25,
+                "max": 3.25
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated",
+              1
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 4.5,
+                "sd": null,
+                "median": 4.5,
+                "min": 4.5,
+                "max": 4.5
+              }
+            }
+          }
+        ]
+      },
+      "verification": {
+        "raw_n": 7,
+        "groups": 4,
+        "checks": [
+          {
+            "result_row": 0,
+            "group": [
+              "Control",
+              0
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "group": [
+              "Control",
+              0
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Control",
+              1
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Control",
+              1
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 2,
+            "group": [
+              "Treated",
+              0
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 2,
+            "group": [
+              "Treated",
+              0
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 3,
+            "group": [
+              "Treated",
+              1
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 3,
+            "group": [
+              "Treated",
+              1
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S03"
+      },
+      "truncated": false,
+      "rows_artifact": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\example-output\\steps\\S03-rows.json"
+    },
+    "S04": {
+      "status": "completed",
+      "row_count": 1,
+      "column_count": 2,
+      "columns": [
+        "mean_delta",
+        "ratio"
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "e4e2069ab12a0892137006e0fb2a3c7a1243b4c81ee7934e67cfa5f8bbcca90f",
+      "rows_sha256": "25739b324c67c05125c3b6a78b45767c5b3d01058f261ec2de270b88415638b2",
+      "summary": {
+        "row_count": 1,
+        "columns": {
+          "mean_delta": {
+            "null_count": 0,
+            "distinct_count": 1,
+            "count": 1,
+            "mean": 1.3333333333333335,
+            "median": 1.3333333333333335,
+            "min": 1.3333333333333335,
+            "max": 1.3333333333333335,
+            "sd": null
+          },
+          "ratio": {
+            "null_count": 0,
+            "distinct_count": 1,
+            "count": 1,
+            "mean": 1.5333333333333334,
+            "median": 1.5333333333333334,
+            "min": 1.5333333333333334,
+            "max": 1.5333333333333334,
+            "sd": null
+          }
+        }
+      },
+      "analysis": {
+        "pair": [
+          "day",
+          "response"
+        ],
+        "n": 0,
+        "invalid_pairs": 1,
+        "pearson_r": null,
+        "spearman_rho": null,
+        "linear_slope": null,
+        "note": "Fewer than two complete numeric pairs; correlation is undetermined."
+      },
+      "verification": {
+        "raw_n": 7,
+        "checks": [
+          {
+            "result_row": 0,
+            "field": "mean_delta",
+            "expected": 1.3333333333333333,
+            "actual": 1.3333333333333335,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "field": "ratio",
+            "expected": 1.5333333333333334,
+            "actual": 1.5333333333333334,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S04"
+      },
+      "truncated": false,
+      "rows_artifact": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\example-output\\steps\\S04-rows.json"
+    }
+  },
+  "evidence_matrix": [
+    {
+      "step_id": "S01",
+      "question": "What tables, columns and relationships actually exist?",
+      "kind": "profile",
+      "status": "completed",
+      "depends_on": [],
+      "dependency_evidence": [],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "42067acd69f1328a16305e78094af4dde0442587ad41900fb7e054483e89971d",
+      "rows_sha256": "eeb9247e3cb6ad59b84179cf720b240ae4b5a227a6f38b7513dbf7c6d295ba7a",
+      "row_count": 2,
+      "summary": {
+        "row_count": 2,
+        "columns": {
+          "table_name": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "experiments",
+                "count": 1
+              },
+              {
+                "value": "measurements",
+                "count": 1
+              }
+            ]
+          },
+          "row_count": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 2,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 4.0,
+            "max": 8.0,
+            "sd": 2.8284271247461903
+          }
+        }
+      },
+      "analysis": {
+        "row_count": 2,
+        "column_count": 2,
+        "columns": {
+          "table_name": {
+            "inferred_role": "categorical",
+            "declared": {},
+            "null_count": 0,
+            "blank_count": 0,
+            "distinct_count": 2,
+            "storage_types": {
+              "str": 2
+            }
+          },
+          "row_count": {
+            "inferred_role": "numeric",
+            "declared": {},
+            "null_count": 0,
+            "blank_count": 0,
+            "distinct_count": 2,
+            "storage_types": {
+              "int": 2
+            },
+            "min": 4.0,
+            "max": 8.0,
+            "mean": 6.0,
+            "median": 6.0
+          }
+        }
+      },
+      "verification": {
+        "status": "not_requested",
+        "note": "No raw row evidence was declared; SQL aggregates were not independently recomputed.",
+        "step_id": "S01"
+      },
+      "claims_allowed": true
+    },
+    {
+      "step_id": "S02",
+      "question": "What is the valid observation count by experimental arm?",
+      "kind": "group_summary",
+      "status": "completed",
+      "depends_on": [
+        "S01"
+      ],
+      "dependency_evidence": [
+        {
+          "step_id": "S01",
+          "status": "completed",
+          "rows_sha256": "eeb9247e3cb6ad59b84179cf720b240ae4b5a227a6f38b7513dbf7c6d295ba7a"
+        }
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "ac07d04d8b496a98d1ed22709237388935d7ae8bafefc9d555693215d254f1a1",
+      "rows_sha256": "ce5e782712857b9d09662499a45b5da455a6d751406736b7e603db3546abfe42",
+      "row_count": 2,
+      "summary": {
+        "row_count": 2,
+        "columns": {
+          "arm": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "Control",
+                "count": 1
+              },
+              {
+                "value": "Treated",
+                "count": 1
+              }
+            ]
+          },
+          "n": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 2,
+            "mean": 3.5,
+            "median": 3.5,
+            "min": 3.0,
+            "max": 4.0,
+            "sd": 0.7071067811865476
+          }
+        }
+      },
+      "analysis": {
+        "group_by": [
+          "arm"
+        ],
+        "metrics": [
+          "n"
+        ],
+        "groups": [
+          {
+            "group": [
+              "Control"
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 3.0,
+                "sd": null,
+                "median": 3.0,
+                "min": 3.0,
+                "max": 3.0
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated"
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 4.0,
+                "sd": null,
+                "median": 4.0,
+                "min": 4.0,
+                "max": 4.0
+              }
+            }
+          }
+        ]
+      },
+      "verification": {
+        "raw_n": 7,
+        "groups": 2,
+        "checks": [
+          {
+            "result_row": 0,
+            "group": [
+              "Control"
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 3,
+            "actual": 3,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "group": [
+              "Control"
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Treated"
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 4,
+            "actual": 4,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Treated"
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S02"
+      },
+      "claims_allowed": true
+    },
+    {
+      "step_id": "S03",
+      "question": "How does mean response differ by arm and day?",
+      "kind": "group_summary",
+      "status": "completed",
+      "depends_on": [
+        "S02"
+      ],
+      "dependency_evidence": [
+        {
+          "step_id": "S02",
+          "status": "completed",
+          "rows_sha256": "ce5e782712857b9d09662499a45b5da455a6d751406736b7e603db3546abfe42"
+        }
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "5d2f32f1c96ba82df4b097d154f094b8c6b36a31506f31951aff6eb3c398c29a",
+      "rows_sha256": "00ba2e3f03aac4a2c0afecb18b4facb4c6bcaea9a69df88553df7a725546dc52",
+      "row_count": 4,
+      "summary": {
+        "row_count": 4,
+        "columns": {
+          "arm": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "top_values": [
+              {
+                "value": "Control",
+                "count": 2
+              },
+              {
+                "value": "Treated",
+                "count": 2
+              }
+            ]
+          },
+          "day": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 4,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "sd": 0.5773502691896257
+          },
+          "n": {
+            "null_count": 0,
+            "distinct_count": 2,
+            "count": 4,
+            "mean": 1.75,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 2.0,
+            "sd": 0.5
+          },
+          "mean": {
+            "null_count": 0,
+            "distinct_count": 4,
+            "count": 4,
+            "mean": 3.0,
+            "median": 2.875,
+            "min": 1.75,
+            "max": 4.5,
+            "sd": 1.1726039399558574
+          }
+        }
+      },
+      "analysis": {
+        "group_by": [
+          "arm",
+          "day"
+        ],
+        "metrics": [
+          "n",
+          "mean"
+        ],
+        "groups": [
+          {
+            "group": [
+              "Control",
+              0
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 1.75,
+                "sd": null,
+                "median": 1.75,
+                "min": 1.75,
+                "max": 1.75
+              }
+            }
+          },
+          {
+            "group": [
+              "Control",
+              1
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 1.0,
+                "sd": null,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.5,
+                "sd": null,
+                "median": 2.5,
+                "min": 2.5,
+                "max": 2.5
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated",
+              0
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 3.25,
+                "sd": null,
+                "median": 3.25,
+                "min": 3.25,
+                "max": 3.25
+              }
+            }
+          },
+          {
+            "group": [
+              "Treated",
+              1
+            ],
+            "n": 1,
+            "metrics": {
+              "n": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 2.0,
+                "sd": null,
+                "median": 2.0,
+                "min": 2.0,
+                "max": 2.0
+              },
+              "mean": {
+                "count": 1,
+                "invalid_count": 0,
+                "mean": 4.5,
+                "sd": null,
+                "median": 4.5,
+                "min": 4.5,
+                "max": 4.5
+              }
+            }
+          }
+        ]
+      },
+      "verification": {
+        "raw_n": 7,
+        "groups": 4,
+        "checks": [
+          {
+            "result_row": 0,
+            "group": [
+              "Control",
+              0
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "group": [
+              "Control",
+              0
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Control",
+              1
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "result_row": 1,
+            "group": [
+              "Control",
+              1
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 2,
+            "group": [
+              "Treated",
+              0
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 2,
+            "group": [
+              "Treated",
+              0
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "result_row": 3,
+            "group": [
+              "Treated",
+              1
+            ],
+            "metric": "n",
+            "field": "n",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "result_row": 3,
+            "group": [
+              "Treated",
+              1
+            ],
+            "metric": "n",
+            "field": "mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S03"
+      },
+      "claims_allowed": true
+    },
+    {
+      "step_id": "S04",
+      "question": "Is day associated with response in valid observations?",
+      "kind": "relationship",
+      "status": "completed",
+      "depends_on": [
+        "S03"
+      ],
+      "dependency_evidence": [
+        {
+          "step_id": "S03",
+          "status": "completed",
+          "rows_sha256": "00ba2e3f03aac4a2c0afecb18b4facb4c6bcaea9a69df88553df7a725546dc52"
+        }
+      ],
+      "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+      "query_sha256": "e4e2069ab12a0892137006e0fb2a3c7a1243b4c81ee7934e67cfa5f8bbcca90f",
+      "rows_sha256": "25739b324c67c05125c3b6a78b45767c5b3d01058f261ec2de270b88415638b2",
+      "row_count": 1,
+      "summary": {
+        "row_count": 1,
+        "columns": {
+          "mean_delta": {
+            "null_count": 0,
+            "distinct_count": 1,
+            "count": 1,
+            "mean": 1.3333333333333335,
+            "median": 1.3333333333333335,
+            "min": 1.3333333333333335,
+            "max": 1.3333333333333335,
+            "sd": null
+          },
+          "ratio": {
+            "null_count": 0,
+            "distinct_count": 1,
+            "count": 1,
+            "mean": 1.5333333333333334,
+            "median": 1.5333333333333334,
+            "min": 1.5333333333333334,
+            "max": 1.5333333333333334,
+            "sd": null
+          }
+        }
+      },
+      "analysis": {
+        "pair": [
+          "day",
+          "response"
+        ],
+        "n": 0,
+        "invalid_pairs": 1,
+        "pearson_r": null,
+        "spearman_rho": null,
+        "linear_slope": null,
+        "note": "Fewer than two complete numeric pairs; correlation is undetermined."
+      },
+      "verification": {
+        "raw_n": 7,
+        "checks": [
+          {
+            "result_row": 0,
+            "field": "mean_delta",
+            "expected": 1.3333333333333333,
+            "actual": 1.3333333333333335,
+            "passed": true
+          },
+          {
+            "result_row": 0,
+            "field": "ratio",
+            "expected": 1.5333333333333334,
+            "actual": 1.5333333333333334,
+            "passed": true
+          }
+        ],
+        "status": "passed",
+        "method": "python_standard_library_from_declared_raw_evidence_rows",
+        "independent_of_sql_aggregation": true,
+        "step_id": "S04"
+      },
+      "claims_allowed": true
+    }
+  ],
+  "stage_logs": [
+    {
+      "step_id": "S01",
+      "kind": "profile",
+      "depends_on": [],
+      "sql": "SELECT 'experiments' AS table_name, COUNT(*) AS row_count FROM experiments UNION ALL SELECT 'measurements', COUNT(*) FROM measurements",
+      "parameters": [],
+      "status": "completed",
+      "query_plan": [
+        {
+          "id": 1,
+          "parent": 0,
+          "notused": 0,
+          "detail": "COMPOUND QUERY"
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "notused": 0,
+          "detail": "LEFT-MOST SUBQUERY"
+        },
+        {
+          "id": 5,
+          "parent": 2,
+          "notused": 216,
+          "detail": "SCAN experiments"
+        },
+        {
+          "id": 13,
+          "parent": 1,
+          "notused": 0,
+          "detail": "UNION ALL"
+        },
+        {
+          "id": 16,
+          "parent": 13,
+          "notused": 216,
+          "detail": "SCAN measurements"
+        }
+      ],
+      "row_count": 2,
+      "column_count": 2,
+      "column_names": [
+        "table_name",
+        "row_count"
+      ],
+      "truncated": false,
+      "referenced_columns": [],
+      "rows_sha256": "eeb9247e3cb6ad59b84179cf720b240ae4b5a227a6f38b7513dbf7c6d295ba7a",
+      "query_sha256": "42067acd69f1328a16305e78094af4dde0442587ad41900fb7e054483e89971d"
+    },
+    {
+      "step_id": "S02",
+      "kind": "group_summary",
+      "depends_on": [
+        "S01"
+      ],
+      "sql": "SELECT e.arm AS arm, COUNT(*) AS n FROM experiments e JOIN measurements m ON m.experiment_id=e.experiment_id WHERE m.quality_flag='valid' GROUP BY e.arm ORDER BY e.arm",
+      "parameters": [],
+      "status": "completed",
+      "query_plan": [
+        {
+          "id": 8,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN m"
+        },
+        {
+          "id": 12,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 15,
+          "parent": 0,
+          "notused": 0,
+          "detail": "USE TEMP B-TREE FOR GROUP BY"
+        }
+      ],
+      "row_count": 2,
+      "column_count": 2,
+      "column_names": [
+        "arm",
+        "n"
+      ],
+      "truncated": false,
+      "referenced_columns": [],
+      "rows_sha256": "ce5e782712857b9d09662499a45b5da455a6d751406736b7e603db3546abfe42",
+      "query_sha256": "ac07d04d8b496a98d1ed22709237388935d7ae8bafefc9d555693215d254f1a1"
+    },
+    {
+      "step_id": "S03",
+      "kind": "group_summary",
+      "depends_on": [
+        "S02"
+      ],
+      "sql": "SELECT e.arm AS arm, m.day AS day, COUNT(*) AS n, AVG(m.response) AS mean FROM experiments e JOIN measurements m ON m.experiment_id=e.experiment_id WHERE m.quality_flag='valid' GROUP BY e.arm,m.day ORDER BY e.arm,m.day",
+      "parameters": [],
+      "status": "completed",
+      "query_plan": [
+        {
+          "id": 8,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN m"
+        },
+        {
+          "id": 12,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 15,
+          "parent": 0,
+          "notused": 0,
+          "detail": "USE TEMP B-TREE FOR GROUP BY"
+        }
+      ],
+      "row_count": 4,
+      "column_count": 4,
+      "column_names": [
+        "arm",
+        "day",
+        "n",
+        "mean"
+      ],
+      "truncated": false,
+      "referenced_columns": [],
+      "rows_sha256": "00ba2e3f03aac4a2c0afecb18b4facb4c6bcaea9a69df88553df7a725546dc52",
+      "query_sha256": "5d2f32f1c96ba82df4b097d154f094b8c6b36a31506f31951aff6eb3c398c29a"
+    },
+    {
+      "step_id": "S04",
+      "kind": "relationship",
+      "depends_on": [
+        "S03"
+      ],
+      "sql": "SELECT (SELECT AVG(CASE WHEN day=1 THEN response END)-AVG(CASE WHEN day=0 THEN response END) FROM measurements WHERE quality_flag='valid') AS mean_delta, (SELECT AVG(response) FROM measurements WHERE quality_flag='valid' AND day=1)*1.0/(SELECT AVG(response) FROM measurements WHERE quality_flag='valid' AND day=0) AS ratio",
+      "parameters": [],
+      "status": "completed",
+      "query_plan": [
+        {
+          "id": 1,
+          "parent": 0,
+          "notused": 0,
+          "detail": "SCAN CONSTANT ROW"
+        },
+        {
+          "id": 4,
+          "parent": 0,
+          "notused": 0,
+          "detail": "SCALAR SUBQUERY 1"
+        },
+        {
+          "id": 9,
+          "parent": 4,
+          "notused": 216,
+          "detail": "SCAN measurements"
+        },
+        {
+          "id": 36,
+          "parent": 0,
+          "notused": 0,
+          "detail": "SCALAR SUBQUERY 2"
+        },
+        {
+          "id": 41,
+          "parent": 36,
+          "notused": 216,
+          "detail": "SCAN measurements"
+        },
+        {
+          "id": 58,
+          "parent": 0,
+          "notused": 0,
+          "detail": "SCALAR SUBQUERY 3"
+        },
+        {
+          "id": 63,
+          "parent": 58,
+          "notused": 216,
+          "detail": "SCAN measurements"
+        }
+      ],
+      "row_count": 1,
+      "column_count": 2,
+      "column_names": [
+        "mean_delta",
+        "ratio"
+      ],
+      "truncated": false,
+      "referenced_columns": [],
+      "rows_sha256": "25739b324c67c05125c3b6a78b45767c5b3d01058f261ec2de270b88415638b2",
+      "query_sha256": "e4e2069ab12a0892137006e0fb2a3c7a1243b4c81ee7934e67cfa5f8bbcca90f"
+    }
+  ],
+  "findings": [],
+  "severity_counts": {},
+  "execution": {
+    "status": "completed",
+    "result_verified": false,
+    "read_only": true,
+    "source_sha256_before": "67a88ed4d61258470358dccaa0e9c0ee25486da5a6d41595ddc59f869b130e5d",
+    "source_sha256_after": "67a88ed4d61258470358dccaa0e9c0ee25486da5a6d41595ddc59f869b130e5d",
+    "snapshot_stable": true,
+    "stage_count": 4,
+    "completed_stage_count": 4,
+    "max_rows_per_step": 1000,
+    "timeout_seconds_per_step": 10.0,
+    "elapsed_seconds": 0.047614
+  },
+  "synthesis": {
+    "deliverable_status": "clean",
+    "usable": true,
+    "completed_steps": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "skipped_or_failed_steps": [],
+    "verified_steps": [
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "unverified_steps": [
+      "S01"
+    ],
+    "high_severity_findings": [],
+    "scientific_claims": "Only claims explicitly supported by completed, non-truncated steps and declared verification are usable.",
+    "causal_claim": "Not inferred from observational queries or correlations."
+  },
+  "limits": [
+    "S01: independent recomputation was not requested; SQL-derived analysis is not independently verified.",
+    "S02: recomputation validates declared metrics only; it does not prove causal or global scientific claims.",
+    "S03: recomputation validates declared metrics only; it does not prove causal or global scientific claims.",
+    "S04: recomputation validates declared metrics only; it does not prove causal or global scientific claims."
+  ],
+  "provenance": {
+    "engine": "multistep-data-analysis/v2",
+    "python": "3.14.2",
+    "sqlite_runtime": "3.50.4",
+    "source": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\experiment.sqlite",
+    "task_file": null,
+    "case_file": "p3work\\stage\\p77-multistep-data-analysis-v2\\examples\\runtime-input\\case.json"
+  },
+  "output_contract": [
+    "status",
+    "case_id",
+    "input_discovery",
+    "analysis_plan",
+    "evidence_matrix",
+    "synthesis",
+    "limits",
+    "example_note"
+  ],
+  "example_note": "Synthetic demonstration only; not an official case answer."
+}

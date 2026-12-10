@@ -1,0 +1,10 @@
+[
+  {
+    "table_name": "experiments",
+    "row_count": 4
+  },
+  {
+    "table_name": "measurements",
+    "row_count": 8
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "step_id": "S01",
+    "table_name": "experiments",
+    "row_count": 4
+  },
+  {
+    "step_id": "S01",
+    "table_name": "measurements",
+    "row_count": 8
+  },
+  {
+    "step_id": "S02",
+    "arm": "Control",
+    "n": 3
+  },
+  {
+    "step_id": "S02",
+    "arm": "Treated",
+    "n": 4
+  },
+  {
+    "step_id": "S03",
+    "arm": "Control",
+    "day": 0,
+    "n": 2,
+    "mean": 1.75
+  },
+  {
+    "step_id": "S03",
+    "arm": "Control",
+    "day": 1,
+    "n": 1,
+    "mean": 2.5
+  },
+  {
+    "step_id": "S03",
+    "arm": "Treated",
+    "day": 0,
+    "n": 2,
+    "mean": 3.25
+  },
+  {
+    "step_id": "S03",
+    "arm": "Treated",
+    "day": 1,
+    "n": 2,
+    "mean": 4.5
+  },
+  {
+    "step_id": "S04",
+    "mean_delta": 1.3333333333333335,
+    "ratio": 1.5333333333333334
+  }
+]

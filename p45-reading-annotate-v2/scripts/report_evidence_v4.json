@@ -1,0 +1,54 @@
+{
+  "schema_version": "annotation-evidence-v4/v1",
+  "scenarios": [
+    {
+      "scenario": "claim_evidence_verified_or_explicitly_unresolved",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "exact_source_file_hash_preserved",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "evidence_offsets_and_ambiguous_refused",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "invalid_coordinate_types_refused",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "reload_changed_document_protected",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "command_failures_reach_result_and_clear_on_success",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "claim_evidence_retrieval_gate",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "result_refusal_preserves_valid_case_contract",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "scenario": "csv_and_index_claim_evidence",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "totals": {
+    "passed": 9,
+    "of": 9
+  }
+}
