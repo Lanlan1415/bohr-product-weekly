@@ -1,0 +1,23 @@
+{
+  "required": [
+    "case_id",
+    "paper_id",
+    "material_version",
+    "answers",
+    "coverage",
+    "quote_audit",
+    "status",
+    "status_reason",
+    "sources",
+    "uncertainty",
+    "change_records"
+  ],
+  "lists": [
+    "answers",
+    "sources",
+    "uncertainty",
+    "change_records",
+    "limits"
+  ],
+  "notes": "answers[i] = {question_id, answer, conditions[], status: answered|partial|insufficient_evidence|input_error, claims[], unanswered_parts[]}; claims[j] = {claim_id, text, kind: reported|inferred, evidence[{paragraph_id, quote}]}; coverage = {read[], unread[{section, reason}], note}"
+}

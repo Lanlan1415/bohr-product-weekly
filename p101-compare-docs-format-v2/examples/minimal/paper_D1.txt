@@ -1,0 +1,9 @@
+Photocatalytic degradation of methylene blue under visible light: batch experiments.
+
+Paragraph 1. We prepared 50 mL of 10 mg/L methylene blue solution with 0.5 g/L of TiO2 catalyst at pH 6.
+
+Paragraph 2. After 120 minutes of visible-light irradiation the removal efficiency reached 92%.
+
+Paragraph 3. The kinetics followed a pseudo-first-order model in our setup.
+
+Paragraph 4. Alkaline conditions above pH 8 were not tested in this study.

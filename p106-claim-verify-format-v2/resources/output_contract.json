@@ -1,0 +1,11 @@
+{
+  "required": [
+    "case_id", "claims", "evidence_ledger", "verdict_audit", "limitations",
+    "status", "status_reason", "sources", "uncertainty", "change_records"
+  ],
+  "lists": [
+    "claims", "evidence_ledger", "limitations", "sources", "uncertainty",
+    "change_records"
+  ],
+  "notes": "claims[i].subclaims[j] = {sub_id, kind: fact|comparison|causal|scope, statement, verdict: supported|partially_supported|contradicted|insufficient_evidence, quote<=80ch verbatim, source_id, search_note, conflicts[{source_id, quote}]}; every quote must verify verbatim in its cited source; stance words (negation/partial) in the quoted sentence govern the verdict; conflicting sources need both quotes and a qualified verdict"
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE ONLY — 公式节点 MathML 子集（模拟 C01/C03 的 artifacts/source-formulas.xml，含来源 ID；不是线性化答案或推导） -->
+<formulas article="toy-cart-paper">
+  <formula id="EQ-3" from="p3-2">
+    <mathml><apply><times/><cn>0.5</cn><ci>m</ci><apply><power/><ci>v</ci><cn>2</cn></apply></apply></mathml>
+  </formula>
+  <formula id="EQ-4" from="p3-3">
+    <mathml><apply><equals/><ci>E</ci><cn>9</cn></apply></mathml>
+  </formula>
+</formulas>

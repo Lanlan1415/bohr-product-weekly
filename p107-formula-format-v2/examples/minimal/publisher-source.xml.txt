@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE ONLY — 玩具出版商 XML 原样副本（模拟 C01/C03 的 artifacts/publisher-source.xml） -->
+<article id="toy-cart-paper">
+  <section id="s3-kinetic-model" title="Kinetic model">
+    <p id="p3-1">The reference run uses a cart of mass 2 kg released with a speed of 3 m/s at the top of the test ramp.</p>
+    <p id="p3-2">The kinetic energy of the cart in joules is written E_k = one half m v squared, where m is the cart mass in kilograms and v its speed in metres per second.</p>
+    <p id="p3-3">For the reference run the kinetic energy is 9 J, matching the bench measurement.</p>
+    <p id="p3-4">Formula (5) is cut off in this snapshot and cannot be recovered from the provided artifacts.</p>
+  </section>
+</article>

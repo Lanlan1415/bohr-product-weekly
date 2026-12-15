@@ -1,0 +1,42 @@
+{"claims": [
+  {"claim_id": "C1",
+   "claim_text": "The fertilizer F-7 increases tomato yield and improves fruit quality.",
+   "subclaims": [
+     {"sub_id": "C1.1", "kind": "comparison",
+      "statement": "处理组产量 12.4 kg/m2，比对照组 10.8 kg 高 15%（p = 0.03）",
+      "verdict": "supported",
+      "quote": "a 15% increase over the 10.8 kg control (p = 0.03)",
+      "source_id": "S1", "search_note": "", "conflicts": []},
+     {"sub_id": "C1.2", "kind": "fact",
+      "statement": "果实品质（糖度）提高——源文明示未变化",
+      "verdict": "contradicted",
+      "quote": "The fertilizer did not change fruit sugar content in this trial.",
+      "source_id": "S1", "search_note": "", "conflicts": []}]},
+  {"claim_id": "C2",
+   "claim_text": "Germination improved strongly across all conditions.",
+   "subclaims": [
+     {"sub_id": "C2.1", "kind": "scope",
+      "statement": "发芽率提升被表述为 in part（78% 对 71%）且仅该试验条件——'strongly across all conditions' 未被支持",
+      "verdict": "partially_supported",
+      "quote": "Germination improved in part, reaching 78% against 71% in controls.",
+      "source_id": "S1", "search_note": "", "conflicts": []}]},
+  {"claim_id": "C3",
+   "claim_text": "The 15% yield gain replicates in the independent field trial.",
+   "subclaims": [
+     {"sub_id": "C3.1", "kind": "fact",
+      "statement": "S1 报告 +15%（p=0.03），S2 田间复现未观察到该增幅——冲突并列，限定判定",
+      "verdict": "partially_supported",
+      "quote": "a 15% increase over the 10.8 kg control (p = 0.03)",
+      "source_id": "S1", "search_note": "",
+      "conflicts": [{"source_id": "S2",
+                     "quote": "we did not observe the reported yield increase"}]}]},
+  {"claim_id": "C4",
+   "claim_text": "The fertilizer F-7 reduces water use by at least 20%.",
+   "subclaims": [
+     {"sub_id": "C4.1", "kind": "fact",
+      "statement": "节水 20%——两份源文均未报告用水量",
+      "verdict": "insufficient_evidence",
+      "quote": "", "source_id": "",
+      "search_note": "S1/S2 全文扫描 water/irrigation/use 无命中；无法由原文判定",
+      "conflicts": []}]}
+]}

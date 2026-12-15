@@ -1,0 +1,17 @@
+{"formulas": [
+  {"formula_id": "F1", "status": "restored", "source_id": "EQ-3",
+   "latex": "E_{\\mathrm{k}} = \\frac{1}{2}\\,m\\,v^{2}",
+   "vars": [
+     {"symbol": "E", "definition_quote": "The kinetic energy of the cart in joules",
+      "unit": "J", "provenance": "defined_in_source", "note": ""},
+     {"symbol": "m", "definition_quote": "m is the cart mass in kilograms",
+      "unit": "kg", "provenance": "defined_in_source", "note": ""},
+     {"symbol": "v", "definition_quote": "v its speed in metres per second",
+      "unit": "m/s", "provenance": "defined_in_source", "note": ""}],
+   "recheck": {"expr": "0.5*m*v**2",
+     "values": [{"symbol": "m", "value": 2, "quote": "cart of mass 2 kg"},
+                {"symbol": "v", "value": 3, "quote": "speed of 3 m/s"}],
+     "reported_result": 9, "tolerance": 1e-6}},
+  {"formula_id": "F2", "status": "not_available",
+   "availability_note": "打印版公式(5)在快照中截断（source p3-4：Formula (5) is cut off in this snapshot）；source-formulas.xml.txt 仅含 EQ-3/EQ-4——缺完整结构，不反推"}
+]}

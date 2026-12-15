@@ -1,0 +1,11 @@
+{
+  "workorder_id": "EXAMPLE-ONLY-r03-minimal",
+  "research_question": "Does TiO2 catalyst dosage change methylene blue removal efficiency under visible light?",
+  "documents": [
+    {"doc_id": "D1", "title": "batch experiments", "source_file": "paper_D1.txt"},
+    {"doc_id": "D2", "title": "dose variation", "source_file": "paper_D2.txt"}
+  ],
+  "required_fields": ["pollutant_concentration", "catalyst_dosage", "removal_efficiency", "kinetics_model", "alkaline_test", "recovery_cost"],
+  "comparability_axes": ["task", "metric", "units", "material", "pollutant", "budget"],
+  "output_contract": {"fields": ["documents", "field_defs", "cells", "conflicts", "matrix_audit", "evidence_ledger"]}
+}

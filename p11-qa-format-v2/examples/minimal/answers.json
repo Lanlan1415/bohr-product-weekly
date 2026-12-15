@@ -1,0 +1,44 @@
+{
+  "answers": [
+    {
+      "question_id": "Q1",
+      "answer": "实验在 PU Bearing 数据集上进行：20 次运行、相同种子，使用官方 train/test 划分且不做额外增强。",
+      "conditions": ["相同种子", "官方 train/test 划分", "无额外增强"],
+      "status": "answered",
+      "claims": [
+        {"claim_id": "Q1-C1", "text": "数据集为 PU Bearing，20 次运行、相同种子。", "kind": "reported",
+         "evidence": [{"paragraph_id": "P2", "quote": "We evaluate RecogNet on the PU Bearing dataset with 20 runs under identical seeds"}]}
+      ],
+      "unanswered_parts": []
+    },
+    {
+      "question_id": "Q2",
+      "answer": "相对最强基线 F1 从 0.842 提升到 0.907（+6.5 分），条件是相同的 train/test 划分、PU Bearing 测试集。",
+      "conditions": ["相同划分", "PU Bearing 测试集"],
+      "status": "answered",
+      "claims": [
+        {"claim_id": "Q2-C1", "text": "F1 0.842→0.907，+6.5 分。", "kind": "reported",
+         "evidence": [{"paragraph_id": "P4", "quote": "improves F1 from 0.842 to 0.907 over the strongest baseline under the same splits"}]},
+        {"claim_id": "Q2-C2", "text": "提升来自分组膨胀块在不加参数的前提下扩大感受野（推断：机制与结果段联合）。", "kind": "inferred",
+         "evidence": [{"paragraph_id": "P3", "quote": "The grouped dilated blocks widen the receptive field without adding parameters"}]}
+      ],
+      "unanswered_parts": []
+    },
+    {
+      "question_id": "Q3",
+      "answer": "作者明确未报告推理延迟、内存占用与能耗，称计时类断言留待后续工作。",
+      "conditions": [],
+      "status": "answered",
+      "claims": [
+        {"claim_id": "Q3-C1", "text": "未报告 latency/memory/energy cost。", "kind": "reported",
+         "evidence": [{"paragraph_id": "P5", "quote": "We do not report inference latency, memory use, or energy cost in this study"}]}
+      ],
+      "unanswered_parts": []
+    }
+  ],
+  "coverage": {
+    "read": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "unread": [],
+    "note": "六段全部读完；P6 仅用于完整性确认，未产生引用论断。"
+  }
+}

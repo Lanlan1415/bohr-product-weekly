@@ -1,0 +1,5 @@
+We recruited 120 participants aged 18-65 from two clinics in 2023.
+
+The proposed scheduler may reduce median waiting time by 12% compared with the FIFO baseline (p = 0.04).
+
+We did not measure energy consumption, and no cost analysis was performed.

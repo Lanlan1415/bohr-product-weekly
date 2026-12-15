@@ -1,0 +1,8 @@
+{
+  "case_id": "EXAMPLE-ONLY-r06-minimal",
+  "materials": {
+    "claims_to_verify": "claims-to-verify.json",
+    "sources": ["source_A.txt", "source_B.txt"]
+  },
+  "output_contract": {"fields": ["claims", "evidence_ledger", "verdict_audit"]}
+}

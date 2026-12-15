@@ -1,0 +1,12 @@
+{
+  "required": [
+    "case_id", "documents", "field_defs", "cells", "conflicts",
+    "evidence_ledger", "matrix_audit", "limitations", "status",
+    "status_reason", "sources", "uncertainty", "change_records"
+  ],
+  "lists": [
+    "documents", "field_defs", "cells", "conflicts", "limitations",
+    "sources", "uncertainty", "change_records", "evidence_ledger"
+  ],
+  "notes": "cells[i] = {cell_id, doc_id, field_id, status: reported|not_reported, value, value_quote<=80ch, paragraph_id, unit, metric, dataset_ref, conditions[{text,quote}], comparable, comparability_note, search_note}; conflicts[i] = {conflict_id, field_id, cell_ids, doc_ids, direction: consistent|partial|conflict, attribution: sample|method|condition|metric|dataset|unknown, attribution_quotes[{doc_id,quote}], explanation}; every quote must verify verbatim in its doc's source; numeric cells require unit; same field with divergent values requires a conflict entry with attribution"
+}

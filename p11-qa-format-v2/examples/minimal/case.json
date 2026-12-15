@@ -1,0 +1,23 @@
+{
+  "case_id": "EXAMPLE-ONLY-r02-minimal",
+  "paper_id": "demo-paper-01",
+  "material_version": "v1",
+  "questions": [
+    {"question_id": "Q1", "question": "实验在什么数据上进行？规模如何？"},
+    {"question_id": "Q2", "question": "相对最强基线的提升是多少？在什么条件下成立？"},
+    {"question_id": "Q3", "question": "作者没有报告哪些成本信息？"}
+  ],
+  "materials": {
+    "paragraphs": [
+      {"id": "P1", "text": "RecogNet is a lightweight detector for industrial surface defects that couples a stride-two stem with grouped dilated blocks."},
+      {"id": "P2", "text": "We evaluate RecogNet on the PU Bearing dataset with 20 runs under identical seeds; each run uses the official train and test split without extra augmentation."},
+      {"id": "P3", "text": "The grouped dilated blocks widen the receptive field without adding parameters, and the stem halves the input resolution before the first block."},
+      {"id": "P4", "text": "RecogNet improves F1 from 0.842 to 0.907 over the strongest baseline under the same splits, a gain of 6.5 points on the PU Bearing test set."},
+      {"id": "P5", "text": "We do not report inference latency, memory use, or energy cost in this study, and all timing claims are left to future work."},
+      {"id": "P6", "text": "Future work will port the stem to embedded controllers and study quantisation-aware training for the grouped blocks."}
+    ]
+  },
+  "output_contract": {
+    "fields": ["answers", "coverage", "quote_audit"]
+  }
+}

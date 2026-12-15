@@ -1,0 +1,8 @@
+{
+  "case_id": "EXAMPLE-ONLY-r07-minimal",
+  "materials": {
+    "paper": "publisher-source.xml.txt",
+    "artifacts": ["publisher-source.xml.txt", "source-formulas.xml.txt"]
+  },
+  "output_contract": {"fields": ["formulas", "evidence_ledger", "formula_audit"]}
+}
