@@ -1,0 +1,982 @@
+{
+  "schema_version": "longdoc-bench/v1",
+  "scenarios": [
+    {
+      "scenario": "clean",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "no_chapters",
+      "expected": [
+        "long.no_chapters"
+      ],
+      "fired": [
+        "long.no_chapters"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "outline_unwritten",
+      "expected": [
+        "long.outline_item_unwritten"
+      ],
+      "fired": [
+        "long.outline_item_unwritten",
+        "long.section_unwritten",
+        "long.toc_entry_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "chapter_not_in_outline",
+      "expected": [
+        "long.chapter_not_in_outline"
+      ],
+      "fired": [
+        "long.chapter_not_in_outline",
+        "long.outline_item_unwritten",
+        "long.section_unwritten"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "argument_element_missing",
+      "expected": [
+        "long.argument_element_missing"
+      ],
+      "fired": [
+        "long.argument_element_missing",
+        "long.toc_entry_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "reference_section_missing",
+      "expected": [
+        "long.reference_section_missing"
+      ],
+      "fired": [
+        "long.reference_section_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "figure_list_missing",
+      "expected": [
+        "long.figure_list_missing"
+      ],
+      "fired": [
+        "long.figure_list_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "appendix_missing",
+      "expected": [
+        "long.appendix_missing"
+      ],
+      "fired": [
+        "long.appendix_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "terminology_missing",
+      "expected": [
+        "long.terminology_missing"
+      ],
+      "fired": [
+        "long.terminology_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "symbol_table_missing",
+      "expected": [
+        "long.symbol_table_missing"
+      ],
+      "fired": [
+        "long.symbol_table_missing",
+        "long.symbol_undefined"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "duplicate_definition",
+      "expected": [
+        "long.duplicate_definition"
+      ],
+      "fired": [
+        "long.definition_unused",
+        "long.duplicate_definition"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "term_variant_declared",
+      "expected": [
+        "long.term_variant_declared"
+      ],
+      "fired": [
+        "long.term_variant_declared",
+        "long.term_variant_used"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "claim_no_citation",
+      "expected": [
+        "long.claim_no_citation"
+      ],
+      "fired": [
+        "long.claim_no_citation"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "citation_unknown",
+      "expected": [
+        "long.citation_unknown"
+      ],
+      "fired": [
+        "long.citation_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "citation_conclusion_mismatch",
+      "expected": [
+        "long.citation_conclusion_mismatch"
+      ],
+      "fired": [
+        "long.citation_conclusion_mismatch"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "conclusion_contradiction",
+      "expected": [
+        "long.conclusion_contradiction"
+      ],
+      "fired": [
+        "long.conclusion_contradiction"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "numbering_gap",
+      "expected": [
+        "long.numbering_gap"
+      ],
+      "fired": [
+        "long.abstract_link_unknown",
+        "long.conclusion_link_unknown",
+        "long.definition_unused",
+        "long.numbering_gap",
+        "long.outline_item_unwritten",
+        "long.section_unwritten",
+        "long.toc_entry_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "dangling_crossref",
+      "expected": [
+        "long.dangling_crossref"
+      ],
+      "fired": [
+        "long.dangling_crossref"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "figure_numbering_gap",
+      "expected": [
+        "long.figure_numbering_gap"
+      ],
+      "fired": [
+        "long.figure_numbering_gap"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "figure_ref_unknown",
+      "expected": [
+        "long.figure_ref_unknown"
+      ],
+      "fired": [
+        "long.figure_ref_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "toc_incomplete",
+      "expected": [
+        "long.toc_incomplete"
+      ],
+      "fired": [
+        "long.section_toc_missing",
+        "long.toc_incomplete"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "no_chapter_changelog",
+      "expected": [
+        "long.no_chapter_changelog"
+      ],
+      "fired": [
+        "long.no_chapter_changelog"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "change_no_reason",
+      "expected": [
+        "long.change_no_reason"
+      ],
+      "fired": [
+        "long.abstract_link_unknown",
+        "long.change_no_reason",
+        "long.conclusion_link_unknown",
+        "long.definition_unused",
+        "long.outline_item_unwritten",
+        "long.section_unwritten",
+        "long.toc_entry_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "change_impact_untraced",
+      "expected": [
+        "long.change_impact_untraced"
+      ],
+      "fired": [
+        "long.abstract_link_unknown",
+        "long.change_impact_untraced",
+        "long.conclusion_link_unknown",
+        "long.definition_unused",
+        "long.duplicate_definition",
+        "long.outline_item_unwritten",
+        "long.section_unwritten",
+        "long.toc_entry_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "word_budget_off",
+      "expected": [
+        "long.word_budget_off"
+      ],
+      "fired": [
+        "long.word_budget_off"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_change_ok",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "fp_word_budget_ok",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "reference_metadata_incomplete",
+      "expected": [
+        "long.reference_metadata_incomplete"
+      ],
+      "fired": [
+        "long.reference_metadata_incomplete"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_reference_complete",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "conclusion_without_direction",
+      "expected": [
+        "long.conclusion_without_direction"
+      ],
+      "fired": [
+        "long.conclusion_without_direction"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_conclusion_with_direction",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "term_variant_used",
+      "expected": [
+        "long.term_variant_used",
+        "long.term_variant_declared"
+      ],
+      "fired": [
+        "long.term_variant_declared",
+        "long.term_variant_used"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_term_variant_unused",
+      "expected": [
+        "long.term_variant_declared"
+      ],
+      "fired": [
+        "long.term_variant_declared"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "table_numbering_gap",
+      "expected": [
+        "long.table_numbering_gap"
+      ],
+      "fired": [
+        "long.table_numbering_gap"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "table_ref_unknown",
+      "expected": [
+        "long.table_ref_unknown"
+      ],
+      "fired": [
+        "long.table_ref_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "fp_table_ok",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "toc_entry_unknown",
+      "expected": [
+        "long.toc_entry_unknown",
+        "long.toc_incomplete"
+      ],
+      "fired": [
+        "long.section_toc_missing",
+        "long.toc_entry_unknown",
+        "long.toc_incomplete"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_toc_exact",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "evidence_plan_missing",
+      "expected": [
+        "long.evidence_plan_missing"
+      ],
+      "fired": [
+        "long.evidence_plan_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "fp_track_complete",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "toc_missing",
+      "expected": [
+        "long.toc_missing"
+      ],
+      "fired": [
+        "long.toc_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "sections_missing",
+      "expected": [
+        "long.sections_missing"
+      ],
+      "fired": [
+        "long.section_unwritten",
+        "long.sections_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "section_unwritten",
+      "expected": [
+        "long.section_unwritten"
+      ],
+      "fired": [
+        "long.section_unwritten"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "section_not_in_outline",
+      "expected": [
+        "long.section_not_in_outline"
+      ],
+      "fired": [
+        "long.section_not_in_outline"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "section_number_duplicate",
+      "expected": [
+        "long.section_number_duplicate"
+      ],
+      "fired": [
+        "long.duplicate_paragraph",
+        "long.section_not_in_outline",
+        "long.section_number_duplicate",
+        "long.section_toc_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "section_parent_unknown",
+      "expected": [
+        "long.section_parent_unknown"
+      ],
+      "fired": [
+        "long.section_parent_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "section_level_invalid",
+      "expected": [
+        "long.section_level_invalid"
+      ],
+      "fired": [
+        "long.section_level_invalid"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "section_toc_missing",
+      "expected": [
+        "long.section_toc_missing"
+      ],
+      "fired": [
+        "long.section_toc_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "argument_order_break",
+      "expected": [
+        "long.argument_order_break"
+      ],
+      "fired": [
+        "long.abstract_link_unknown",
+        "long.argument_order_break",
+        "long.numbering_gap"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "chapter_transition_missing",
+      "expected": [
+        "long.chapter_transition_missing"
+      ],
+      "fired": [
+        "long.chapter_transition_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "argument_trace_missing",
+      "expected": [
+        "long.argument_trace_missing"
+      ],
+      "fired": [
+        "long.argument_trace_missing",
+        "long.authorship_undeclared",
+        "long.chapter_no_question",
+        "long.evidence_plan_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "argument_link_unknown",
+      "expected": [
+        "long.argument_link_unknown"
+      ],
+      "fired": [
+        "long.argument_link_unknown",
+        "long.authorship_undeclared",
+        "long.chapter_no_question",
+        "long.evidence_plan_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "symbol_redefined",
+      "expected": [
+        "long.symbol_redefined"
+      ],
+      "fired": [
+        "long.symbol_redefined"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "meaning_multiple_symbols",
+      "expected": [
+        "long.meaning_multiple_symbols"
+      ],
+      "fired": [
+        "long.meaning_multiple_symbols"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "symbol_undefined",
+      "expected": [
+        "long.symbol_undefined"
+      ],
+      "fired": [
+        "long.symbol_undefined"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "symbol_alias_ok",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "table_list_missing",
+      "expected": [
+        "long.table_list_missing"
+      ],
+      "fired": [
+        "long.table_list_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "equation_list_missing",
+      "expected": [
+        "long.equation_list_missing"
+      ],
+      "fired": [
+        "long.equation_list_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "formula_numbering_gap",
+      "expected": [
+        "long.formula_numbering_gap"
+      ],
+      "fired": [
+        "long.formula_numbering_gap"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "formula_numbering_unreadable",
+      "expected": [
+        "long.formula_numbering_unreadable"
+      ],
+      "fired": [
+        "long.formula_numbering_unreadable",
+        "long.formula_ref_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "formula_ref_unknown",
+      "expected": [
+        "long.formula_ref_unknown"
+      ],
+      "fired": [
+        "long.formula_ref_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "duplicate_paragraph",
+      "expected": [
+        "long.duplicate_paragraph"
+      ],
+      "fired": [
+        "long.duplicate_paragraph"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "allowed_repeat_ok",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "abstract_missing",
+      "expected": [
+        "long.abstract_missing"
+      ],
+      "fired": [
+        "long.abstract_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "abstract_incomplete",
+      "expected": [
+        "long.abstract_incomplete"
+      ],
+      "fired": [
+        "long.abstract_incomplete"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "abstract_link_unknown",
+      "expected": [
+        "long.abstract_link_unknown"
+      ],
+      "fired": [
+        "long.abstract_link_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "research_questions_missing",
+      "expected": [
+        "long.research_questions_missing"
+      ],
+      "fired": [
+        "long.abstract_link_unknown",
+        "long.conclusion_answer_unknown",
+        "long.research_questions_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "conclusion_missing",
+      "expected": [
+        "long.conclusion_missing"
+      ],
+      "fired": [
+        "long.conclusion_missing",
+        "long.question_unanswered"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "conclusion_incomplete",
+      "expected": [
+        "long.conclusion_incomplete"
+      ],
+      "fired": [
+        "long.conclusion_incomplete"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "conclusion_answer_unknown",
+      "expected": [
+        "long.conclusion_answer_unknown"
+      ],
+      "fired": [
+        "long.conclusion_answer_unknown",
+        "long.question_unanswered"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "conclusion_evidence_missing",
+      "expected": [
+        "long.conclusion_evidence_missing"
+      ],
+      "fired": [
+        "long.conclusion_evidence_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "conclusion_link_unknown",
+      "expected": [
+        "long.conclusion_link_unknown"
+      ],
+      "fired": [
+        "long.conclusion_link_unknown"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "question_unanswered",
+      "expected": [
+        "long.question_unanswered"
+      ],
+      "fired": [
+        "long.question_unanswered"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "change_original_missing",
+      "expected": [
+        "long.change_original_missing"
+      ],
+      "fired": [
+        "long.change_original_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    }
+  ],
+  "totals": {
+    "passed": 74,
+    "of": 74
+  },
+  "note": "One scenario per rule, aligned to the long-document scoring points. Clean baselines must report nothing."
+}
