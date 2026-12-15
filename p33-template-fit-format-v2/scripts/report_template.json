@@ -1,0 +1,297 @@
+{
+  "schema_version": "template-bench/v1",
+  "scenarios": [
+    {
+      "scenario": "clean",
+      "expected": [],
+      "fired": [
+        "audit.no_section"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "undetermined"
+    },
+    {
+      "scenario": "no_file",
+      "expected": [],
+      "fired": [
+        "audit.no_section"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "undetermined"
+    },
+    {
+      "scenario": "layout_not_found",
+      "expected": [
+        "template.layout_not_found"
+      ],
+      "fired": [
+        "format.undeclared_layout",
+        "template.layout_not_found"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "theme_font_mismatch",
+      "expected": [
+        "template.theme_font_mismatch"
+      ],
+      "fired": [
+        "format.font_drift",
+        "template.theme_font_mismatch"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "title_size_corrected",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "slide_size_mismatch_geometry",
+      "expected": [
+        "layout.out_of_bounds"
+      ],
+      "fired": [
+        "layout.out_of_bounds"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "same_aspect_size_mismatch_geometry",
+      "expected": [
+        "layout.out_of_bounds"
+      ],
+      "fired": [
+        "layout.out_of_bounds"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "slide_size_unmeasured",
+      "expected": [
+        "template.slide_size_unmeasured"
+      ],
+      "fired": [
+        "template.slide_size_unmeasured"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "theme_unmeasured",
+      "expected": [
+        "template.theme_unmeasured"
+      ],
+      "fired": [
+        "template.theme_unmeasured"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "title_placeholder_missing",
+      "expected": [
+        "template.title_placeholder_missing"
+      ],
+      "fired": [
+        "template.title_placeholder_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "title_geometry_unmeasured",
+      "expected": [
+        "template.title_geometry_unmeasured"
+      ],
+      "fired": [
+        "template.title_geometry_unmeasured"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "master_geometry_inherited",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "layout_master_missing",
+      "expected": [
+        "template.layout_master_missing"
+      ],
+      "fired": [
+        "template.layout_master_missing"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "duplicate_layout_name",
+      "expected": [
+        "template.duplicate_layout_name"
+      ],
+      "fired": [
+        "template.duplicate_layout_name"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "review"
+    },
+    {
+      "scenario": "duplicate_name_unique_type_guard",
+      "expected": [],
+      "fired": [],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "clean"
+    },
+    {
+      "scenario": "template_unreadable",
+      "expected": [
+        "template.unreadable"
+      ],
+      "fired": [
+        "template.unreadable"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "blocked"
+    },
+    {
+      "scenario": "title_geometry_drift",
+      "expected": [
+        "template.title_geometry_drift"
+      ],
+      "fired": [
+        "format.title_drift",
+        "template.title_geometry_drift"
+      ],
+      "missing": [],
+      "spurious": [],
+      "pass": true,
+      "status": "n/a"
+    },
+    {
+      "scenario": "template_measured_echo",
+      "pass": true,
+      "template_measured": {
+        "read": true,
+        "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\p3work\\stage\\p33-template-fit\\scripts\\_run_template\\probe_meas.potx",
+        "layouts": [
+          "Title Slide",
+          "Title and Content"
+        ],
+        "layout_details": [
+          {
+            "part": "ppt/slideLayouts/slideLayout1.xml",
+            "name": "Title Slide",
+            "type": "title",
+            "master": "ppt/slideMasters/slideMaster1.xml",
+            "master_exists": true,
+            "title_placeholder": true,
+            "title_geometry": {
+              "x": 822960,
+              "y": 2194560,
+              "cx": 10546080,
+              "cy": 1371600
+            },
+            "body_geometry": null,
+            "title_size_pt": 40.0,
+            "body_size_pt": null,
+            "title_body_pr": {},
+            "body_body_pr": {},
+            "title_placeholder_idx": null,
+            "title_geometry_inherited": false
+          },
+          {
+            "part": "ppt/slideLayouts/slideLayout2.xml",
+            "name": "Title and Content",
+            "type": "obj",
+            "master": "ppt/slideMasters/slideMaster1.xml",
+            "master_exists": true,
+            "title_placeholder": true,
+            "title_geometry": {
+              "x": 457200,
+              "y": 320040,
+              "cx": 11277600,
+              "cy": 914400
+            },
+            "body_geometry": null,
+            "title_size_pt": 32.0,
+            "body_size_pt": null,
+            "title_body_pr": {},
+            "body_body_pr": {},
+            "title_placeholder_idx": null,
+            "title_geometry_inherited": false
+          }
+        ],
+        "theme_fonts": {
+          "major_latin": "Arial",
+          "major_ea": "Microsoft YaHei",
+          "minor_latin": "Arial",
+          "minor_ea": "Microsoft YaHei"
+        },
+        "theme_colors": {
+          "dk1": "1A1A1A",
+          "lt1": "FFFFFF"
+        },
+        "slide_size_emu": [
+          12192000,
+          6858000
+        ],
+        "master_parts": [
+          "ppt/slideMasters/slideMaster1.xml"
+        ],
+        "theme_parts": [
+          "ppt/theme/theme1.xml"
+        ],
+        "master_hashes": {
+          "ppt/slideMasters/slideMaster1.xml": "a5ce586ab6990b2082640734da347c2ecfa686cbde8c991831c2c0123077db7c"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "passed": 18,
+    "of": 18
+  },
+  "note": "Template constraints are measured from a real .potx-shaped package built by this bench; clean and no-file scenarios guard against firing without a template."
+}
