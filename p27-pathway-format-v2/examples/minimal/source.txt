@@ -1,0 +1,10 @@
+示例材料（EXAMPLE ONLY，合成机制短文，用于自检链路）。
+EGF 与膜上受体 EGFR 结合，诱导受体二聚化。
+EGFR 磷酸化接头蛋白 GRB2。
+GRB2 募集 SOS 至质膜。
+SOS 促进 Ras 释放 GDP 并结合 GTP，Ras 随之激活。
+Ras 激活 RAF。
+RAF 磷酸化 MEK，MEK 磷酸化 ERK。
+ERK 易位进入细胞核，磷酸化转录因子 ELK1。
+ELK1 促进 c-Fos 转录。
+药物 U0126 抑制 MEK 的激酶活性。

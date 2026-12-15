@@ -1,0 +1,7 @@
+{
+  "case_id": "EXAMPLE-ONLY-i04-minimal",
+  "materials": { "methods_text": "source.txt" },
+  "output_contract": {
+    "fields": ["editable_source", "exports", "ledger_summary", "apparatus_audit"]
+  }
+}

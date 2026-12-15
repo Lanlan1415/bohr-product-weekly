@@ -1,0 +1,33 @@
+{
+  "figure": "Toy ER schematic: Ligand A to gene F (EXAMPLE ONLY)",
+  "entities": [
+    {"id": "E1", "label": "Ligand A", "etype": "ligand", "compartment": "extracellular",
+     "source": "source.txt", "quote": "Ligand A is secreted by stromal cells"},
+    {"id": "E7", "label": "Drug X", "etype": "compound", "compartment": "extracellular",
+     "source": "source.txt", "quote": "Drug X blocks kinase D activity"},
+    {"id": "E2", "label": "Receptor B", "etype": "receptor", "compartment": "membrane",
+     "source": "source.txt", "quote": "binds receptor B on the target cell membrane"},
+    {"id": "E3", "label": "Adaptor C", "etype": "adaptor", "compartment": "cytosol",
+     "source": "source.txt", "quote": "phosphorylates adaptor C on tyrosine residues"},
+    {"id": "E4", "label": "Kinase D", "etype": "kinase", "compartment": "cytosol",
+     "source": "source.txt", "quote": "recruits kinase D to the plasma membrane"},
+    {"id": "E5", "label": "Transcription factor E", "etype": "transcription_factor", "compartment": "nucleus",
+     "source": "source.txt", "quote": "which enters the nucleus"},
+    {"id": "E6", "label": "Gene F", "etype": "gene", "compartment": "nucleus",
+     "source": "source.txt", "quote": "activates gene F transcription"}
+  ],
+  "relations": [
+    {"id": "R1", "from": "Ligand A", "to": "Receptor B", "kind": "bind", "verb": "binds",
+     "source": "source.txt", "quote": "Ligand A is secreted by stromal cells and binds receptor B"},
+    {"id": "R2", "from": "Receptor B", "to": "Adaptor C", "kind": "activ", "verb": "phosphorylates",
+     "source": "source.txt", "quote": "Receptor B phosphorylates adaptor C on tyrosine residues"},
+    {"id": "R3", "from": "Adaptor C", "to": "Kinase D", "kind": "bind", "verb": "recruits",
+     "source": "source.txt", "quote": "Adaptor C recruits kinase D to the plasma membrane"},
+    {"id": "R4", "from": "Kinase D", "to": "Transcription factor E", "kind": "activ", "verb": "phosphorylates",
+     "source": "source.txt", "quote": "Kinase D phosphorylates transcription factor E"},
+    {"id": "R5", "from": "Transcription factor E", "to": "Gene F", "kind": "activ", "verb": "activates",
+     "source": "source.txt", "quote": "Transcription factor E activates gene F transcription"},
+    {"id": "R6", "from": "Drug X", "to": "Kinase D", "kind": "inhib", "verb": "blocks",
+     "source": "source.txt", "quote": "Drug X blocks kinase D activity"}
+  ]
+}

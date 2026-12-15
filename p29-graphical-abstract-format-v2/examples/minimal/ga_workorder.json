@@ -1,0 +1,143 @@
+{
+  "title": "Tf 偶联脂质体靶向递送 Dox：增效减毒（EXAMPLE ONLY）",
+  "canvas": {
+    "width": 1400,
+    "height": 680
+  },
+  "panels": [
+    {
+      "id": "A",
+      "role": "problem",
+      "order": 1,
+      "title": "问题",
+      "claim": "游离 Dox 摄取率低，心毒性限制给药剂量",
+      "quote": "肿瘤细胞对游离多柔比星（Dox）的摄取率低，心毒性限制给药剂量",
+      "pos": [
+        30,
+        105,
+        310,
+        400
+      ]
+    },
+    {
+      "id": "B",
+      "role": "method",
+      "order": 2,
+      "title": "方法",
+      "claim": "构建 pH 敏感脂质体 Dox-Lipo，偶联 Tf 靶向肿瘤受体",
+      "quote": "构建 pH 敏感型脂质体 Dox-Lipo，表面偶联转铁蛋白（Tf）以靶向",
+      "pos": [
+        370,
+        105,
+        310,
+        400
+      ]
+    },
+    {
+      "id": "C",
+      "role": "result",
+      "order": 3,
+      "title": "结果",
+      "claim": "抑瘤率 62.4% vs 31.7%，心肌 Dox 积累降低 3.1 倍",
+      "quote": "Dox-Lipo 组肿瘤抑制率 62.4%，显著高于游离 Dox 组的 31.7%",
+      "pos": [
+        710,
+        105,
+        310,
+        400
+      ]
+    },
+    {
+      "id": "D",
+      "role": "conclusion",
+      "order": 4,
+      "title": "结论",
+      "claim": "靶向递送增效减毒，支持进入药效学评价",
+      "quote": "Tf 偶联脂质体可提升靶向递送效率并降低心毒性",
+      "pos": [
+        1050,
+        105,
+        310,
+        400
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "E1",
+      "label": "肿瘤细胞",
+      "in": "A",
+      "quote": "肿瘤细胞对游离多柔比星（Dox）的摄取率低"
+    },
+    {
+      "id": "E2",
+      "label": "游离 Dox",
+      "in": "A",
+      "quote": "游离多柔比星（Dox）"
+    },
+    {
+      "id": "E3",
+      "label": "心毒性",
+      "in": "A",
+      "quote": "心毒性限制给药剂量"
+    },
+    {
+      "id": "E4",
+      "label": "Dox-Lipo",
+      "in": "B",
+      "quote": "构建 pH 敏感型脂质体 Dox-Lipo"
+    },
+    {
+      "id": "E5",
+      "label": "转铁蛋白 Tf",
+      "in": "B",
+      "quote": "表面偶联转铁蛋白（Tf）以靶向"
+    },
+    {
+      "id": "E6",
+      "label": "荷瘤小鼠",
+      "in": "C",
+      "quote": "尾静脉注射荷瘤小鼠，剂量 5 mg/kg"
+    }
+  ],
+  "encodings": [
+    {
+      "panel": "C",
+      "target": "Dox-Lipo",
+      "value": "62.4",
+      "unit": "%",
+      "color": "#c0392b",
+      "quote": "肿瘤抑制率 62.4%"
+    },
+    {
+      "panel": "C",
+      "target": "游离 Dox",
+      "value": "31.7",
+      "unit": "%",
+      "color": "#7f8c8d",
+      "quote": "游离 Dox 组的 31.7%"
+    },
+    {
+      "panel": "C",
+      "target": "心肌 Dox 积累",
+      "value": "3.1",
+      "unit": "倍",
+      "color": "#2471a3",
+      "quote": "心肌 Dox 积累降低 3.1 倍"
+    }
+  ],
+  "legend": [
+    {
+      "color": "#c0392b",
+      "text": "Dox-Lipo 组"
+    },
+    {
+      "color": "#7f8c8d",
+      "text": "游离 Dox 组"
+    },
+    {
+      "color": "#2471a3",
+      "text": "心肌 Dox 积累（相对降低）"
+    }
+  ]
+}

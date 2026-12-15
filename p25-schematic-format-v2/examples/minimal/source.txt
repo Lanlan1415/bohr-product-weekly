@@ -1,0 +1,7 @@
+Toy source excerpt (EXAMPLE ONLY, synthetic material for the self-check).
+Ligand A is secreted by stromal cells and binds receptor B on the target cell membrane.
+Receptor B phosphorylates adaptor C on tyrosine residues.
+Adaptor C recruits kinase D to the plasma membrane.
+Kinase D phosphorylates transcription factor E, which enters the nucleus.
+Transcription factor E activates gene F transcription.
+Drug X blocks kinase D activity.

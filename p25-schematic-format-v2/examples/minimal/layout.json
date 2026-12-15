@@ -1,0 +1,28 @@
+{
+  "canvas": {"width": 1000, "height": 640},
+  "entities": {
+    "E1": {"x": 50, "y": 80, "w": 130, "h": 50},
+    "E7": {"x": 260, "y": 80, "w": 120, "h": 50},
+    "E2": {"x": 100, "y": 260, "w": 130, "h": 50},
+    "E3": {"x": 100, "y": 400, "w": 130, "h": 50},
+    "E4": {"x": 260, "y": 400, "w": 130, "h": 50},
+    "E5": {"x": 560, "y": 300, "w": 175, "h": 50},
+    "E6": {"x": 560, "y": 450, "w": 130, "h": 50}
+  },
+  "panels": [
+    {"x": 20, "y": 40, "w": 440, "h": 170, "title": "Extracellular"},
+    {"x": 20, "y": 230, "w": 440, "h": 110, "title": "Membrane"},
+    {"x": 20, "y": 360, "w": 440, "h": 230, "title": "Cytosol"},
+    {"x": 520, "y": 230, "w": 440, "h": 380, "title": "Nucleus"}
+  ],
+  "legend": [
+    {"color": "#d6eaf8", "text": "ligand"},
+    {"color": "#fcf3cf", "text": "compound"},
+    {"color": "#d5f5e3", "text": "receptor"},
+    {"color": "#e8daef", "text": "adaptor"},
+    {"color": "#fadbd8", "text": "kinase"},
+    {"color": "#f2f3f4", "text": "transcription_factor"},
+    {"color": "#fdf2e9", "text": "gene"}
+  ],
+  "legend_pos": {"x": 620, "y": 260}
+}

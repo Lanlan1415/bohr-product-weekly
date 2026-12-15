@@ -1,0 +1,11 @@
+{
+  "required": [
+    "case_id", "status", "status_reason", "sources", "uncertainty",
+    "change_records", "editable_source", "exports", "ledger",
+    "pathway_audit", "semantics", "limits"
+  ],
+  "lists": [
+    "exports", "limits", "sources", "uncertainty", "change_records"
+  ],
+  "notes": "editable_source={path(=SVG),format,text_layered,bytes,sha256}; exports[i]={path,format,bytes,magic_ok,sha256}; ledger={entities,relations,entity_labels,etypes,verbs,compartments,synonyms}; pathway_audit={all_pass,checks[],errors[],warnings[],nodes,edges}; semantics={verb_kind_map}; status success only when all audit checks green and 3 exports verified (PNG/SVG/PDF)"
+}

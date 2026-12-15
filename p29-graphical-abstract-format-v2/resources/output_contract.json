@@ -1,0 +1,11 @@
+{
+  "required": [
+    "case_id", "status", "status_reason", "sources", "uncertainty",
+    "change_records", "editable_source", "exports", "panel_map",
+    "ga_audit", "limits"
+  ],
+  "lists": [
+    "exports", "limits", "sources", "uncertainty", "change_records"
+  ],
+  "notes": "editable_source={path(=SVG),format,text_layered,bytes,sha256}; exports[i]={path,format,exists,bytes,sha256}; panel_map={title,panels[{id,role,order,title,claim}],entities,encodings,legend_entries,workorder_sha256}; ga_audit={all_pass,checks[],errors[],warnings[]}; status success only when all audit checks green (A1-A6) and SVG+PNG+PDF all verified"
+}

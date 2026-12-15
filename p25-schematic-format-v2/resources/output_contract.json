@@ -1,0 +1,11 @@
+{
+  "required": [
+    "case_id", "status", "status_reason", "sources", "uncertainty",
+    "change_records", "editable_source", "exports", "ledger",
+    "figure_audit", "limits"
+  ],
+  "lists": [
+    "exports", "limits", "sources", "uncertainty", "change_records"
+  ],
+  "notes": "editable_source={path(=SVG),format,text_layered,bytes,sha256}; exports[i]={path,format,bytes,magic_ok,sha256}; ledger={entities,relations,entity_labels,etypes,relation_kinds}; figure_audit={all_pass,checks[],errors[],warnings[],nodes,edges}; status success only when all audit checks green and 3 exports verified (PNG/SVG/PDF)"
+}

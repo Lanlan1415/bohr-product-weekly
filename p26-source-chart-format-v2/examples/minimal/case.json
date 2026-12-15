@@ -1,0 +1,7 @@
+{
+  "case_id": "EXAMPLE-ONLY-i02-minimal",
+  "materials": { "source_data": "data.csv" },
+  "output_contract": {
+    "fields": ["editable_source", "exports", "mapping", "chart_audit"]
+  }
+}

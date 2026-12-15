@@ -1,0 +1,7 @@
+{
+  "case_id": "EXAMPLE-ONLY-i03-minimal",
+  "materials": { "source_text": "source.txt" },
+  "output_contract": {
+    "fields": ["editable_source", "exports", "ledger", "pathway_audit", "semantics"]
+  }
+}

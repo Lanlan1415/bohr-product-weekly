@@ -1,0 +1,33 @@
+{
+  "canvas": {"width": 1100, "height": 700},
+  "entities": {
+    "E1": {"x": 40, "y": 80, "w": 90, "h": 46},
+    "E11": {"x": 470, "y": 80, "w": 110, "h": 46},
+    "E2": {"x": 250, "y": 210, "w": 100, "h": 46},
+    "E3": {"x": 40, "y": 350, "w": 100, "h": 46},
+    "E4": {"x": 170, "y": 350, "w": 90, "h": 46},
+    "E5": {"x": 290, "y": 350, "w": 90, "h": 46},
+    "E6": {"x": 290, "y": 460, "w": 90, "h": 46},
+    "E7": {"x": 40, "y": 570, "w": 90, "h": 46},
+    "E8": {"x": 170, "y": 570, "w": 90, "h": 46},
+    "E9": {"x": 700, "y": 320, "w": 100, "h": 46},
+    "E10": {"x": 700, "y": 460, "w": 100, "h": 46}
+  },
+  "panels": [
+    {"x": 20, "y": 40, "w": 600, "h": 120, "title": "Extracellular 胞外", "compartment": "extracellular"},
+    {"x": 20, "y": 180, "w": 600, "h": 110, "title": "Membrane 膜", "compartment": "membrane"},
+    {"x": 20, "y": 310, "w": 600, "h": 330, "title": "Cytosol 胞质", "compartment": "cytosol"},
+    {"x": 660, "y": 230, "w": 420, "h": 410, "title": "Nucleus 核", "compartment": "nucleus"}
+  ],
+  "legend": [
+    {"color": "#d6eaf8", "text": "ligand"},
+    {"color": "#fdebd0", "text": "compound"},
+    {"color": "#d5f5e3", "text": "receptor"},
+    {"color": "#e8daef", "text": "adaptor"},
+    {"color": "#fcf3cf", "text": "gtpase"},
+    {"color": "#fadbd8", "text": "kinase"},
+    {"color": "#f2f3f4", "text": "transcription_factor"},
+    {"color": "#fdf2e9", "text": "gene"}
+  ],
+  "legend_pos": {"x": 700, "y": 48}
+}

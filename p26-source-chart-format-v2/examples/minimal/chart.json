@@ -1,0 +1,12 @@
+{
+  "kind": "bar",
+  "x": "extract",
+  "series": ["inh_1uM", "inh_10uM"],
+  "title": "Growth inhibition by plant extract (toy)",
+  "xlabel": "plant extract",
+  "ylabel": "growth inhibition (%)",
+  "legend": true,
+  "error_bars": null,
+  "ylog": false,
+  "style": "journal"
+}
