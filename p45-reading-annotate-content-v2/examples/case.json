@@ -1,0 +1,13 @@
+{
+  "case_id": "case-demo-annotate-v4",
+  "output_contract": {
+    "annotations": [],
+    "knowledge_cards": [],
+    "knowledge_links": [],
+    "claim_evidence": [],
+    "failures": [],
+    "follow_up": [],
+    "deliverable": "structured annotation knowledge cards",
+    "unavailable_structured_field": {"required": true}
+  }
+}

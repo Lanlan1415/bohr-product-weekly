@@ -1,0 +1,25 @@
+{
+  "case_id": "illustrative-result-analysis",
+  "phase": "completed",
+  "elapsed_seconds": 0.103033,
+  "completed": true,
+  "source_bytes_checked": 1069,
+  "artifacts": {
+    "artifacts": [
+      {
+        "path": "original-records.json",
+        "present": true,
+        "bytes": 897,
+        "sha256": "f9fc5d795bcd93cc5f1252b114e4032fe23c1d4d3e5779773db1df8d63564c46"
+      },
+      {
+        "path": "original-table.csv",
+        "present": true,
+        "bytes": 205,
+        "sha256": "83ca7b2f35f7581270d77d96b6eb524ec610f329d8069e0455ef95b8b1570378"
+      }
+    ],
+    "all_present": true,
+    "complete": true
+  }
+}

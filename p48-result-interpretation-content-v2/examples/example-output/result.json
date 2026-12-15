@@ -1,0 +1,1274 @@
+{
+  "schema_version": "experimental-result-analysis/v2",
+  "status": "clean",
+  "delivery_status": "done",
+  "findings": [
+    {
+      "rule": "analysis.anomaly_review_required",
+      "severity": "low",
+      "count": 2,
+      "message": "anomalies are recorded and retained; reviewed treatment is required, not silent removal"
+    }
+  ],
+  "limits": [],
+  "sources": [
+    {
+      "source_path": "examples\\readings.csv",
+      "format": ".csv",
+      "sheet": null,
+      "mat_variable": null,
+      "n_rows": 8,
+      "limits": [],
+      "sha256": "2eabc28ec53309a2a00bcce94656487b42b04beed45f409745e80dafe2f46ba8"
+    },
+    {
+      "locator": {
+        "file": "examples\\readings.csv",
+        "row": 9,
+        "sheet": null
+      },
+      "value": 50.0,
+      "response": "hardness"
+    },
+    {
+      "locator": {
+        "file": "examples\\readings.csv",
+        "row": 9,
+        "sheet": null
+      },
+      "value": 50.0,
+      "response": "hardness"
+    }
+  ],
+  "uncertainty": [
+    "source units, replicate independence and threshold provenance must be checked before using the interpretation",
+    "a robust/control-rule flag is not a causal diagnosis; each hypothesis retains falsification criteria"
+  ],
+  "interpretation": {
+    "result_trends": [
+      {
+        "response": "hardness",
+        "order_column": "cycle",
+        "n_ordered_observations": 8,
+        "computed_observation": {
+          "n": 8,
+          "x_min": 1.0,
+          "x_max": 8.0,
+          "first_y": 10.0,
+          "last_y": 50.0,
+          "delta_last_minus_first": 40.0,
+          "y_range": 40.2,
+          "slope_per_declared_x_unit": 3.3291666667,
+          "intercept": 0.025,
+          "r_squared": 0.3325950283,
+          "slope_standard_error": 1.925292658,
+          "max_absolute_residual": 23.3416666667,
+          "formula": "OLS y = intercept + slope*x; descriptive, not a causal model or a causal knot"
+        },
+        "observed_direction_label": "linear_slope_positive",
+        "x_unit": "cycle",
+        "y_unit": "MPa",
+        "plateau_analysis": null,
+        "candidate_change_point": {
+          "rule": "candidate hinge minimizes SSE over ordered two-line pieces",
+          "min_candidates_per_piece": 2,
+          "not_ci_or_mechanism_proof": true,
+          "cut": 6,
+          "at_x": 7.0,
+          "sse": 0.09485714285714177,
+          "before": {
+            "n": 6,
+            "x_min": 1.0,
+            "x_max": 6.0,
+            "first_y": 10.0,
+            "last_y": 10.0,
+            "delta_last_minus_first": 0.0,
+            "y_range": 0.3999999999999986,
+            "slope_per_declared_x_unit": -0.01714285714285708,
+            "intercept": 10.06,
+            "r_squared": 0.0514285714285756,
+            "slope_standard_error": 0.036811710647785864,
+            "max_absolute_residual": 0.2085714285714264,
+            "formula": "OLS y = intercept + slope*x; descriptive, not a causal model or a causal knot"
+          },
+          "after": {
+            "n": 2,
+            "x_min": 7.0,
+            "x_max": 8.0,
+            "first_y": 10.05,
+            "last_y": 50.0,
+            "delta_last_minus_first": 39.95,
+            "y_range": 39.95,
+            "slope_per_declared_x_unit": 39.95,
+            "intercept": -269.6,
+            "r_squared": 1.0,
+            "slope_standard_error": null,
+            "max_absolute_residual": 1.0658141036401503e-14,
+            "formula": "OLS y = intercept + slope*x; descriptive, not a causal model or a causal knot"
+          }
+        },
+        "source_rows": [
+          {
+            "file": "examples\\readings.csv",
+            "row": 2,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 3,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 4,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 5,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 6,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 7,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 8,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          }
+        ],
+        "unverified_inputs": [],
+        "interpretation_class": "computed_data_summary; no mechanism inferred"
+      }
+    ],
+    "anomaly_points": [
+      {
+        "anomaly_id": "row-9-hardness-physical",
+        "response": "hardness",
+        "row_index": 9,
+        "value": 50.0,
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "group": {
+          "batch": "B"
+        },
+        "detection_rule": "declared_physical_range",
+        "fence": [
+          0.0,
+          20.0
+        ],
+        "threshold_source": "illustrative synthetic physical range",
+        "deviation_from_median": null,
+        "robust_effect": null,
+        "retained_in_primary_analysis": true,
+        "retention_decision": "physical range finding; do not delete without a prespecified audited reason"
+      },
+      {
+        "anomaly_id": "row-9-hardness",
+        "response": "hardness",
+        "row_index": 9,
+        "value": 50.0,
+        "group": {
+          "batch": "B"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "detection_rule": "far_out_iqr_3.0+robust_mad_z_gt_3.5",
+        "n_in_reference_group": 6,
+        "reference": {
+          "median": 10.025,
+          "q1": 9.925,
+          "q3": 10.1625,
+          "iqr": 0.23749999999999893,
+          "mad": 0.14999999999999947,
+          "robust_sigma_if_nonzero": 0.2223899999999992,
+          "far_out_iqr_fence": [
+            9.212500000000004,
+            10.874999999999996
+          ]
+        },
+        "deviation_from_median": 39.975,
+        "robust_z": 179.75178740051328,
+        "robust_effect": 179.75178740051328,
+        "threshold_source": "declared rule and current data group, not an external physical limit",
+        "retained_in_primary_analysis": true,
+        "retention_decision": "flagged for review; not deleted, capped, or imputed"
+      }
+    ],
+    "possible_causes": [
+      {
+        "hypothesis_id": "row-9-hardness-physical:technical",
+        "statement": "a data-entry, sensor/channel, clock or logging mismatch remains possible",
+        "class": "technical",
+        "priority": "unranked alternative: only anomaly evidence, no cause attribution",
+        "supporting_evidence": [
+          "row 9 triggered declared_physical_range; this supports an anomaly search only"
+        ],
+        "contradicting_evidence": [],
+        "falsification_test": {
+          "action": "re-read raw value at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None}; compare the actual source timestamp/channel/batch metadata and duplicate acquisition log",
+          "falsifies_if": "source record agrees with normalized value and paired acquisition/instrument logs agree without missing steps",
+          "source": {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          },
+          "reason": "executable evidence update, not cosmetic replot"
+        },
+        "validation_experiment": {
+          "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+          "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+          "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+          "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+        },
+        "observation_status": "hypothesis, never direct observation"
+      },
+      {
+        "hypothesis_id": "row-9-hardness-physical:methodological",
+        "statement": "pre-processing, unit conversion, comparator choice, or grouping can create a difference",
+        "class": "methodological",
+        "priority": "unranked alternative: only anomaly evidence, no cause attribution",
+        "supporting_evidence": [
+          "row 9 triggered declared_physical_range; this supports an anomaly search only"
+        ],
+        "contradicting_evidence": [],
+        "falsification_test": {
+          "action": "recompute hardness at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None} in original units; compare the prespecified control and matched technical repeats",
+          "falsifies_if": "all normalization and group allocations are correct while the departure remains across independent repeats",
+          "source": {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          },
+          "reason": "executable evidence update, not cosmetic replot"
+        },
+        "validation_experiment": {
+          "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+          "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+          "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+          "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+        },
+        "observation_status": "hypothesis, never direct observation"
+      },
+      {
+        "hypothesis_id": "row-9-hardness:technical",
+        "statement": "a data-entry, sensor/channel, clock or logging mismatch remains possible",
+        "class": "technical",
+        "priority": "unranked alternative: only anomaly evidence, no cause attribution",
+        "supporting_evidence": [
+          "row 9 triggered far_out_iqr_3.0+robust_mad_z_gt_3.5; this supports an anomaly search only"
+        ],
+        "contradicting_evidence": [],
+        "falsification_test": {
+          "action": "re-read raw value at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None}; compare the actual source timestamp/channel/batch metadata and duplicate acquisition log",
+          "falsifies_if": "source record agrees with normalized value and paired acquisition/instrument logs agree without missing steps",
+          "source": {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          },
+          "reason": "executable evidence update, not cosmetic replot"
+        },
+        "validation_experiment": {
+          "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+          "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+          "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+          "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+        },
+        "observation_status": "hypothesis, never direct observation"
+      },
+      {
+        "hypothesis_id": "row-9-hardness:methodological",
+        "statement": "pre-processing, unit conversion, comparator choice, or grouping can create a difference",
+        "class": "methodological",
+        "priority": "unranked alternative: only anomaly evidence, no cause attribution",
+        "supporting_evidence": [
+          "row 9 triggered far_out_iqr_3.0+robust_mad_z_gt_3.5; this supports an anomaly search only"
+        ],
+        "contradicting_evidence": [],
+        "falsification_test": {
+          "action": "recompute hardness at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None} in original units; compare the prespecified control and matched technical repeats",
+          "falsifies_if": "all normalization and group allocations are correct while the departure remains across independent repeats",
+          "source": {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          },
+          "reason": "executable evidence update, not cosmetic replot"
+        },
+        "validation_experiment": {
+          "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+          "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+          "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+          "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+        },
+        "observation_status": "hypothesis, never direct observation"
+      }
+    ],
+    "review_steps": [
+      {
+        "action": "re-read raw value at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None}; compare the actual source timestamp/channel/batch metadata and duplicate acquisition log",
+        "falsifies_if": "source record agrees with normalized value and paired acquisition/instrument logs agree without missing steps",
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "reason": "executable evidence update, not cosmetic replot"
+      },
+      {
+        "action": "recompute hardness at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None} in original units; compare the prespecified control and matched technical repeats",
+        "falsifies_if": "all normalization and group allocations are correct while the departure remains across independent repeats",
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "reason": "executable evidence update, not cosmetic replot"
+      },
+      {
+        "action": "re-read raw value at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None}; compare the actual source timestamp/channel/batch metadata and duplicate acquisition log",
+        "falsifies_if": "source record agrees with normalized value and paired acquisition/instrument logs agree without missing steps",
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "reason": "executable evidence update, not cosmetic replot"
+      },
+      {
+        "action": "recompute hardness at {'file': 'examples\\\\readings.csv', 'row': 9, 'sheet': None} in original units; compare the prespecified control and matched technical repeats",
+        "falsifies_if": "all normalization and group allocations are correct while the departure remains across independent repeats",
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "reason": "executable evidence update, not cosmetic replot"
+      }
+    ],
+    "next_experiments": [
+      {
+        "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+        "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+        "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+        "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+      },
+      {
+        "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+        "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+        "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+        "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+      },
+      {
+        "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+        "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+        "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+        "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+      },
+      {
+        "action": "if permitted and pre-specified, run the matched controlled repeat identified by the falsification test",
+        "controls": "same raw measurement pathway, predefined comparison and acceptance criterion; do not discard flagged values",
+        "precondition": "resource/safety/sample availability are unknown unless the case supplies them",
+        "success_or_failure_changes_hypothesis": "record both outcomes and rank competing causes again"
+      }
+    ],
+    "six_element_linkage": {
+      "required_elements": [
+        "hypothesis_variable",
+        "control_setup",
+        "equipment_batch",
+        "time_cost",
+        "parameter_range",
+        "risk_note"
+      ],
+      "rows": [
+        {
+          "hypothesis_id": "row-9-hardness-physical:technical",
+          "elements_present": [],
+          "elements_missing": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ]
+        },
+        {
+          "hypothesis_id": "row-9-hardness-physical:methodological",
+          "elements_present": [],
+          "elements_missing": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ]
+        },
+        {
+          "hypothesis_id": "row-9-hardness:technical",
+          "elements_present": [],
+          "elements_missing": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ]
+        },
+        {
+          "hypothesis_id": "row-9-hardness:methodological",
+          "elements_present": [],
+          "elements_missing": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ]
+        }
+      ],
+      "linkage_gaps": [
+        {
+          "hypothesis_id": "row-9-hardness-physical:technical",
+          "missing_elements": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ],
+          "reason": "解释结论未回指该要素；补全或如实降级为 speculative"
+        },
+        {
+          "hypothesis_id": "row-9-hardness-physical:methodological",
+          "missing_elements": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ],
+          "reason": "解释结论未回指该要素；补全或如实降级为 speculative"
+        },
+        {
+          "hypothesis_id": "row-9-hardness:technical",
+          "missing_elements": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ],
+          "reason": "解释结论未回指该要素；补全或如实降级为 speculative"
+        },
+        {
+          "hypothesis_id": "row-9-hardness:methodological",
+          "missing_elements": [
+            "hypothesis_variable",
+            "control_setup",
+            "equipment_batch",
+            "time_cost",
+            "parameter_range",
+            "risk_note"
+          ],
+          "reason": "解释结论未回指该要素；补全或如实降级为 speculative"
+        }
+      ],
+      "gaps_count": 4,
+      "note": "六类要素联动审计：缺项如实登记，不补造"
+    }
+  },
+  "observed_vs_inferred": {
+    "observed": [
+      {
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "row": 9,
+        "measurement": 50.0
+      },
+      {
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "row": 9,
+        "measurement": 50.0
+      }
+    ],
+    "computed_statistics": {
+      "effects": [
+        {
+          "metric": "hardness",
+          "left_group": "control",
+          "right_group": "treated",
+          "comparison_type": "two_group_difference",
+          "source_left": [
+            {
+              "file": "examples\\readings.csv",
+              "row": 2,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 3,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 4,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 5,
+              "sheet": null
+            }
+          ],
+          "source_right": [
+            {
+              "file": "examples\\readings.csv",
+              "row": 6,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 7,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 8,
+              "sheet": null
+            },
+            {
+              "file": "examples\\readings.csv",
+              "row": 9,
+              "sheet": null
+            }
+          ],
+          "n_left_rows": 4,
+          "n_right_rows": 4,
+          "mean_left": 10.05,
+          "mean_right": 19.9625,
+          "mean_difference_right_minus_left": 9.9125,
+          "relative_difference": 0.986318408,
+          "ci95_left": {
+            "low": 9.8446027832,
+            "high": 10.2553972168,
+            "df": 3,
+            "method": "lookup t(0.975, floor(df))"
+          },
+          "ci95_right": {
+            "low": -11.897738459,
+            "high": 51.822738459,
+            "df": 3,
+            "method": "lookup t(0.975, floor(df))"
+          },
+          "cohens_d_pooled": 0.7000198111,
+          "hedges_g": 0.6087128792,
+          "welch_mean_difference_ci95": {
+            "low": -21.948400531512892,
+            "high": 41.77340053151289,
+            "df": 3.000249368914383,
+            "critical_df_lookup": 3,
+            "method": "lookup t(0.975, floor(df))"
+          },
+          "uncertainty_scope": "row-level intervals under the declared table mapping; no new independent experimental units inferred",
+          "effect_formula": "right mean - left mean; pooled SD / Hedges correction when n>=2; Welch interval for mean difference",
+          "not_causal_effect": true,
+          "suspicious_point_influence": {
+            "response": "hardness",
+            "left_group": {
+              "batch": "A"
+            },
+            "right_group": {
+              "batch": "B"
+            },
+            "primary_all_rows_mean_delta": 9.912499999999998,
+            "sensitivity_without_flagged_mean_delta": -0.09999999999999964,
+            "flagged_row_indices": [
+              9
+            ],
+            "all_rows_retained_in_primary": true,
+            "note": "influence analysis only; dropping flagged points is not default data cleaning or a confirmed correction"
+          }
+        }
+      ],
+      "spc": [],
+      "trend_rows": [
+        [
+          {
+            "file": "examples\\readings.csv",
+            "row": 2,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 3,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 4,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 5,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 6,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 7,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 8,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          }
+        ]
+      ]
+    },
+    "inferences": [
+      {
+        "kind": "unverified_hypothesis",
+        "hypothesis_id": "row-9-hardness-physical:technical"
+      },
+      {
+        "kind": "unverified_hypothesis",
+        "hypothesis_id": "row-9-hardness-physical:methodological"
+      },
+      {
+        "kind": "unverified_hypothesis",
+        "hypothesis_id": "row-9-hardness:technical"
+      },
+      {
+        "kind": "unverified_hypothesis",
+        "hypothesis_id": "row-9-hardness:methodological"
+      }
+    ]
+  },
+  "effect_sizes": [
+    {
+      "metric": "hardness",
+      "left_group": "control",
+      "right_group": "treated",
+      "comparison_type": "two_group_difference",
+      "source_left": [
+        {
+          "file": "examples\\readings.csv",
+          "row": 2,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 3,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 4,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 5,
+          "sheet": null
+        }
+      ],
+      "source_right": [
+        {
+          "file": "examples\\readings.csv",
+          "row": 6,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 7,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 8,
+          "sheet": null
+        },
+        {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        }
+      ],
+      "n_left_rows": 4,
+      "n_right_rows": 4,
+      "mean_left": 10.05,
+      "mean_right": 19.9625,
+      "mean_difference_right_minus_left": 9.9125,
+      "relative_difference": 0.986318408,
+      "ci95_left": {
+        "low": 9.8446027832,
+        "high": 10.2553972168,
+        "df": 3,
+        "method": "lookup t(0.975, floor(df))"
+      },
+      "ci95_right": {
+        "low": -11.897738459,
+        "high": 51.822738459,
+        "df": 3,
+        "method": "lookup t(0.975, floor(df))"
+      },
+      "cohens_d_pooled": 0.7000198111,
+      "hedges_g": 0.6087128792,
+      "welch_mean_difference_ci95": {
+        "low": -21.948400531512892,
+        "high": 41.77340053151289,
+        "df": 3.000249368914383,
+        "critical_df_lookup": 3,
+        "method": "lookup t(0.975, floor(df))"
+      },
+      "uncertainty_scope": "row-level intervals under the declared table mapping; no new independent experimental units inferred",
+      "effect_formula": "right mean - left mean; pooled SD / Hedges correction when n>=2; Welch interval for mean difference",
+      "not_causal_effect": true,
+      "suspicious_point_influence": {
+        "response": "hardness",
+        "left_group": {
+          "batch": "A"
+        },
+        "right_group": {
+          "batch": "B"
+        },
+        "primary_all_rows_mean_delta": 9.912499999999998,
+        "sensitivity_without_flagged_mean_delta": -0.09999999999999964,
+        "flagged_row_indices": [
+          9
+        ],
+        "all_rows_retained_in_primary": true,
+        "note": "influence analysis only; dropping flagged points is not default data cleaning or a confirmed correction"
+      }
+    }
+  ],
+  "statistical_process_control": [],
+  "measurement_tables": {
+    "source_rows": 8,
+    "original_values_retained": true,
+    "rows_with_parse_problems": 0,
+    "row_schema": [
+      {
+        "row_index": 2,
+        "original": {
+          "sample": "S1",
+          "batch": "A",
+          "cycle": "1",
+          "hardness": "10.0",
+          "group": "control"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 2,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 3,
+        "original": {
+          "sample": "S2",
+          "batch": "A",
+          "cycle": "2",
+          "hardness": "10.1",
+          "group": "control"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 3,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 4,
+        "original": {
+          "sample": "S3",
+          "batch": "B",
+          "cycle": "3",
+          "hardness": "9.9",
+          "group": "control"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 4,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 5,
+        "original": {
+          "sample": "S4",
+          "batch": "B",
+          "cycle": "4",
+          "hardness": "10.2",
+          "group": "control"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 5,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 6,
+        "original": {
+          "sample": "S5",
+          "batch": "B",
+          "cycle": "5",
+          "hardness": "9.8",
+          "group": "treated"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 6,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 7,
+        "original": {
+          "sample": "S6",
+          "batch": "B",
+          "cycle": "6",
+          "hardness": "10.0",
+          "group": "treated"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 7,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 8,
+        "original": {
+          "sample": "S7",
+          "batch": "B",
+          "cycle": "7",
+          "hardness": "10.05",
+          "group": "treated"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 8,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      },
+      {
+        "row_index": 9,
+        "original": {
+          "sample": "S8",
+          "batch": "B",
+          "cycle": "8",
+          "hardness": "50.0",
+          "group": "treated"
+        },
+        "source": {
+          "file": "examples\\readings.csv",
+          "row": 9,
+          "sheet": null
+        },
+        "parse_problems": [],
+        "cell_kinds": {
+          "sample": {
+            "kind": "category"
+          },
+          "batch": {
+            "kind": "category"
+          },
+          "cycle": {
+            "kind": "measurement",
+            "unit": "cycle"
+          },
+          "hardness": {
+            "kind": "measurement",
+            "unit": "MPa"
+          },
+          "group": {
+            "kind": "category"
+          }
+        }
+      }
+    ],
+    "all_original_rows_even_when_flagged": true
+  },
+  "evidence_and_risks": {
+    "detector": {},
+    "comparisons": [
+      {
+        "metric": "hardness",
+        "left_group": "control",
+        "right_group": "treated",
+        "comparison_type": "two_group_difference",
+        "source_left": [
+          {
+            "file": "examples\\readings.csv",
+            "row": 2,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 3,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 4,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 5,
+            "sheet": null
+          }
+        ],
+        "source_right": [
+          {
+            "file": "examples\\readings.csv",
+            "row": 6,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 7,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 8,
+            "sheet": null
+          },
+          {
+            "file": "examples\\readings.csv",
+            "row": 9,
+            "sheet": null
+          }
+        ],
+        "n_left_rows": 4,
+        "n_right_rows": 4,
+        "mean_left": 10.05,
+        "mean_right": 19.9625,
+        "mean_difference_right_minus_left": 9.9125,
+        "relative_difference": 0.986318408,
+        "ci95_left": {
+          "low": 9.8446027832,
+          "high": 10.2553972168,
+          "df": 3,
+          "method": "lookup t(0.975, floor(df))"
+        },
+        "ci95_right": {
+          "low": -11.897738459,
+          "high": 51.822738459,
+          "df": 3,
+          "method": "lookup t(0.975, floor(df))"
+        },
+        "cohens_d_pooled": 0.7000198111,
+        "hedges_g": 0.6087128792,
+        "welch_mean_difference_ci95": {
+          "low": -21.948400531512892,
+          "high": 41.77340053151289,
+          "df": 3.000249368914383,
+          "critical_df_lookup": 3,
+          "method": "lookup t(0.975, floor(df))"
+        },
+        "uncertainty_scope": "row-level intervals under the declared table mapping; no new independent experimental units inferred",
+        "effect_formula": "right mean - left mean; pooled SD / Hedges correction when n>=2; Welch interval for mean difference",
+        "not_causal_effect": true,
+        "suspicious_point_influence": {
+          "response": "hardness",
+          "left_group": {
+            "batch": "A"
+          },
+          "right_group": {
+            "batch": "B"
+          },
+          "primary_all_rows_mean_delta": 9.912499999999998,
+          "sensitivity_without_flagged_mean_delta": -0.09999999999999964,
+          "flagged_row_indices": [
+            9
+          ],
+          "all_rows_retained_in_primary": true,
+          "note": "influence analysis only; dropping flagged points is not default data cleaning or a confirmed correction"
+        }
+      }
+    ],
+    "spc": [],
+    "do_not_delete_anomalies_by_default": true,
+    "causal_boundary": "association/chronology/control differences alone do not establish causality"
+  },
+  "confirmation_items": [
+    {
+      "row": 9,
+      "response": "hardness",
+      "rule": "declared_physical_range",
+      "source": {
+        "file": "examples\\readings.csv",
+        "row": 9,
+        "sheet": null
+      },
+      "review_not_delete": true
+    },
+    {
+      "row": 9,
+      "response": "hardness",
+      "rule": "far_out_iqr_3.0+robust_mad_z_gt_3.5",
+      "source": {
+        "file": "examples\\readings.csv",
+        "row": 9,
+        "sheet": null
+      },
+      "review_not_delete": true
+    }
+  ],
+  "reproducibility": {
+    "engine": "scripts/result_analysis.py + result_diagnostics.py",
+    "formula_version": "robust_IQR_MAD_SPC_OLS_effects/v2",
+    "deterministic": true,
+    "seed": null,
+    "source_record": {
+      "source_path": "examples\\readings.csv",
+      "format": ".csv",
+      "sheet": null,
+      "mat_variable": null,
+      "n_rows": 8,
+      "limits": [],
+      "sha256": "2eabc28ec53309a2a00bcce94656487b42b04beed45f409745e80dafe2f46ba8"
+    },
+    "spec_sha256": "a7ead2a229d5d50c397225143f14e0edd8b94d8eef74cc30bd681be4811435fc",
+    "engine_sha256": {
+      "result_analysis.py": "cbc384c0dd32ef6abf6880a1e050f24b578dc12a29e744c667ddfb3ebf468f52",
+      "result_diagnostics.py": "c49ac385f0b633e88d91121cc472a5a9c8d383baa6ccb1d2d4d57abb0d62b202"
+    },
+    "runtime_versions": {
+      "python": "3.14.2",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "openpyxl": null,
+      "scipy": null,
+      "numpy": null
+    },
+    "inline_rows_sha256": null,
+    "budgets": {
+      "timeout_seconds": 840,
+      "max_source_bytes": 67108864,
+      "max_rows": 250000
+    },
+    "partial_delivery_early": true
+  },
+  "reference_methods": [
+    {
+      "name": "NIST control charts and 3 sigma/sequence investigations",
+      "source": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm",
+      "implemented_here": "independently declared baseline centerline/sigma, declared order, 3 sigma, same-side runs, monotonic run"
+    },
+    {
+      "name": "robust IQR/MAD, effect size and influence sensitivity",
+      "source": "local pure-Python result_diagnostics implementation",
+      "implemented_here": "grouped robust fences, robust effects, paired/unpaired uncertainty, all-row versus flagged-exclusion sensitivity"
+    }
+  ],
+  "case_id": "illustrative-result-analysis",
+  "output_contract_audit": {
+    "declared_fields": [
+      "interpretation",
+      "evidence_and_risks",
+      "confirmation_items"
+    ],
+    "bound_fields": [
+      "interpretation",
+      "evidence_and_risks",
+      "confirmation_items"
+    ],
+    "null_fields": [],
+    "nested_templates": [],
+    "unbound_fields": [],
+    "all_declared_fields_present": true
+  },
+  "run_record": {
+    "record_path": "run-record.json",
+    "completed": true
+  }
+}

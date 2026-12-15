@@ -1,0 +1,74 @@
+{
+  "schema_version": "scicode-independent-verification/v1",
+  "passed": true,
+  "checks": {
+    "first_exit_clean": true,
+    "second_exit_clean": true,
+    "cold_imports": true,
+    "deterministic_result_and_analysis": true,
+    "really_executed": true,
+    "no_shell": true,
+    "independent_validation_passed": true,
+    "all_contract_fields": true,
+    "engine_beats_case": true,
+    "case_value_preserved": true,
+    "unknown_null_and_limited": true,
+    "golden_mean": true,
+    "welch_anchor": true,
+    "artifacts_exist": true,
+    "svg_traceable": true,
+    "generate_only_honest": true,
+    "execution_duration_logged_separately": true,
+    "refusal_has_complete_contract": true,
+    "refusal_execution_shape": true,
+    "contract_provenance_explicit": true,
+    "sqlite_deadline_recorded": true,
+    "isolation_hardening_recorded": true,
+    "package_text_budget": true
+  },
+  "cold_imports": [
+    {
+      "module": "codegen.py",
+      "exit_code": 0,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "module": "runner.py",
+      "exit_code": 0,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "module": "validator.py",
+      "exit_code": 0,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "module": "scicode.py",
+      "exit_code": 0,
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "evidence": {
+    "result_sha256": "f1c3e20bca2910d31c8fe7aca53ca9b87a4331d208ba170b9661c539bd3bcae6",
+    "analysis_sha256": "3a005968a9514c06481f49b4e2fbc1c6f1480c9074e5623690c9a8b91af49d9d",
+    "code_sha256": "0136e54e2e4ac3a35bfcd3e44e2c87493b93d716feda553a511e534ada8a8922",
+    "validation": {
+      "passed": 35,
+      "failed": 0
+    },
+    "missing_contract_fields": [],
+    "missing_artifacts": [],
+    "refusal_contract_complete": true,
+    "refusal_execution_shape": true
+  },
+  "package": {
+    "files": 17,
+    "bytes": 228315,
+    "issues": [],
+    "passed": true
+  }
+}

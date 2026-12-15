@@ -1,0 +1,62 @@
+{
+  "schema_version": "scicode-content-v2-change-report/v1",
+  "package": "p73-db-query-content-v2",
+  "baseline_package": "p73-db-query-v2",
+  "challenge_id": "challenge-9ec929fe",
+  "scope": {
+    "original_packages_preserved": true,
+    "git_operations": false,
+    "submission_performed": false,
+    "official_cases_executed": false,
+    "test_artifacts_use_temporary_directories": true
+  },
+  "historical_best": {
+    "attempt_id": 102209,
+    "score": 71,
+    "package": "p73-db-query",
+    "evidence": "submission_receipts/p73-db-query-challenge-9ec929fe-receipt.json",
+    "note": "Attempt 102209 is the historical 71-point submission. Attempt 139552 scored 69 and used a different package (playground-arm.zip)."
+  },
+  "reproduced_gap": {
+    "area": "silent_derived_statistic_errors",
+    "evidence": "In p73-db-query-v2, a synthetic cleaned.csv with x=[1,3], y=[4,6] and deliberately wrong sample_sd/min/median/max/q1/q3, group mean, and Pearson r still returned validation.status=passed (11 passed, 0 failed). Only means, row counts, hashes and contract structure were checked.",
+    "rubric_relevance": "The official task explicitly penalizes code that runs but silently computes wrong statistics and requires independently checkable numerical results."
+  },
+  "changes": [
+    {
+      "area": "descriptive_summary_verification",
+      "files": ["scripts/validator.py"],
+      "after": "Independently recompute n, mean, sample standard deviation, min, median, max, and inclusive Q1/Q3 from cleaned.csv with finite-number checks and tolerance-based comparison."
+    },
+    {
+      "area": "group_summary_verification",
+      "files": ["scripts/validator.py"],
+      "after": "Recompute group names, group row counts, valid n and complete descriptive summaries from cleaned.csv; missing or misassigned groups fail by name."
+    },
+    {
+      "area": "correlation_verification",
+      "files": ["scripts/validator.py"],
+      "after": "Recompute paired n and Pearson r from cleaned.csv; incorrect or fabricated correlation values fail validation."
+    },
+    {
+      "area": "regression_and_delivery",
+      "files": ["scripts/test_scicode.py", "SKILL.md", "examples/example-result.json", "examples/bench-report.json", "examples/verification-report.json", "GITHUB_URL.txt"],
+      "after": "Add a targeted corrupted-derived-statistics regression, synchronize documentation, refresh the real synthetic example and measured reports, and point the optional GitHub path at this new package directory."
+    }
+  ],
+  "verification": {
+    "unit_tests": {"passed": 36, "of": 36},
+    "functional_scenarios": {"passed": 27, "of": 27},
+    "independent_checks": {"passed": 22, "of": 22},
+    "cold_imports": {"passed": 4, "of": 4},
+    "example": {"status": "clean", "independent_validation_passed": 35, "failed": 0},
+    "targeted_regression": "The same corrupted payload that passed v2 now fails with summary_recomputed, grouped_summary and correlation_recomputed findings."
+  },
+  "expected_score_impact": "No platform score is claimed. The change targets result correctness and verifiability by blocking silently wrong descriptive/group/correlation outputs; it should not alter valid calculations or the public spec interface.",
+  "known_limits": [
+    "Official fixed cases and hidden whiteboards were not available or executed.",
+    "Welch t/p is not independently recomputed; existing generator calculation and golden anchors remain in force.",
+    "The inclusive quartile convention is shared with the generator, so this check detects inconsistent execution/output rather than proving that the chosen convention matches every scientific domain.",
+    "The GitHub path is prepared for publication but this task did not push or modify the GitHub export."
+  ]
+}

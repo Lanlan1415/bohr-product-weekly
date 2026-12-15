@@ -1,0 +1,25 @@
+{
+  "case_id": "synthetic-logic-v2-example",
+  "example_only": true,
+  "design": "observational cohort",
+  "output_contract": {
+    "required": ["case_id", "status", "audit_report", "argument_map", "input_validation"],
+    "optional": ["custom_missing"]
+  },
+  "manuscript_text": "Synthetic example only — not an official case or prepared answer.\n\nAbstract\nCoaching increased daily step counts in adults.\n\n1 Introduction\nWe aim to compare daily step counts between coached and self-directed walking.\n\n2 Study Design: A Prospective Cohort\nWe observed adults who chose coached or self-directed walking.\n\n3 Findings\nThere was no significant increase in daily step counts between the groups.\n\n4 Concluding Remarks\nCoaching increased daily step counts in adults.\n",
+  "paragraphs": [
+    {
+      "id": "p-conclusion",
+      "section": "4 Concluding Remarks",
+      "text": "Coaching increased daily step counts in adults.",
+      "claims": [
+        {
+          "claim": "Coaching increased daily step counts in adults.",
+          "support": "There was no significant increase in daily step counts between the groups.",
+          "strength": "strong",
+          "support_strength": "weak"
+        }
+      ]
+    }
+  ]
+}
