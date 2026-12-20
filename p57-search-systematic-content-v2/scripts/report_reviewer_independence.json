@@ -1,0 +1,40 @@
+{
+  "schema_version": "systematic-reviewer-independence/v1",
+  "fixture": "synthetic_not_official",
+  "scenarios": [
+    {
+      "scenario": "invalid_vote_then_valid_correction_completes",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "exclusion_without_reason_then_valid_correction_completes",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "conflicting_valid_votes_are_never_silently_overwritten",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "invalid_voter_cannot_adjudicate_same_cluster_stage",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "invalid_fulltext_voter_cannot_adjudicate_fulltext",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "truly_independent_adjudicator_still_completes",
+      "pass": true,
+      "why": ""
+    }
+  ],
+  "totals": {
+    "passed": 6,
+    "of": 6
+  }
+}
