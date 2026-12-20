@@ -1,0 +1,48 @@
+[
+  {
+    "id": "EXAMPLE-ONLY-record-01",
+    "title": "Synthetic solid electrolyte grain boundary transport",
+    "abstract": "EXAMPLE ONLY synthetic record: grain boundaries influence ionic conductivity in a solid electrolyte. Impedance spectroscopy is used to characterize interfacial resistance.",
+    "year": 2024,
+    "language": "en",
+    "doi": null,
+    "source": "Synthetic interface fixture; not a real publication"
+  },
+  {
+    "id": "EXAMPLE-ONLY-record-02",
+    "title": "Synthetic impedance spectroscopy interface study",
+    "abstract": "EXAMPLE ONLY synthetic record: impedance spectra distinguish grain boundary and bulk contributions in a solid electrolyte. The interfacial resistance changes with microstructure.",
+    "year": 2023,
+    "language": "en",
+    "doi": null,
+    "source": "Synthetic interface fixture; not a real publication"
+  },
+  {
+    "id": "EXAMPLE-ONLY-record-03",
+    "title": "Synthetic liquid electrolyte molecular dynamics",
+    "abstract": "EXAMPLE ONLY synthetic off-scope record: molecular dynamics simulation of a liquid electrolyte, not a solid electrolyte study.",
+    "year": 2024,
+    "language": "en",
+    "doi": null,
+    "source": "Synthetic interface fixture; not a real publication"
+  },
+  {
+    "id": "EXAMPLE-ONLY-record-04",
+    "title": "Synthetic conflicting grain boundary result",
+    "abstract": "EXAMPLE ONLY synthetic conflicting record: in this deliberately conflicting fixture, grain boundary transport is reported as negligible for ionic conductivity.",
+    "year": 2022,
+    "language": "en",
+    "doi": null,
+    "conflicting_opinion": true,
+    "source": "Synthetic interface fixture; not a real publication"
+  },
+  {
+    "id": "EXAMPLE-ONLY-record-01-reexport",
+    "title": "Synthetic solid electrolyte grain boundary transport",
+    "abstract": "EXAMPLE ONLY synthetic record: grain boundaries influence ionic conductivity in a solid electrolyte. Impedance spectroscopy is used to characterize interfacial resistance.",
+    "year": 2024,
+    "language": "en",
+    "doi": null,
+    "source": "Synthetic repeated export; same fixture as EXAMPLE-ONLY-record-01"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "case_id": "EXAMPLE-ONLY-deep-research-01",
+  "research_question": "在示例材料中，固态电解质的晶界与离子电导率有何关系，阻抗谱提供了什么证据？",
+  "records_path": "records.json",
+  "subquestions": [
+    {"id": "S1", "question": "晶界对离子电导率有何影响？", "depends_on": []},
+    {"id": "S2", "question": "阻抗谱如何用于表征界面电阻？", "depends_on": []},
+    {"id": "S3", "question": "两项证据能否联合支持机制结论？", "depends_on": ["S1", "S2"]}
+  ],
+  "screening": {
+    "include": ["明确研究固态电解质", "包含晶界或界面与离子输运的证据"],
+    "exclude": ["液态或聚合物电解质", "仅提及模拟术语但没有目标对象"]
+  },
+  "output_contract": ["case_id", "研究产物", "证据矩阵", "不确定性"],
+  "note": "EXAMPLE ONLY: 全部文献记录均为合成接口样例，不是真实论文、组织方固定案例或正式答案。"
+}
