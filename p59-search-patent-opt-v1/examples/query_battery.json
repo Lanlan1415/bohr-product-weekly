@@ -1,0 +1,33 @@
+{
+  "queries": [
+    {
+      "id": "number",
+      "label": "号码定位",
+      "query": "US 10,132,852 B2"
+    },
+    {
+      "id": "topic-patent",
+      "label": "主题专利",
+      "query": {
+        "all": ["graphene coating"],
+        "document_type": "patent",
+        "require_fields": ["publication_number", "priority_date", "claim_version", "source"]
+      }
+    },
+    {
+      "id": "topic-paper",
+      "label": "比较论文",
+      "query": {
+        "all": ["graphene"],
+        "document_type": "technical_paper"
+      }
+    },
+    {
+      "id": "coverage-gap",
+      "label": "明确无命中面",
+      "query": {
+        "all": ["unobtainium"]
+      }
+    }
+  ]
+}

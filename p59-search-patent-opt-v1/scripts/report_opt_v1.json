@@ -1,0 +1,50 @@
+{
+  "schema_version": "patent-opt-smoke/v1",
+  "fixture_notice": "EXAMPLE ONLY; synthetic fixtures, not official/hidden cases or legal opinions",
+  "scenarios": [
+    {
+      "scenario": "number_kind_collision_and_no_substitution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "dates_missing_and_independent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "families_separate_and_query_battery_union",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "claim_version_conflict_is_not_an_authoritative_version",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "single_and_missing_claim_versions_are_not_conflicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "battery_field_evidence_union_survives_different_probes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "battery_order_does_not_change_conflict_or_evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "current_status_needs_status_token_official_type_and_date",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "totals": {
+    "passed": 8,
+    "of": 8
+  }
+}
