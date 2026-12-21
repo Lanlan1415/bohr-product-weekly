@@ -1,0 +1,187 @@
+{
+  "schema_version": "p61-v3-example-only-smoke/v1",
+  "passed": 35,
+  "of": 35,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "no_cache_files",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_symlinks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_count_le_50",
+      "pass": true,
+      "detail": "15"
+    },
+    {
+      "check": "resource_each_le_500kb",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_total_le_2mb",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "path_case_exit_0",
+      "pass": true,
+      "detail": "exit=0 stderr="
+    },
+    {
+      "check": "single_line_json_stdout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_traceback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "case_id_and_contract",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unknown_contract_null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "recursive_formats_loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "content_hash_dedup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cross_source_doi_merge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "source_identity_not_collapsed",
+      "pass": true,
+      "detail": "{\"identified_records\": 4, \"rejected_records\": 0, \"valid_records\": 4, \"filtered_records\": 0, \"included_source_records\": 4, \"unique_works\": 3, \"duplicate_observations\": 1, \"single_source_works\": 2, \"multi_source_works\": 1, \"equations\": [{\"name\": \"input_closure\", \"left\": 4, \"right\": 4, \"closed\": true}, {\"name\": \"screening_closure\", \"left\": 4, \"right\": 4, \"closed\": true}, {\"name\": \"dedup_closure\", \"left\": 4, \"right\": 4, \"closed\": true}, {\"name\": \"overlap_partition\", \"left\": 3, \"right\": 3, \"closed\": true}], \"closed\": true}"
+    },
+    {
+      "check": "count_closure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "reference_graph_retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "reference_graph_not_answer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "four_workflows_mapped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "incremental_state_local",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "path_locators_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "raw_response_not_copied",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "result_size_bounded",
+      "pass": true,
+      "detail": "61298"
+    },
+    {
+      "check": "generated_query_not_execution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat_byte_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "compact_mode",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "on_demand_reader",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "hash_mismatch_refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_graph_null_limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_state_null_limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "v1_inline_exit_0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "v1_inline_regression_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "inline_example_counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "legacy_interface_smoke",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_sources_exit_5_contract",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_network_imports",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "notes": [
+    "EXAMPLE ONLY synthetic materials; no organizer or hidden case was accessed.",
+    "This is local verification, not a platform score or official fixed-case result."
+  ]
+}
