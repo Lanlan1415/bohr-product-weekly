@@ -1,0 +1,15 @@
+{"fields": [
+  {"field_id": "F1", "topic": "sample_size", "value": "120 participants (ages 18-65, two clinics, 2023)",
+   "status": "reported",
+   "value_quote": "We recruited 120 participants aged 18-65 from two clinics in 2023",
+   "conditions": [{"text": "adult cohort in 2023", "quote": "120 participants aged 18-65 from two clinics in 2023"}],
+   "conditions_note": ""},
+  {"field_id": "F2", "topic": "conclusion_metric", "value": "median waiting time -12% vs FIFO baseline (p = 0.04)",
+   "status": "hedged",
+   "value_quote": "may reduce median waiting time by 12% compared with the FIFO baseline (p = 0.04)",
+   "conditions": [{"text": "compared with FIFO baseline", "quote": "compared with the FIFO baseline"}],
+   "conditions_note": ""},
+  {"field_id": "F3", "topic": "energy_consumption", "value": "", "status": "not_reported",
+   "value_quote": "", "conditions": [],
+   "conditions_note": "source states energy consumption was not measured (last sentence); searched methods and results"}
+]}

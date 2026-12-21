@@ -1,0 +1,5 @@
+{
+  "case_id": "EXAMPLE-ONLY-r05-minimal",
+  "materials": {"source_text": "source.txt"},
+  "output_contract": {"fields": ["fields", "evidence_ledger", "extraction_audit"]}
+}

@@ -1,0 +1,12 @@
+{
+  "required": [
+    "case_id", "fields", "evidence_ledger", "extraction_audit",
+    "limitations", "status", "status_reason", "sources", "uncertainty",
+    "change_records"
+  ],
+  "lists": [
+    "fields", "evidence_ledger", "limitations", "sources", "uncertainty",
+    "change_records"
+  ],
+  "notes": "fields[i] = {field_id, topic, value, status: reported|hedged|not_reported, value_quote<=80ch, conditions[{text, quote}], conditions_note}; every quote must verify against source; hedge words force status=hedged"
+}

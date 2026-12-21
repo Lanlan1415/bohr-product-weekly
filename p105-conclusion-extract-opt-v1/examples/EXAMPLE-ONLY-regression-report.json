@@ -1,0 +1,74 @@
+{
+  "suite": "EXAMPLE ONLY target/status regression",
+  "passed": 13,
+  "total": 13,
+  "failed": 0,
+  "note": "Synthetic checks only; quote pass is not scientific correctness.",
+  "checks": [
+    {
+      "name": "EXAMPLE ONLY clean synthetic draft",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "missing requested field",
+      "pass": true,
+      "detail": "calibration: requested field is missing -- emit a classified gap"
+    },
+    {
+      "name": "duplicate field id",
+      "pass": true,
+      "detail": "sample_size: duplicate field_id"
+    },
+    {
+      "name": "not_reported with value",
+      "pass": true,
+      "detail": "energy: not_reported cannot carry a value/scalar"
+    },
+    {
+      "name": "one-sided conflict",
+      "pass": true,
+      "detail": "conflict: source_conflict needs quotes from both sides"
+    },
+    {
+      "name": "same-location conflict",
+      "pass": true,
+      "detail": "conflict: source_conflict needs two distinct source locations"
+    },
+    {
+      "name": "wrong conflict quote",
+      "pass": true,
+      "detail": "conflict: conflict side 2 quote not found in source"
+    },
+    {
+      "name": "condition reported but empty",
+      "pass": true,
+      "detail": "sample_size: experimental_condition=reported but has no value/summary"
+    },
+    {
+      "name": "condition state contradiction",
+      "pass": true,
+      "detail": "sample_size: experimental_condition=not_reported but carries a value/summary\nsample_size: experimental_condition=not_reported needs search_note"
+    },
+    {
+      "name": "condition binding absent",
+      "pass": true,
+      "detail": "sample_size: no conditions quoted and no conditions_note"
+    },
+    {
+      "name": "value quote remains hedge_guard responsibility",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "assembler partial on missing target",
+      "pass": true,
+      "detail": "status=partial entries=4 quotes=4 errors=2 mirrored=0\n"
+    },
+    {
+      "name": "assembler partial on wrong value quote",
+      "pass": true,
+      "detail": "status=partial entries=5 quotes=2 errors=3 mirrored=0\n"
+    }
+  ]
+}
