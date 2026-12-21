@@ -1,0 +1,66 @@
+{
+  "schema_version": "latex-dec-regression/v1",
+  "fixtures_are_synthetic": true,
+  "real_compile_requested": false,
+  "scenarios": [
+    {
+      "scenario": "cold_import",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "static_honest_partial",
+      "pass": true,
+      "detail": "rc=3"
+    },
+    {
+      "scenario": "contract_top_and_nested",
+      "pass": true,
+      "detail": "['boundary', 'build', 'build_report', 'case_id', 'changes', 'compilation_attempted', 'deliverable', 'errors', 'evidence', 'evidence_map', 'findings', 'human_review_items', 'limits', 'method', 'output_contract', 'pdf', 'pdf_generated', 'result', 'runtime', 'schema_version', 'section', 'skill', 'skill_version', 'source_files', 'source_manifest', 'static_summary', 'status', 'status_notes', 'title', 'uncertainty', 'unknown_panel', 'unknown_scalar', 'warnings']"
+    },
+    {
+      "scenario": "source_reports_and_preview_claim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "static_deterministic_and_stale_removed",
+      "pass": true,
+      "detail": "rc=3, deterministic=True"
+    },
+    {
+      "scenario": "hostile_static_localization",
+      "pass": true,
+      "detail": "['env_mismatch', 'ref_undefined', 'table_column_mismatch']"
+    },
+    {
+      "scenario": "refuse_bad_json",
+      "pass": true,
+      "detail": "rc=5"
+    },
+    {
+      "scenario": "refuse_missing_project_contract",
+      "pass": true,
+      "detail": "rc=5"
+    },
+    {
+      "scenario": "list_contract",
+      "pass": true,
+      "detail": "rc=3"
+    },
+    {
+      "scenario": "manual_engine_command",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "stale_pdf_not_reused",
+      "pass": true,
+      "detail": "failed"
+    }
+  ],
+  "totals": {
+    "passed": 11,
+    "of": 11
+  }
+}

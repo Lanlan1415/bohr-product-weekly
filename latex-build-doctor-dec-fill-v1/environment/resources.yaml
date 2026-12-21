@@ -1,0 +1,41 @@
+# latex-build-doctor 资源清单（2026-12 回补版）
+# 入口约定：所有捆绑文件相对本目录的上级，即 Skill 根目录。
+# Python >= 3.10，纯标准库；无网络访问；无第三方依赖。
+entry_point: SKILL.md
+files:
+  - SKILL.md                        # 主入口：稳定编译协议、统一入口、降级与恢复
+  - USAGE.md                        # 使用与方法说明
+  - GITHUB_URL.txt                  # 正式发布地址（主智能体填写）
+  - SUBMISSION.md                   # 提交说明与真实验证记录（若发布流程要求）
+  - evaluation/paired_comparison.md # 配对对照方法与边界
+  - examples/example-01.md          # 合成示例，不是官方案例答案
+  - references/error-playbook.md    # 错误/警告识别与修复模板
+  - references/build-protocol.md    # 编译轮次协议与收敛判定
+  - references/output-contract.md   # result.json 与交付物
+  - references/rubric-checklist.md  # 题面四问与交付自查
+  - scripts/texcase.py              # 统一入口：真实编译/静态降级/契约镜像/产物收集
+  - scripts/detect_tex.py           # TeX 工具探测
+  - scripts/build_loop.py           # 历史稳定轮次协议 + 陈旧 PDF 清理
+  - scripts/parse_log.py            # .log/.blg 全量定位
+  - scripts/static_check.py         # 静态源码检查
+  - scripts/repro_record.py         # 工具/包/字体/命令/哈希复现记录
+  - scripts/selftest.py             # 离线公开回归
+  - scripts/bench_texcase.py        # 接口回归；--real 执行真实 TeX 编译
+  - scripts/report_texcase.json     # 最近一次作者侧回归结果（非平台分数）
+runtime:
+  python: ">=3.10"
+  stdlib_only: true
+  network: false
+optional_tools:
+  - name: pdflatex
+    purpose: 首选真实编译引擎
+    missing_behavior: 尝试 latexmk/xelatex/tectonic；全缺则静态降级
+  - name: latexmk
+    purpose: 轮次调度
+    missing_behavior: 手动 pass1 -> bibtex -> pass2 -> pass3
+  - name: bibtex / biber
+    purpose: 参考文献编译
+    missing_behavior: 如实记录缺失和未解析 citation
+  - name: pdftoppm / magick / ghostscript / mutool
+    purpose: 真实 PDF -> PNG 预览
+    missing_behavior: 只交付 PDF，并说明未生成预览
