@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "document_id": "D1",
+      "publication_type": "journal_article",
+      "version": "v2",
+      "peer_review_status": "peer_reviewed",
+      "retraction_status": "not_checked",
+      "full_text_available": true,
+      "paragraphs": [
+        {
+          "paragraph_id": "P1",
+          "page": 7,
+          "section": "Results",
+          "text": "Treatment A was associated with 12% higher uptake than Treatment B (p = 0.002) in mice at 24 h."
+        }
+      ]
+    }
+  ]
+}

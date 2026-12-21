@@ -1,0 +1,55 @@
+{
+  "schema_version": "verify-bench-v2/local/1",
+  "challenge_id": "challenge-cbe96f01",
+  "package": "p106-claim-verify-v2",
+  "source": "Local synthetic regression suites; not an official platform score.",
+  "command": "python -I scripts/bench_v2.py --suite all",
+  "baseline_original_package": {
+    "passed": 16,
+    "total": 16,
+    "failed": 0
+  },
+  "v2": {
+    "passed": 24,
+    "total": 24,
+    "failed": 0,
+    "suites": {
+      "functional": {
+        "passed": 2,
+        "total": 2
+      },
+      "hostile": {
+        "passed": 12,
+        "total": 12
+      },
+      "regression": {
+        "passed": 8,
+        "total": 8
+      },
+      "smoke": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "added_regressions": [
+    "literal context with paragraph bounds remains auditable",
+    "repeated quote exposes all occurrences and requires review",
+    "charspan selects a repeated literal occurrence",
+    "cross-paragraph fabricated context is rejected",
+    "unresolvable evidence cannot support a verdict",
+    "explicit abstract-only sources cannot support strong evidence",
+    "claim-level aggregate verdict is materialized",
+    "legacy contract value cannot replace generated evidence cards"
+  ],
+  "package_size": {
+    "utf8_text_files_excluding_pycache": 29,
+    "bytes_excluding_pycache": 475071,
+    "within_50_files_and_2MB": true
+  },
+  "limitations": [
+    "These tests validate deterministic guards and interfaces, not scientific NLI accuracy.",
+    "No official fixed cases or leaderboard runs were executed.",
+    "The 68.6667 personal best and approximately 240 public submissions were supplied by the user, not remeasured."
+  ]
+}

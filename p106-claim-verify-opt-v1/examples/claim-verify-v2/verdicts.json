@@ -1,0 +1,37 @@
+{
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim_text": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+      "subclaims": [
+        {
+          "sub_id": "C1.1",
+          "kind": "comparison",
+          "statement": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+          "verdict": "supported",
+          "evidence": [
+            {
+              "source_document_id": "D1",
+              "paragraph_id": "P1",
+              "quote": "Treatment A was associated with 12% higher uptake than Treatment B",
+              "charspan": [0, 66]
+            }
+          ],
+          "support_analysis": {
+            "polarity": "same",
+            "comparator": "aligned",
+            "modality": "same",
+            "significance": "aligned",
+            "scope": "aligned",
+            "causality": "associational",
+            "endpoint": "exact",
+            "rationale": "The comparison, magnitude, comparator and 24 h scope are directly stated; the claim does not assert causation."
+          },
+          "evidence_strength": "moderate",
+          "conflicts": [],
+          "cross_document_consistency": "not_assessed"
+        }
+      ]
+    }
+  ]
+}

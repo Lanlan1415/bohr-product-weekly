@@ -1,0 +1,8 @@
+{
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim_text": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h."
+    }
+  ]
+}

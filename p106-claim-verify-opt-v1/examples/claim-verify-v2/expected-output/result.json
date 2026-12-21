@@ -1,0 +1,281 @@
+{
+  "audit_report": [],
+  "case_id": "synthetic-locator-v2-demo",
+  "change_records": [
+    {
+      "action": "decompose_retrieve_adjudicate",
+      "fact_verified_independent_of_text": false,
+      "precedence": "complete context > direct quote > candidate lexical overlap"
+    }
+  ],
+  "checked": {
+    "claim_verdict_counts": {
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "partially_supported": 0,
+      "supported": 1
+    },
+    "claims": 1,
+    "subclaims": 1,
+    "undetermined": 0,
+    "verdict_counts": {
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "partially_supported": 0,
+      "supported": 1
+    }
+  },
+  "claims": [
+    {
+      "aggregate_verdict": "supported",
+      "aggregation_policy": "insufficient_evidence > contradicted > partially_supported > supported",
+      "claim_id": "C1",
+      "claim_text": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+      "subclaims": [
+        {
+          "conflicts": [],
+          "cross_document_consistency": "not_assessed",
+          "evidence": [
+            {
+              "char_end": 66,
+              "char_start": 0,
+              "charspan": [
+                0,
+                66
+              ],
+              "context": "Treatment A was associated with 12% higher uptake than Treatment B (p = 0.002) in mice at 24 h.",
+              "found": true,
+              "match": "verbatim",
+              "match_occurrences": [
+                {
+                  "paragraph_char_end": 66,
+                  "paragraph_char_start": 0
+                }
+              ],
+              "page": 7,
+              "paragraph_char_end": 66,
+              "paragraph_char_start": 0,
+              "paragraph_id": "P1",
+              "paragraph_id_origin": "declared_snapshot",
+              "retrieval_note": "lexical candidate score only; not entailment",
+              "retrieval_overlap": 0.875,
+              "section": "Results",
+              "source_document_id": "D1",
+              "verbatim": "Treatment A was associated with 12% higher uptake than Treatment B"
+            }
+          ],
+          "evidence_basis": {
+            "atomic_judgement_requires_source_scope_review": true,
+            "scope_explicit": true,
+            "source_scope": "document"
+          },
+          "evidence_strength": "moderate",
+          "kind": "comparison",
+          "source_ids": [
+            "D1"
+          ],
+          "statement": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+          "sub_id": "C1.1",
+          "support_analysis": {
+            "causality": "associational",
+            "comparator": "aligned",
+            "endpoint": "exact",
+            "modality": "same",
+            "polarity": "same",
+            "rationale": "The comparison, magnitude, comparator and 24 h scope are directly stated; the claim does not assert causation.",
+            "scope": "aligned",
+            "significance": "aligned"
+          },
+          "unit_conversion_result": null,
+          "verdict": "supported",
+          "verification_status": "evidence_adjudicated"
+        }
+      ],
+      "verification_status": "evidence_adjudicated"
+    }
+  ],
+  "custom_note": "Synthetic example only; not an official case or prepared answer.",
+  "evidence_bounds": {
+    "aggregate_verdict_policy": "insufficient_evidence > contradicted > partially_supported > supported",
+    "direct_quotes_and_context": true,
+    "lexical_match_is_entailment": false,
+    "no_evidence_state": "insufficient_evidence + verification_status=undetermined"
+  },
+  "evidence_cards": [
+    {
+      "conflict_note": null,
+      "conflicts": [],
+      "cross_document_consistency": "not_assessed",
+      "evidence": [
+        {
+          "char_end": 66,
+          "char_start": 0,
+          "charspan": [
+            0,
+            66
+          ],
+          "context": "Treatment A was associated with 12% higher uptake than Treatment B (p = 0.002) in mice at 24 h.",
+          "found": true,
+          "match": "verbatim",
+          "match_occurrences": [
+            {
+              "paragraph_char_end": 66,
+              "paragraph_char_start": 0
+            }
+          ],
+          "page": 7,
+          "paragraph_char_end": 66,
+          "paragraph_char_start": 0,
+          "paragraph_id": "P1",
+          "paragraph_id_origin": "declared_snapshot",
+          "retrieval_note": "lexical candidate score only; not entailment",
+          "retrieval_overlap": 0.875,
+          "section": "Results",
+          "source_document_id": "D1",
+          "verbatim": "Treatment A was associated with 12% higher uptake than Treatment B"
+        }
+      ],
+      "evidence_strength": "moderate",
+      "kind": "comparison",
+      "search_note": null,
+      "searched_sources": null,
+      "statement": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+      "sub_id": "C1.1",
+      "support_analysis": {
+        "causality": "associational",
+        "comparator": "aligned",
+        "endpoint": "exact",
+        "modality": "same",
+        "polarity": "same",
+        "rationale": "The comparison, magnitude, comparator and 24 h scope are directly stated; the claim does not assert causation.",
+        "scope": "aligned",
+        "significance": "aligned"
+      },
+      "unit_conversion": null,
+      "unit_conversion_result": null,
+      "verdict": "supported",
+      "verification_status": "evidence_adjudicated"
+    }
+  ],
+  "fact_verified_independent_of_text": false,
+  "findings": [],
+  "limits": [
+    "This is an NLI-inspired audit, not a learned NLI model. Support dimensions and verdicts are agent judgements; literal source, polarity, numeric, modality and internal-consistency checks are deterministic.",
+    "Metadata-only sources cannot supply quotes. Unavailable full text and unverified DOI/page values remain undetermined; no network verification occurs."
+  ],
+  "ok": true,
+  "output_contract": [
+    "case_id",
+    "claims",
+    "evidence_cards",
+    "result_state",
+    "sources",
+    "custom_note"
+  ],
+  "output_contract_fields": [
+    "case_id",
+    "claims",
+    "evidence_cards",
+    "result_state",
+    "sources",
+    "custom_note"
+  ],
+  "result_state": {
+    "passed": [
+      "C1.1"
+    ],
+    "pending_review": [],
+    "problems": []
+  },
+  "schema_version": "reading-v2-evidence/v1",
+  "section": "claim_verify_v2",
+  "severity_counts": {},
+  "source_quality": [
+    {
+      "full_text_available": true,
+      "peer_review_status": "peer_reviewed",
+      "publication_type": "journal_article",
+      "quality_note": "quality fields are supplied metadata; unreported fields are not inferred",
+      "quote_capable": true,
+      "retraction_status": "not_checked",
+      "sha256": "fdc5cc6d5cbeeeee6c0d4aee33ba38a7b6a2d22fa09f18f3411abbe92a0ebe4f",
+      "source_document_id": "D1",
+      "version": "v2"
+    }
+  ],
+  "sources": [
+    {
+      "quality": {
+        "full_text_available": true,
+        "peer_review_status": "peer_reviewed",
+        "publication_type": "journal_article",
+        "quality_note": "quality fields are supplied metadata; unreported fields are not inferred",
+        "quote_capable": true,
+        "retraction_status": "not_checked",
+        "sha256": "fdc5cc6d5cbeeeee6c0d4aee33ba38a7b6a2d22fa09f18f3411abbe92a0ebe4f",
+        "source_document_id": "D1",
+        "version": "v2"
+      },
+      "sha256": "fdc5cc6d5cbeeeee6c0d4aee33ba38a7b6a2d22fa09f18f3411abbe92a0ebe4f",
+      "source_document_id": "D1"
+    }
+  ],
+  "status": "success",
+  "uncertainty": [],
+  "verification_results": [
+    {
+      "conflict_note": null,
+      "conflicts": [],
+      "cross_document_consistency": "not_assessed",
+      "evidence": [
+        {
+          "char_end": 66,
+          "char_start": 0,
+          "charspan": [
+            0,
+            66
+          ],
+          "context": "Treatment A was associated with 12% higher uptake than Treatment B (p = 0.002) in mice at 24 h.",
+          "found": true,
+          "match": "verbatim",
+          "match_occurrences": [
+            {
+              "paragraph_char_end": 66,
+              "paragraph_char_start": 0
+            }
+          ],
+          "page": 7,
+          "paragraph_char_end": 66,
+          "paragraph_char_start": 0,
+          "paragraph_id": "P1",
+          "paragraph_id_origin": "declared_snapshot",
+          "retrieval_note": "lexical candidate score only; not entailment",
+          "retrieval_overlap": 0.875,
+          "section": "Results",
+          "source_document_id": "D1",
+          "verbatim": "Treatment A was associated with 12% higher uptake than Treatment B"
+        }
+      ],
+      "evidence_strength": "moderate",
+      "kind": "comparison",
+      "search_note": null,
+      "searched_sources": null,
+      "statement": "Treatment A had 12% higher uptake than Treatment B in mice at 24 h.",
+      "sub_id": "C1.1",
+      "support_analysis": {
+        "causality": "associational",
+        "comparator": "aligned",
+        "endpoint": "exact",
+        "modality": "same",
+        "polarity": "same",
+        "rationale": "The comparison, magnitude, comparator and 24 h scope are directly stated; the claim does not assert causation.",
+        "scope": "aligned",
+        "significance": "aligned"
+      },
+      "unit_conversion": null,
+      "unit_conversion_result": null,
+      "verdict": "supported",
+      "verification_status": "evidence_adjudicated"
+    }
+  ]
+}
