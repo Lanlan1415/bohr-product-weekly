@@ -1,0 +1,26 @@
+{
+  "schema_version": "pdf-parse-opt-bench/v1",
+  "fixture_notice": "EXAMPLE ONLY synthetic PDFs; not official answers or scores",
+  "scenarios": [
+    {
+      "scenario": "check_explicit_repeated_header",
+      "pass": true
+    },
+    {
+      "scenario": "check_caption_without_repeated_header",
+      "pass": true
+    },
+    {
+      "scenario": "check_multicolumn_and_scan_boundary",
+      "pass": true
+    },
+    {
+      "scenario": "check_reference_component_locators",
+      "pass": true
+    }
+  ],
+  "totals": {
+    "passed": 4,
+    "of": 4
+  }
+}
