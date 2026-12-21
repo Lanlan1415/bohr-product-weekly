@@ -1,0 +1,102 @@
+{
+  "schema_version": "academic-protocol-smoke/v3",
+  "official_score": false,
+  "example_only": true,
+  "inputs": "all synthetic organizer-local fixtures; no hidden cases",
+  "scenarios": [
+    {
+      "scenario": "directory_cli_no_refusal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "all_five_material_formats_loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "raw_response_ref_hashed_not_duplicated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "source_hash_recomputable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "reference_graph_resolved_and_unresolved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "four_workflows_mapped_not_executed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "incremental_state_retained_read_only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "unknown_contract_null_plus_limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "unknown_protocol_null_plus_limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "case_id_and_contract_preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "no_remote_or_quality_claim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "sidecar_directory_zero_fake_hits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "raw_response_ref_on_demand_fallback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "empty_directory_structured_refusal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "malformed_directory_structured_refusal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "mixed_directory_partial_not_silent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "oversized_material_explicit_limit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "workflow_limit_explicit_not_silent",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "totals": {
+    "passed": 18,
+    "of": 18
+  }
+}

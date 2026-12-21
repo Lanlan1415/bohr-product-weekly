@@ -1,0 +1,26 @@
+{
+  "source": "p66-search-academic-dec-fill-v1",
+  "files": {
+    "GITHUB_URL.txt": "870383f5ef6c00f211974638952ec651cd09d29feb47983e5a6cf5dffea6ea8e",
+    "SKILL.md": "fd2504253b7cea3ec7abc2f443b2db389bb9e34d64d8c1392006e488feaeb429",
+    "SUBMISSION.md": "b4fb9a0a00b1cbc68392217cbae646e4cbdb57c118043b8983c196270bf838f0",
+    "examples/case.json": "080df4b5f3a44541446a84cb4e0e60ec3c61062d5684d058093197006920eec5",
+    "examples/corpus.json": "96de5aec267f29844a8da8b16261e18ab0ec5c55d0a2c164a5b71137c77d0ee8",
+    "examples/query.json": "d89835702fe1b2ac94415b3865ad51709f4730ede894e41800cd2554200c5828",
+    "examples/records.json": "b1a47c40d19288f9f4a94accfdfb201393143e92f1c9cd5e10a4abb60938c98d",
+    "scripts/academic_cli.py": "935a87b88b760762fe4d65d7b43178cb66c5b79ea68b45d54157f31440c8b94b",
+    "scripts/academic_engine.py": "6bb76eb9ab02689116933ba10f17b9d0f99856bff6b53e93615393810bf2f1f7",
+    "scripts/bench_academic.py": "1a112fdd9ae23c85f040acbba93c1e6bb9229d3d846848002767a716a6502756",
+    "scripts/bench_academic_v2.py": "db345b7db32c92dd70b9b5083700564a15847e3b0ba34cc9ae72e86f42ab89fa",
+    "scripts/probe_academic_v2.py": "7be9cda55c0427c420daf55378032140d35c42d15bb2190a3879eaa6f66ea8ed",
+    "scripts/report_academic.json": "7965a45be07be71bbb25528d2c9c69d76aec7d11a52db341e65d71c8a64f7674",
+    "scripts/report_academic_hostile.json": "70d62d1318422933e185664fbb7d60fca1b09e9b9e38cca778cc5f6c63ccd2ca",
+    "scripts/report_academic_smoke.json": "bdca79458d9ee642d177f300dc098bc314ee7b7ad6ad2980b8ac48d0fa872763",
+    "scripts/report_academic_v2.json": "a38fe7eb4c5606cb9b22645a1a634badf5fd015e487748b0ae80d54343e290f3",
+    "scripts/report_dec_fill_smoke.json": "bd30b2315cc89004eb6d1776336bdf428729fd8ce5c1546c531d75cf86acceb3",
+    "scripts/retrieval_common.py": "d06c8d870cd17b79168deac3dc187e2a488326d4c71a75c7b85104e9102e3fc8",
+    "scripts/search.py": "6024dc2ecb84f2b8fcb14ed07cef2751b5933d665fbd66b9ca680306f4c05cc1",
+    "scripts/search_cli.py": "3af1f2c2a0509888f7226772ed076a7516011a0d120cd548f90517f2bd591d30",
+    "scripts/smoke_academic_v2.py": "9a2958c0b9445401b5b9e1f40f72c2995b25564159c718f7466d6697f4c58208"
+  }
+}
