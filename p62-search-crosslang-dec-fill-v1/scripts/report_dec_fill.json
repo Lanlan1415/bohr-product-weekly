@@ -1,0 +1,75 @@
+{
+  "schema_version": "crosslang-dec-fill-bench/v1",
+  "fixture": "synthetic_not_official",
+  "scenarios": [
+    {
+      "scenario": "example_contract_dedup_and_quotes",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "cold_directory_byte_determinism",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "empty_language_query_is_review",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "version_conflict_keeps_views",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "service_failure_keeps_controlled_terms",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "abstract_only_not_promoted",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "translation_quote_role",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "missing_known_set_recall_null",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "bad_json_exit5",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "array_case_exit4",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "no_documents_exit5",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "no_concepts_exit5",
+      "pass": true,
+      "why": ""
+    },
+    {
+      "scenario": "chinese_contract_and_quotes",
+      "pass": true,
+      "why": ""
+    }
+  ],
+  "totals": {
+    "passed": 13,
+    "of": 13
+  }
+}
