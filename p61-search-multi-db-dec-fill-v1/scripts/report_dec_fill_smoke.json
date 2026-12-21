@@ -1,0 +1,159 @@
+{
+  "schema_version": "p61-dec-fill-smoke/v1",
+  "passed": 25,
+  "of": 25,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "no_cache_files",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_symlinks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_count_le_50",
+      "pass": true,
+      "detail": "13"
+    },
+    {
+      "check": "resource_each_le_500kb",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_total_le_2mb",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "november_runtime_byte_identical",
+      "pass": true,
+      "detail": "{\"baseline\": {\"SKILL.md\": \"686f3115f1675c9f68b219e23226ca768913cab4bbe779858195dee32c96c00f\", \"examples/corpus.json\": \"bdd63f65de020f1112bc614580bd6afd97c0520dc863ca51df8aba8f6f6d12ce\", \"examples/multidb_case.json\": \"ab2ba28e332014fc6d4e3c6bf5dca69c05b0bc1bb6c5e74eb503ca67ddc3b180\", \"examples/query.json\": \"e30ef6d58fc27bf3368e587f8e2733c463eaef58e0f6ca5d829692c68bbb6916\", \"scripts/bench_multidb.py\": \"6961054767692248e74192e926570655de73f777cec1e1707a5ffce1145c3f31\", \"scripts/federated_search.py\": \"481f911f8e0dfeef1a09bd95e6fe5423a019545ee799d3c3a08f8a7fe5ab6b87\", \"scripts/report_multidb.json\": \"731c6b3718ad57b7f5e6c3fd85cc833407244b96ca0e68b00089ee4a9109b82e\", \"scripts/search.py\": \"6024dc2ecb84f2b8fcb14ed07cef2751b5933d665fbd66b9ca680306f4c05cc1\", \"scripts/search_cli.py\": \"52e92b3912e1e193c43f9281f08b7ced479431b179b15d0ff1bcfb1c78034668\"}, \"new\": {\"SKILL.md\": \"686f3115f1675c9f68b219e23226ca768913cab4bbe779858195dee32c96c00f\", \"examples/corpus.json\": \"bdd63f65de020f1112bc614580bd6afd97c0520dc863ca51df8aba8f6f6d12ce\", \"examples/multidb_case.json\": \"ab2ba28e332014fc6d4e3c6bf5dca69c05b0bc1bb6c5e74eb503ca67ddc3b180\", \"examples/query.json\": \"e30ef6d58fc27bf3368e587f8e2733c463eaef58e0f6ca5d829692c68bbb6916\", \"scripts/bench_multidb.py\": \"6961054767692248e74192e926570655de73f777cec1e1707a5ffce1145c3f31\", \"scripts/federated_search.py\": \"481f911f8e0dfeef1a09bd95e6fe5423a019545ee799d3c3a08f8a7fe5ab6b87\", \"scripts/report_multidb.json\": \"731c6b3718ad57b7f5e6c3fd85cc833407244b96ca0e68b00089ee4a9109b82e\", \"scripts/search.py\": \"6024dc2ecb84f2b8fcb14ed07cef2751b5933d665fbd66b9ca680306f4c05cc1\", \"scripts/search_cli.py\": \"52e92b3912e1e193c43f9281f08b7ced479431b179b15d0ff1bcfb1c78034668\"}}"
+    },
+    {
+      "check": "baseline_example_exit_0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "baseline_example_output_byte_identical",
+      "pass": true,
+      "detail": "bdcfc27caf99f695264d1e90a9b6e3291ea39481eb2eacc66a060333ad822264"
+    },
+    {
+      "check": "cold_copy_example_exit_0",
+      "pass": true,
+      "detail": "a=0, b=0, stderr="
+    },
+    {
+      "check": "cold_copy_no_traceback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat_byte_identical",
+      "pass": true,
+      "detail": "bdcfc27caf99f695264d1e90a9b6e3291ea39481eb2eacc66a060333ad822264"
+    },
+    {
+      "check": "single_line_json_stdout",
+      "pass": true,
+      "detail": "{\"status\": \"clean\"}"
+    },
+    {
+      "check": "example_contract_fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "example_case_id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "example_real_record_counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "example_real_query_evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "example_raw_lineage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "example_no_network_imports",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "empty_retained_exit_0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "empty_retained_no_fabrication",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_source_review_exit_3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_source_gap_named",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_sources_exit_5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_sources_contract_retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "legacy_interface_smoke",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "baseline_sha256": {
+    "SKILL.md": "686f3115f1675c9f68b219e23226ca768913cab4bbe779858195dee32c96c00f",
+    "examples/corpus.json": "bdd63f65de020f1112bc614580bd6afd97c0520dc863ca51df8aba8f6f6d12ce",
+    "examples/multidb_case.json": "ab2ba28e332014fc6d4e3c6bf5dca69c05b0bc1bb6c5e74eb503ca67ddc3b180",
+    "examples/query.json": "e30ef6d58fc27bf3368e587f8e2733c463eaef58e0f6ca5d829692c68bbb6916",
+    "scripts/bench_multidb.py": "6961054767692248e74192e926570655de73f777cec1e1707a5ffce1145c3f31",
+    "scripts/federated_search.py": "481f911f8e0dfeef1a09bd95e6fe5423a019545ee799d3c3a08f8a7fe5ab6b87",
+    "scripts/report_multidb.json": "731c6b3718ad57b7f5e6c3fd85cc833407244b96ca0e68b00089ee4a9109b82e",
+    "scripts/search.py": "6024dc2ecb84f2b8fcb14ed07cef2751b5933d665fbd66b9ca680306f4c05cc1",
+    "scripts/search_cli.py": "52e92b3912e1e193c43f9281f08b7ced479431b179b15d0ff1bcfb1c78034668"
+  },
+  "candidate_sha256": {
+    "SKILL.md": "686f3115f1675c9f68b219e23226ca768913cab4bbe779858195dee32c96c00f",
+    "examples/corpus.json": "bdd63f65de020f1112bc614580bd6afd97c0520dc863ca51df8aba8f6f6d12ce",
+    "examples/multidb_case.json": "ab2ba28e332014fc6d4e3c6bf5dca69c05b0bc1bb6c5e74eb503ca67ddc3b180",
+    "examples/query.json": "e30ef6d58fc27bf3368e587f8e2733c463eaef58e0f6ca5d829692c68bbb6916",
+    "scripts/bench_multidb.py": "6961054767692248e74192e926570655de73f777cec1e1707a5ffce1145c3f31",
+    "scripts/federated_search.py": "481f911f8e0dfeef1a09bd95e6fe5423a019545ee799d3c3a08f8a7fe5ab6b87",
+    "scripts/report_multidb.json": "731c6b3718ad57b7f5e6c3fd85cc833407244b96ca0e68b00089ee4a9109b82e",
+    "scripts/search.py": "6024dc2ecb84f2b8fcb14ed07cef2751b5933d665fbd66b9ca680306f4c05cc1",
+    "scripts/search_cli.py": "52e92b3912e1e193c43f9281f08b7ced479431b179b15d0ff1bcfb1c78034668"
+  },
+  "notes": [
+    "Synthetic/public-example smoke only; not organizer cases or a platform score.",
+    "139424 detailed status was unavailable locally; JudgeUnavailable evidence is from 141798."
+  ]
+}
