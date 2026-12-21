@@ -1,0 +1,100 @@
+{
+  "schema_version": "p66-dec-fill-minimal-smoke/v1",
+  "official_score": false,
+  "audit_note": "Original baseline is compared to the November submitted archive with normalized relative paths; github_export has a pre-existing report_academic.json difference and is not the authoritative baseline copy.",
+  "checks": [
+    {
+      "check": "cold_cli_example_exit3",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "check": "case_id_preserved",
+      "pass": true,
+      "detail": "synthetic-orchestration-real-public-metadata-v2"
+    },
+    {
+      "check": "output_contract_echo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all_contract_fields_present",
+      "pass": true,
+      "detail": [
+        "case_id",
+        "检索结果",
+        "证据记录",
+        "状态说明",
+        "candidate_set",
+        "query_log",
+        "sources",
+        "uncertainty",
+        "change_records",
+        "unknown_review_field"
+      ]
+    },
+    {
+      "check": "dedup_three_rows_two_works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "quote_locators_exact_field_slices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "remote_not_faked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "two_runs_byte_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "single_json_stdout_no_traceback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "failure_state_structured_contract",
+      "pass": true,
+      "detail": {
+        "exit": 4,
+        "status": "blocked"
+      }
+    },
+    {
+      "check": "empty_result_honest",
+      "pass": true,
+      "detail": {
+        "exit": 3,
+        "status": "review"
+      }
+    },
+    {
+      "check": "november_original_matches_submitted_archive",
+      "pass": true,
+      "detail": {
+        "files": 19
+      }
+    },
+    {
+      "check": "no_package_cache",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_limits",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "totals": {
+    "passed": 14,
+    "of": 14
+  }
+}
