@@ -1,0 +1,34 @@
+{
+  "schema_version": "p115-structure-opt-v1-local-verification/v1",
+  "example_only": true,
+  "scope": "Local synthetic regression only; not official case results, hidden cases, prepared answers, or a platform score.",
+  "challenge_id": "challenge-8021aacb",
+  "baseline_package": "github_export/p115-structure-content-v2",
+  "original_packages_unchanged": true,
+  "hidden_cases_accessed": false,
+  "answers_precomputed": false,
+  "scores_fabricated": false,
+  "changes": [
+    "finding_actions binds every finding to an exact-quote-checked rewrite/move/merge/bridge plan",
+    "missing or non-verbatim finding excerpt or evidence blocks action generation",
+    "front_back_consistency records reproducible abstract-conclusion direction and scope-token comparisons",
+    "missing abstract/conclusion is unavailable, never a pass",
+    "legacy rules, output contract and exit codes retained"
+  ],
+  "known_risks": [
+    "Front-back consistency is a narrow token check, not semantic entailment.",
+    "Action generation verifies source quotes, not whether the proposed revision is scientifically correct.",
+    "Research-chain and paragraph links remain lexical candidates requiring author review.",
+    "No official submission score was measured for this package."
+  ],
+  "suites": [
+    {"suite": "bench_opt_v1.py", "exit_code": 0, "passed": 12, "total": 12},
+    {"suite": "bench_logic_v2.py", "exit_code": 0, "passed": 24, "total": 24},
+    {"suite": "bench_logic_case.py", "exit_code": 0, "passed": 23, "total": 23},
+    {"suite": "probe_logic_case.py", "exit_code": 0, "passed": 14, "total": 14},
+    {"suite": "bench_structure.py", "exit_code": 0, "passed": 28, "total": 28},
+    {"suite": "bench_sections.py", "exit_code": 0, "passed": 51, "total": 51}
+  ],
+  "all_passed": true,
+  "total_scenarios": 152
+}

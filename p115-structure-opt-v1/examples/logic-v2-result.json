@@ -1,0 +1,597 @@
+{
+  "case_id": "synthetic-logic-v2-example",
+  "schema_version": "source-review/v1",
+  "status": "blocked",
+  "ok": true,
+  "audit_report": [
+    {
+      "rule": "logic.boundary_conditions_missing",
+      "category": "结论边界",
+      "severity": "medium",
+      "facet": "evidence",
+      "kind": "reasoning_gap",
+      "verdict": "evidence_gap",
+      "claim_id": "A001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": null,
+      "evidence_locator": null,
+      "basis": "An absolute/strong conclusion is present but no limitation, scope condition or alternative explanation was located in the supplied text.",
+      "severity_basis": "limits inference precision or completeness",
+      "fix": "Add the specific result/table/figure that entails this claim, including effect size and uncertainty, or delete/narrow the sentence to the available evidence.",
+      "replacement_text": null,
+      "id": "F001"
+    },
+    {
+      "rule": "logic.non_significant_result_claimed_as_effect",
+      "category": "统计口径与结论",
+      "severity": "high",
+      "facet": "contradiction",
+      "kind": "reasoning_defect",
+      "verdict": "logic_problem",
+      "claim_id": "A001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": "There was no significant increase in daily step counts between the groups.",
+      "evidence_locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+      "basis": "The abstract/discussion states an effect while the linked results sentence explicitly reports non-significance.",
+      "severity_basis": "affects the main claim",
+      "fix": "Check both quoted locations against the underlying result, correct the inconsistent value/direction/significance wording, and record the correction.",
+      "replacement_text": null,
+      "id": "F002"
+    },
+    {
+      "rule": "logic.support_weaker_than_claim",
+      "category": "论证链",
+      "severity": "high",
+      "facet": "support_strength",
+      "kind": "reasoning_defect",
+      "verdict": "logic_problem",
+      "claim_id": "C001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": "There was no significant increase in daily step counts between the groups.",
+      "basis": "The supplied claim strength (strong) exceeds its declared support strength (weak); verify the cited support and narrow or strengthen the claim.",
+      "severity_basis": "the declared evidence cannot carry the declared strength of the main claim",
+      "fix": "Narrow the claim to what the cited support establishes, or add direct evidence at the claimed strength; verify the support pointer before accepting it.",
+      "requires_author_review": true,
+      "id": "F003"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "logic.boundary_conditions_missing",
+      "category": "结论边界",
+      "severity": "medium",
+      "facet": "evidence",
+      "kind": "reasoning_gap",
+      "verdict": "evidence_gap",
+      "claim_id": "A001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": null,
+      "evidence_locator": null,
+      "basis": "An absolute/strong conclusion is present but no limitation, scope condition or alternative explanation was located in the supplied text.",
+      "severity_basis": "limits inference precision or completeness",
+      "fix": "Add the specific result/table/figure that entails this claim, including effect size and uncertainty, or delete/narrow the sentence to the available evidence.",
+      "replacement_text": null,
+      "id": "F001"
+    },
+    {
+      "rule": "logic.non_significant_result_claimed_as_effect",
+      "category": "统计口径与结论",
+      "severity": "high",
+      "facet": "contradiction",
+      "kind": "reasoning_defect",
+      "verdict": "logic_problem",
+      "claim_id": "A001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": "There was no significant increase in daily step counts between the groups.",
+      "evidence_locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+      "basis": "The abstract/discussion states an effect while the linked results sentence explicitly reports non-significance.",
+      "severity_basis": "affects the main claim",
+      "fix": "Check both quoted locations against the underlying result, correct the inconsistent value/direction/significance wording, and record the correction.",
+      "replacement_text": null,
+      "id": "F002"
+    },
+    {
+      "rule": "logic.support_weaker_than_claim",
+      "category": "论证链",
+      "severity": "high",
+      "facet": "support_strength",
+      "kind": "reasoning_defect",
+      "verdict": "logic_problem",
+      "claim_id": "C001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": "There was no significant increase in daily step counts between the groups.",
+      "basis": "The supplied claim strength (strong) exceeds its declared support strength (weak); verify the cited support and narrow or strengthen the claim.",
+      "severity_basis": "the declared evidence cannot carry the declared strength of the main claim",
+      "fix": "Narrow the claim to what the cited support establishes, or add direct evidence at the claimed strength; verify the support pointer before accepting it.",
+      "requires_author_review": true,
+      "id": "F003"
+    }
+  ],
+  "argument_map": [
+    {
+      "claim_id": "A001",
+      "text": "Coaching increased daily step counts in adults.",
+      "locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "section": "Abstract",
+      "claim_strength": 3,
+      "design": "observational",
+      "attributed_to_others": false,
+      "hypothesis": false,
+      "qualifiers": [],
+      "evidence": [
+        {
+          "quote": "There was no significant increase in daily step counts between the groups.",
+          "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+          "relation": "result_support_candidate",
+          "claim_coverage": 0.5,
+          "non_significant": true,
+          "directions": [
+            "increase"
+          ]
+        },
+        {
+          "quote": "There was no significant increase in daily step counts between the groups.",
+          "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+          "source": "case manuscript",
+          "relation": "case_declared_evidence_verified_verbatim",
+          "claim_coverage": 0.5,
+          "non_significant": true,
+          "directions": [
+            "increase"
+          ],
+          "declared_locator": null,
+          "locator_match": true,
+          "entailment": "not_checked"
+        }
+      ],
+      "result_pointers": {
+        "support": "There was no significant increase in daily step counts between the groups."
+      },
+      "warrant": {
+        "status": "linked_for_human_review",
+        "note": "Lexical evidence links are candidates; entailment still requires scientific review."
+      },
+      "alternative_explanations": {
+        "required_for_strong_observational_claim": true,
+        "discussion_terms_present": false
+      },
+      "source_origin": "paragraph",
+      "claim_text_verified": true
+    }
+  ],
+  "reasoning_gaps": [
+    {
+      "rule": "logic.boundary_conditions_missing",
+      "category": "结论边界",
+      "severity": "medium",
+      "facet": "evidence",
+      "kind": "reasoning_gap",
+      "verdict": "evidence_gap",
+      "claim_id": "A001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": null,
+      "evidence_locator": null,
+      "basis": "An absolute/strong conclusion is present but no limitation, scope condition or alternative explanation was located in the supplied text.",
+      "severity_basis": "limits inference precision or completeness",
+      "fix": "Add the specific result/table/figure that entails this claim, including effect size and uncertainty, or delete/narrow the sentence to the available evidence.",
+      "replacement_text": null,
+      "id": "F001"
+    },
+    {
+      "rule": "logic.support_weaker_than_claim",
+      "category": "论证链",
+      "severity": "high",
+      "facet": "support_strength",
+      "kind": "reasoning_defect",
+      "verdict": "logic_problem",
+      "claim_id": "C001",
+      "location": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "excerpt": "Coaching increased daily step counts in adults.",
+      "evidence_quote": "There was no significant increase in daily step counts between the groups.",
+      "basis": "The supplied claim strength (strong) exceeds its declared support strength (weak); verify the cited support and narrow or strengthen the claim.",
+      "severity_basis": "the declared evidence cannot carry the declared strength of the main claim",
+      "fix": "Narrow the claim to what the cited support establishes, or add direct evidence at the claimed strength; verify the support pointer before accepting it.",
+      "requires_author_review": true,
+      "id": "F003"
+    }
+  ],
+  "cross_section_checks": [
+    {
+      "claim_id": "A001",
+      "evidence_links": 1,
+      "status": "linked"
+    },
+    {
+      "chain_id": "RQ01",
+      "kind": "problem_method_result_conclusion",
+      "status": "complete_candidate",
+      "missing_or_weak_roles": []
+    },
+    {
+      "promise_id": "P001",
+      "promise": "We aim to compare daily step counts between coached and self-directed walking.",
+      "locator": "p.1; 1 Introduction; para 5; sentence 5; lines 7-7",
+      "best_delivery_coverage": 0.375,
+      "status": "delivered"
+    },
+    {
+      "abstract_quote": "Coaching increased daily step counts in adults.",
+      "abstract_locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "body_quote": "Coaching increased daily step counts in adults.",
+      "body_locator": "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16",
+      "similarity": 1.0,
+      "abstract_values": [],
+      "body_values": [],
+      "status": "consistent"
+    }
+  ],
+  "promise_checks": [
+    {
+      "promise_id": "P001",
+      "promise": "We aim to compare daily step counts between coached and self-directed walking.",
+      "locator": "p.1; 1 Introduction; para 5; sentence 5; lines 7-7",
+      "best_delivery_coverage": 0.375,
+      "status": "delivered"
+    }
+  ],
+  "contradiction_checks": [
+    {
+      "abstract_quote": "Coaching increased daily step counts in adults.",
+      "abstract_locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "body_quote": "Coaching increased daily step counts in adults.",
+      "body_locator": "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16",
+      "similarity": 1.0,
+      "abstract_values": [],
+      "body_values": [],
+      "status": "consistent"
+    }
+  ],
+  "evidence_bounds": {
+    "manuscript_quotes": [
+      {
+        "claim_id": "A001",
+        "quote": "Coaching increased daily step counts in adults.",
+        "locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+        "evidence": [
+          {
+            "quote": "There was no significant increase in daily step counts between the groups.",
+            "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+            "relation": "result_support_candidate",
+            "claim_coverage": 0.5,
+            "non_significant": true,
+            "directions": [
+              "increase"
+            ]
+          },
+          {
+            "quote": "There was no significant increase in daily step counts between the groups.",
+            "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+            "source": "case manuscript",
+            "relation": "case_declared_evidence_verified_verbatim",
+            "claim_coverage": 0.5,
+            "non_significant": true,
+            "directions": [
+              "increase"
+            ],
+            "declared_locator": null,
+            "locator_match": true,
+            "entailment": "not_checked"
+          }
+        ]
+      }
+    ],
+    "design_evidence": [
+      {
+        "source": "case manuscript",
+        "quote": "We observed adults who chose coached or self-directed walking.",
+        "locator": "p.1; 2 Study Design: A Prospective Cohort; para 7; sentence 7; lines 10-10",
+        "page": 1,
+        "paragraph": 7,
+        "sentence_id": "S0007",
+        "start": 257,
+        "end": 319,
+        "exact_match": true
+      }
+    ],
+    "pending_review": [],
+    "limitations_present": false
+  },
+  "uncertainty": [],
+  "input_validation": {
+    "structured_claims_verified": 1,
+    "structured_claim_warnings": [],
+    "explicit_or_detected_truncation": false
+  },
+  "research_chains": [
+    {
+      "chain_id": "RQ01",
+      "steps": {
+        "problem": {
+          "source": "case manuscript",
+          "quote": "We aim to compare daily step counts between coached and self-directed walking.",
+          "locator": "p.1; 1 Introduction; para 5; sentence 5; lines 7-7",
+          "page": 1,
+          "paragraph": 5,
+          "sentence_id": "S0005",
+          "start": 140,
+          "end": 218,
+          "exact_match": true,
+          "status": "declared_question_or_gap",
+          "relation": "source_declared_problem"
+        },
+        "method": {
+          "source": "case manuscript",
+          "quote": "We observed adults who chose coached or self-directed walking.",
+          "locator": "p.1; 2 Study Design: A Prospective Cohort; para 7; sentence 7; lines 10-10",
+          "page": 1,
+          "paragraph": 7,
+          "sentence_id": "S0007",
+          "start": 257,
+          "end": 319,
+          "exact_match": true,
+          "status": "linked_candidate",
+          "claim_coverage": 0.375,
+          "relation": "lexical_alignment_not_entailment"
+        },
+        "result": {
+          "source": "case manuscript",
+          "quote": "There was no significant increase in daily step counts between the groups.",
+          "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+          "page": 1,
+          "paragraph": 9,
+          "sentence_id": "S0009",
+          "start": 332,
+          "end": 406,
+          "exact_match": true,
+          "status": "linked_candidate",
+          "claim_coverage": 0.375,
+          "relation": "lexical_alignment_not_entailment"
+        },
+        "conclusion": {
+          "source": "case manuscript",
+          "quote": "Coaching increased daily step counts in adults.",
+          "locator": "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16",
+          "page": 1,
+          "paragraph": 11,
+          "sentence_id": "S0011",
+          "start": 429,
+          "end": 476,
+          "exact_match": true,
+          "status": "linked_candidate",
+          "claim_coverage": 0.375,
+          "relation": "lexical_alignment_not_entailment"
+        }
+      },
+      "missing_or_weak_roles": [],
+      "status": "complete_candidate",
+      "repair_actions": [],
+      "interpretation_limit": "Lexical links expose possible cross-section correspondence, never proof of scientific entailment."
+    }
+  ],
+  "paragraph_functions": [
+    {
+      "paragraph_id": "P001",
+      "paragraph": 1,
+      "section": "front matter",
+      "function": "supporting_detail",
+      "quote": "Synthetic example only — not an official case or prepared answer.",
+      "locator": "p.1; front matter; para 1; sentence 1; lines 1-1",
+      "end_locator": "p.1; front matter; para 1; sentence 1; lines 1-1",
+      "start": 0,
+      "end": 65,
+      "locator_start": 0,
+      "locator_end": 65,
+      "proposed_function_is_heuristic": true
+    },
+    {
+      "paragraph_id": "P003",
+      "paragraph": 3,
+      "section": "Abstract",
+      "function": "paper_summary",
+      "quote": "Coaching increased daily step counts in adults.",
+      "locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "end_locator": "p.1; Abstract; para 3; sentence 3; lines 4-4",
+      "start": 76,
+      "end": 123,
+      "locator_start": 76,
+      "locator_end": 123,
+      "proposed_function_is_heuristic": true
+    },
+    {
+      "paragraph_id": "P005",
+      "paragraph": 5,
+      "section": "1 Introduction",
+      "function": "question_or_objective",
+      "quote": "We aim to compare daily step counts between coached and self-directed walking.",
+      "locator": "p.1; 1 Introduction; para 5; sentence 5; lines 7-7",
+      "end_locator": "p.1; 1 Introduction; para 5; sentence 5; lines 7-7",
+      "start": 140,
+      "end": 218,
+      "locator_start": 140,
+      "locator_end": 218,
+      "proposed_function_is_heuristic": true
+    },
+    {
+      "paragraph_id": "P007",
+      "paragraph": 7,
+      "section": "2 Study Design: A Prospective Cohort",
+      "function": "supporting_detail",
+      "quote": "We observed adults who chose coached or self-directed walking.",
+      "locator": "p.1; 2 Study Design: A Prospective Cohort; para 7; sentence 7; lines 10-10",
+      "end_locator": "p.1; 2 Study Design: A Prospective Cohort; para 7; sentence 7; lines 10-10",
+      "start": 257,
+      "end": 319,
+      "locator_start": 257,
+      "locator_end": 319,
+      "proposed_function_is_heuristic": true
+    },
+    {
+      "paragraph_id": "P009",
+      "paragraph": 9,
+      "section": "3 Findings",
+      "function": "supporting_detail",
+      "quote": "There was no significant increase in daily step counts between the groups.",
+      "locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+      "end_locator": "p.1; 3 Findings; para 9; sentence 9; lines 13-13",
+      "start": 332,
+      "end": 406,
+      "locator_start": 332,
+      "locator_end": 406,
+      "proposed_function_is_heuristic": true
+    },
+    {
+      "paragraph_id": "P011",
+      "paragraph": 11,
+      "section": "4 Concluding Remarks",
+      "function": "supporting_detail",
+      "quote": "Coaching increased daily step counts in adults.",
+      "locator": "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16",
+      "end_locator": "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16",
+      "start": 429,
+      "end": 476,
+      "locator_start": 429,
+      "locator_end": 476,
+      "proposed_function_is_heuristic": true
+    }
+  ],
+  "editorial_plan": [
+    {
+      "action": "Merge repeated cross-section content",
+      "edit_type": "duplicate",
+      "source_paragraphs": [
+        "P003",
+        "P011"
+      ],
+      "source_quotes": [
+        "Coaching increased daily step counts in adults.",
+        "Coaching increased daily step counts in adults."
+      ],
+      "source_locators": [
+        "p.1; Abstract; para 3; sentence 3; lines 4-4",
+        "p.1; 4 Concluding Remarks; para 11; sentence 11; lines 16-16"
+      ],
+      "target": "keep the evidence-bearing version in P003 and remove/merge P011 after preserving unique limitations or results",
+      "rationale": "Non-adjacent sections repeat the same content candidate (F1=1.000); do not delete a distinct result or limitation merely to lower similarity.",
+      "requires_author_review": true
+    }
+  ],
+  "structure_coverage": {
+    "research_questions": 1,
+    "complete_chain_candidates": 1,
+    "paragraphs": 6,
+    "executable_edit_candidates": 1
+  },
+  "result_state": {
+    "passed": [],
+    "problems": [
+      "F001",
+      "F002",
+      "F003"
+    ],
+    "pending_review": [],
+    "not_checked": [
+      "statistical recomputation",
+      "original-data verification",
+      "truth of cited third-party claims",
+      "semantic entailment beyond explicit source links"
+    ]
+  },
+  "severity_counts": {
+    "high": 2,
+    "medium": 1
+  },
+  "sources": [
+    {
+      "name": "case manuscript",
+      "role": "manuscript",
+      "path": null,
+      "sha256": "dced357a4b238796794f44ee079b890b35347bab97ac6219abf27c1e878d2ad6",
+      "chars": 477
+    }
+  ],
+  "checked": {
+    "manuscript_sha256": "dced357a4b238796794f44ee079b890b35347bab97ac6219abf27c1e878d2ad6",
+    "manuscript_chars": 477,
+    "sentences": 11,
+    "claims": 1,
+    "design": "observational",
+    "source_complete": true,
+    "facets": {
+      "claim_extraction": "checked",
+      "evidence_links": "checked",
+      "structured_claims_and_paragraphs": "verbatim_verified_with_pending_warnings",
+      "causal_vs_correlation": "checked_when_design_determined",
+      "sample_extrapolation": "checked",
+      "alternative_explanations": "checked",
+      "cross_section_contradictions": "checked",
+      "conclusion_scope": "checked",
+      "problem_method_result_conclusion": "lexical_candidates_with_quotes",
+      "paragraph_function_and_order": "heuristic_candidates_not_defect_verdicts"
+    }
+  },
+  "limits": [
+    "Attributed claims, explicit hypotheses and hedged sentences are not treated as author overclaims.",
+    "Structured claim/paragraph fields are consumed only when their text can be located verbatim in the manuscript; unverifiable entries remain pending.",
+    "Result links are lexical support candidates, not proof of entailment; every evidence quote and locator is exposed for human adjudication.",
+    "No design mismatch is inferred when the design is undetermined.",
+    "Contradiction rules require aligned source statements and report both sides rather than choosing a winner.",
+    "Research chains and paragraph edit candidates are lexical/heuristic proposals with both source sides exposed; they require author review and never count as defects merely because alignment is weak.",
+    "output_contract 'fields' must be a list",
+    "output_contract 'lists' must be a list",
+    "output_contract field 'custom_missing' remains null: no evidenced value from this run"
+  ],
+  "change_records": [
+    {
+      "stage": "claims",
+      "action": "separate author claims from attribution, hypotheses and hedges",
+      "claim_count": 1
+    },
+    {
+      "stage": "argument_map",
+      "action": "link result evidence, qualifiers, warrant and alternative explanations"
+    },
+    {
+      "stage": "cross_section_chain",
+      "action": "map each research question to method, result and conclusion candidates",
+      "chain_count": 1
+    },
+    {
+      "stage": "editorial_plan",
+      "action": "propose source-located paragraph reorder, merge, bridge and gap-closing actions",
+      "candidate_actions": 1
+    },
+    {
+      "stage": "review",
+      "action": "emit source-located findings with executable revisions",
+      "values_fabricated": false
+    }
+  ],
+  "output_contract": {
+    "required": [
+      "case_id",
+      "status",
+      "audit_report",
+      "argument_map",
+      "input_validation"
+    ],
+    "optional": [
+      "custom_missing"
+    ]
+  },
+  "output_contract_fields": [
+    "case_id",
+    "status",
+    "audit_report",
+    "argument_map",
+    "input_validation",
+    "custom_missing"
+  ],
+  "custom_missing": null
+}
