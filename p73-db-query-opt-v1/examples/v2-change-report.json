@@ -1,0 +1,76 @@
+{
+  "schema_version": "scicode-v2-change-report/v1",
+  "package": "p73-db-query-v2",
+  "baseline_package": "p73-db-query",
+  "challenge_id": "challenge-9ec929fe",
+  "scope": {
+    "original_package_preserved": true,
+    "git_operations": false,
+    "submission_performed": false,
+    "other_directories_modified": false,
+    "official_cases_executed": false,
+    "rubric_md_found_in_public_challenge_directory": false,
+    "rubric_basis": [
+      "p4all_full/challenge-9ec929fe/task.md",
+      "p4all_full/challenge-9ec929fe/challenge.json",
+      "the original package SKILL.md rubric mapping"
+    ]
+  },
+  "changes": [
+    {
+      "area": "timeout",
+      "files": ["scripts/runner.py", "scripts/codegen.py"],
+      "before": "SQLite long SELECTs could only be stopped by the outer process timeout; cleanup killed only the direct child.",
+      "after": "SQLite progress_handler enforces min(max(timeout/2, 0.1), 30) seconds; busy timeout defaults to 2000 ms; outer timeout uses bounded child-tree cleanup.",
+      "expected_benefit": "Long queries fail earlier with a named query.timeout finding instead of consuming the whole execution budget.",
+      "risk": "The query deadline is cooperative, not a precise wall-clock guarantee; Windows cleanup is best-effort."
+    },
+    {
+      "area": "empty_and_failed_results",
+      "files": ["scripts/scicode.py", "scripts/validator.py"],
+      "before": "Empty/undetermined analyses could be validated and fail secondary checks; missing cleaned.csv silently skipped validation; failed reruns could read stale analysis.json.",
+      "after": "Undetermined analyses use validation.status=not_run; execute clears only prior engine artifacts; non-undetermined analyses require cleaned.csv, metric columns and finite numeric cells.",
+      "expected_benefit": "No stale numeric result or false passed validation can be promoted after an empty/failed run.",
+      "risk": "Undetermined analyses deliberately have no independent numeric validation; callers must inspect findings."
+    },
+    {
+      "area": "execution_isolation",
+      "files": ["scripts/runner.py", "scripts/codegen.py"],
+      "before": "Minimal environment and -I were present, but user-site/script-directory hardening and method-call auditing were absent.",
+      "after": "PYTHONNOUSERSITE=1 and PYTHONSAFEPATH=1; template-derived method-call allowlist; dynamic calls rejected; no caller credentials/proxies forwarded.",
+      "expected_benefit": "Reduces caller Python-state and accidental unsafe-method exposure while retaining standard-library-only operation.",
+      "risk": "This remains a bounded generator, not an OS-level sandbox; the call inventory must be updated when the template changes."
+    },
+    {
+      "area": "result_contract",
+      "files": ["scripts/scicode.py"],
+      "before": "generate/refusal execution records had only a few keys; contract field provenance was implicit.",
+      "after": "Every path has a complete execution record; output_contract_provenance marks engine/case_passthrough/unavailable; early partial result is saved before execution.",
+      "expected_benefit": "Reviewers and downstream agents can distinguish computed values, case payloads and unavailable fields even on failure.",
+      "risk": "Extra provenance metadata is additive; consumers strict about unknown top-level keys should ignore it."
+    },
+    {
+      "area": "delivery_and_docs",
+      "files": ["SKILL.md", "examples/example-result.json", "examples/bench-report.json", "examples/verification-report.json", "GITHUB_URL.txt"],
+      "before": "Documentation described v1 behavior and older test counts.",
+      "after": "v2 behavior, limits, empty-result example, commands and measured reports are synchronized.",
+      "expected_benefit": "Less ambiguity during independent reuse and review.",
+      "risk": "Example output is synthetic and must not be represented as an official case result."
+    }
+  ],
+  "verification": {
+    "unit_tests": {"passed": 35, "of": 35},
+    "functional_scenarios": {"passed": 27, "of": 27},
+    "independent_checks": {"passed": 22, "of": 22},
+    "cold_imports": {"passed": 4, "of": 4},
+    "example": {"status": "clean", "independent_validation_passed": 16, "failed": 0},
+    "reports": ["examples/bench-report.json", "examples/verification-report.json"]
+  },
+  "expected_score_impact": "No platform score is claimed. Expected gains are fewer timeout stalls, fewer silent stale/empty results, clearer failure evidence and stronger reproducibility; actual effect requires official three-case evaluation.",
+  "known_limits": [
+    "Official fixed cases and hidden whiteboards were not available or executed.",
+    "No rubric.md file existed in the public challenge directory.",
+    "The public submission count and personal best were supplied by the requester, not independently rescored.",
+    "The package is not a general OS sandbox and does not execute arbitrary user code."
+  ]
+}

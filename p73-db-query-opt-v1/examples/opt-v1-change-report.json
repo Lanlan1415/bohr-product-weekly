@@ -1,0 +1,69 @@
+{
+  "schema_version": "scicode-opt-v1-change-report/v1",
+  "package": "p73-db-query-opt-v1",
+  "baseline_package": "p73-db-query-content-v2",
+  "challenge_id": "challenge-9ec929fe",
+  "scope": {
+    "original_packages_preserved": true,
+    "git_operations": false,
+    "submission_performed": false,
+    "official_cases_executed": false,
+    "hidden_cases_accessed": false,
+    "answers_precomputed": false,
+    "synthetic_tests_only": true
+  },
+  "historical_evidence": {
+    "attempt_id": 102209,
+    "historical_score_reported_by_requester": 71,
+    "local_receipt": "submission_receipts/p73-db-query-challenge-9ec929fe-receipt.json",
+    "receipt_shows_submitted_queued_score_null": true,
+    "score_not_independently_verified": true,
+    "runtime_scripts_match_historical_stage": true,
+    "note": "The receipt proves attempt 102209 used p73-db-query, but does not itself record a final score. The 71, December 69 (139552) and public leaderboard 75 figures are requester-supplied context, not locally rescored results."
+  },
+  "lineage": {
+    "historical_package": "p73-db-query",
+    "current_baseline": "p73-db-query-content-v2",
+    "content_changes_retained": [
+      "independent descriptive, grouped and Pearson recomputation from cleaned.csv",
+      "v2 SQLite query_only/mode=ro and interruptible deadlines",
+      "v2 execution isolation, honest refusal/generate-only records and output-contract provenance"
+    ],
+    "new_runtime_change_files": ["scripts/scicode.py"]
+  },
+  "selected_gap": {
+    "name": "old_artifacts_survive_refusal_or_generate_only",
+    "baseline_reproduction": "A clean synthetic execute was followed by an invalid spec in the same output directory. Baseline left analysis.json, cleaned.csv and execution-log.json from the successful run. opt-v1 left none.",
+    "cause": "content-v2 cleared fixed scientific artifacts only after generation succeeded and immediately before execute; early refusals and generate-only returned first.",
+    "fix": "Move the fixed-name cleanup to the start of every build invocation, after the output directory and case/spec carriers are read, before any refusal, generate-only or execution branch.",
+    "deleted_fixed_names": ["analysis.json", "extracted_rows.csv", "cleaned.csv", "figure.svg", "execution-log.json"],
+    "preserved": ["case_id", "output_contract", "result.json", "input files", "unrelated output files"]
+  },
+  "coverage_audit": {
+    "independent_recomputation": "present in content-v2 and retained",
+    "read_only_sqlite": "present in content-v2 and retained",
+    "golden_and_row_column_checks": "present and retained; expected_columns is presence-based rather than exact equality",
+    "failed_rerun_stale_analysis": "ordinary failed execution covered in content-v2; early refusal and generate-only gap fixed here"
+  },
+  "tests_added": [
+    "test_generate_only_removes_prior_artifacts_without_touching_unrelated_files",
+    "test_refusal_removes_prior_artifacts_and_never_promotes_old_analysis (bad spec, missing input, input hash mismatch)"
+  ],
+  "verification": {
+    "unit_tests": {"passed": 38, "of": 38},
+    "functional_scenarios": {"passed": 27, "of": 27},
+    "independent_checks": {"passed": 22, "of": 22},
+    "cold_imports": {"passed": 4, "of": 4},
+    "example": {"status": "clean", "independent_validation_passed": 35, "failed": 0},
+    "targeted_smoke": {"passed": 8, "of": 8},
+    "baseline_opt_same_path_outputs_byte_identical": ["result.json", "analysis.json", "cleaned.csv", "figure.svg"],
+    "reports": ["examples/bench-report.json", "examples/verification-report.json", "examples/opt-v1-smoke-report.json"]
+  },
+  "expected_score_impact": "No platform score is claimed. This is a reproducibility and stale-evidence fix, not a feature expansion or score prediction.",
+  "known_limits": [
+    "Historical final score 71 is not present in the local queued receipt; byte-identical restoration of the original submitted bundle is not proven.",
+    "Welch t/p still relies on the generator plus golden anchors rather than independent distribution recomputation.",
+    "The package remains a bounded generator, not an OS sandbox; cleanup is not transactional under external termination.",
+    "The prepared GitHub directory link has not been published or anonymously verified."
+  ]
+}

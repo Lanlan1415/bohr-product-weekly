@@ -1,0 +1,21 @@
+{
+  "schema_version": "scicode-opt-v1-smoke/v1",
+  "synthetic_inputs": true,
+  "example_only": true,
+  "baseline": "github_export/p73-db-query-content-v2",
+  "candidate": "p3work/stage/p73-db-query-opt-v1",
+  "checks": {
+    "tampered_mean_rejected": true,
+    "tampered_cleaned_csv_rejected": true,
+    "refusal_clears_fixed_artifacts": true,
+    "refusal_no_old_analysis_promoted": true,
+    "unrelated_file_preserved": true,
+    "case_contract_preserved": true,
+    "generate_only_clears_fixed_artifacts": true,
+    "generate_only_honest": true
+  },
+  "notes": [
+    "Tampered in-memory analysis statistics.x.mean=999.0 while cleaned.csv remained valid; validator emitted validation.mean_recomputed.x."
+  ],
+  "passed": true
+}
