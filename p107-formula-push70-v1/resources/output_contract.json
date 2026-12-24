@@ -1,0 +1,11 @@
+{
+  "required": [
+    "case_id", "formulas", "evidence_ledger", "formula_audit", "limitations",
+    "status", "status_reason", "sources", "uncertainty", "change_records"
+  ],
+  "lists": [
+    "formulas", "evidence_ledger", "limitations", "sources", "uncertainty",
+    "change_records"
+  ],
+  "notes": "formulas[i] = {formula_id, status: restored|not_available, source_id (exact formula-node id attribute in source-formulas.xml), latex (balanced and structurally compared to source MathML), availability_note, vars[{symbol, definition_quote<=80ch verbatim, unit, provenance: defined_in_source|inferred_context|common_knowledge, note}], recheck{expr (arith-only), values[{symbol, value, quote verbatim}], reported_result, tolerance}}; MathML structure pass/fail/unknown is recorded in evidence_ledger[].structure_check and formula_audit.structure_*; unsupported structures are unknown and block success; computable restored formulas require recheck, non-computable ones require availability_note; missing formula sources force not_available -- never reverse-engineer, never fill unknowns with 0"
+}

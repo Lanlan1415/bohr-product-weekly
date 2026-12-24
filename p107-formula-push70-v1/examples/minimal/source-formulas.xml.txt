@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE ONLY — synthetic MathML catalog; not an official case answer. -->
+<formulas article="toy-cart-paper">
+  <formula id="EQ-3" from="p3-2">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mrow><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow>
+    </math></mathml>
+  </formula>
+  <formula id="EQ-4" from="p3-3">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi><mo>=</mo><mn>9</mn></math></mathml>
+  </formula>
+  <formula id="EQ-5" from="p3-5">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi></msqrt></math></mathml>
+  </formula>
+  <formula id="EQ-6" from="p3-6">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mi>x</mi><mi>i</mi><mi>j</mi></msubsup></math></mathml>
+  </formula>
+  <formula id="EQ-7" from="p3-7">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><munderover><mo>&#x2211;</mo><mi>i</mi><mi>n</mi></munderover><mi>x</mi></math></mathml>
+  </formula>
+  <formula id="EQ-8" from="p3-8">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mi>x</mi><mn>3</mn></mroot></math></mathml>
+  </formula>
+  <formula id="EQ-9" from="p3-9">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>i</mi></msub></math></mathml>
+  </formula>
+  <formula id="EQ-10" from="p3-10">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math></mathml>
+  </formula>
+  <formula id="EQ-11" from="p3-11">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><munder><mo>&#x2211;</mo><mi>i</mi></munder><mi>x</mi></math></mathml>
+  </formula>
+  <formula id="EQ-12" from="p3-12">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mover><mi>x</mi><mo>^</mo></mover></math></mathml>
+  </formula>
+  <formula id="EQ-13" from="p3-13">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>&#x3C0;</mi><msup><mi>r</mi><mn>2</mn></msup></math></mathml>
+  </formula>
+  <formula id="EQ-14" from="p3-14">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>a</mi><mi>b</mi></mfrac></math></mathml>
+  </formula>
+  <!-- These ids occur only as text: they must never satisfy source_id lookup. -->
+  <note>EQ-TEXT-ONLY is a prose label, not a formula id.</note>
+  <formula id="EQ-MATRIX" from="p3-15">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math></mathml>
+  </formula>
+  <formula id="EQ-15" from="p3-16">
+    <mathml><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>E</mi><mn>2</mn></mfrac></math></mathml>
+  </formula>
+</formulas>
