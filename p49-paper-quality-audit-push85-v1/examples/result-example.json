@@ -1,0 +1,286 @@
+{
+  "schema_version": "secrun/v1",
+  "section": "paper_draft",
+  "status": "blocked",
+  "findings": [
+    {
+      "rule": "pd.unknown_source",
+      "severity": "high",
+      "message": "the draft cites a reference that is not in the reference list",
+      "sentence": 2,
+      "key": "roe2021",
+      "text": "Uptake rose three-fold [roe2021] {M1}.",
+      "id": "S001",
+      "finding": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]",
+      "basis": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]",
+      "suggestion": "核对正文引用标记与文后参考文献列表：补齐真实文献条目或更正引用编号/作者年份，勿编造文献。",
+      "category": "引用支持",
+      "finding_type": "factual_error",
+      "finding_type_zh": "事实错误",
+      "type": "factual_error",
+      "severity_zh": "高",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": 2,
+        "page": null
+      },
+      "locator": "paper_draft, sentence #2, key=roe2021",
+      "quote": "Uptake rose three-fold [roe2021] {M1}.",
+      "evidence_quote": "Uptake rose three-fold [roe2021] {M1}.",
+      "evidence": {
+        "quote": "Uptake rose three-fold [roe2021] {M1}.",
+        "location": {
+          "section": "paper_draft",
+          "paragraph": null,
+          "sentence": 2,
+          "page": null
+        },
+        "basis": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]"
+      },
+      "defect_class": "factual_conflict",
+      "scope": "manuscript",
+      "review_status": "confirmed"
+    },
+    {
+      "rule": "pd.abstract_result_conflict",
+      "severity": "high",
+      "message": "a number in the abstract disagrees beyond rounding tolerance with the body",
+      "value": 9.0,
+      "unit": null,
+      "quote": "The coating raised uptake 9-fold.",
+      "id": "S002",
+      "finding": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]",
+      "basis": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]",
+      "suggestion": "对照正文结果表与统计输出核对摘要数值，统一两处报告值并保留合理舍入。",
+      "category": "事实核验",
+      "finding_type": "factual_error",
+      "finding_type_zh": "事实错误",
+      "type": "factual_error",
+      "severity_zh": "高",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": null,
+        "page": null
+      },
+      "locator": "paper_draft, value=9.0",
+      "evidence_quote": "The coating raised uptake 9-fold.",
+      "evidence": {
+        "quote": "The coating raised uptake 9-fold.",
+        "location": {
+          "section": "paper_draft",
+          "paragraph": null,
+          "sentence": null,
+          "page": null
+        },
+        "basis": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]"
+      },
+      "defect_class": "numeric_inconsistency",
+      "scope": "manuscript",
+      "review_status": "confirmed"
+    },
+    {
+      "rule": "pd.reference_no_doi",
+      "severity": "low",
+      "message": "a reference that should carry a DOI does not",
+      "key": "doe2020",
+      "id": "S003",
+      "finding": "a reference that should carry a DOI does not [key=doe2020]",
+      "basis": "a reference that should carry a DOI does not [key=doe2020]",
+      "suggestion": "回到所定位的原句核对判断依据，确认后按稿件实际证据修订。",
+      "category": "引用支持",
+      "finding_type": "norm_issue",
+      "finding_type_zh": "规范问题",
+      "type": "norm_issue",
+      "severity_zh": "低",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": null,
+        "page": null
+      },
+      "locator": "paper_draft, key=doe2020",
+      "quote": null,
+      "evidence_quote": null,
+      "evidence": {
+        "quote": null,
+        "location": {
+          "section": "paper_draft",
+          "paragraph": null,
+          "sentence": null,
+          "page": null
+        },
+        "basis": "a reference that should carry a DOI does not [key=doe2020]"
+      },
+      "defect_class": "reporting_gap",
+      "scope": "manuscript",
+      "review_status": "confirmed"
+    }
+  ],
+  "audit_report": [
+    {
+      "id": "S001",
+      "rule": "pd.unknown_source",
+      "category": "引用支持",
+      "finding_type": "factual_error",
+      "finding_type_zh": "事实错误",
+      "type": "factual_error",
+      "severity": "high",
+      "severity_zh": "高",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": 2,
+        "page": null
+      },
+      "locator": "paper_draft, sentence #2, key=roe2021",
+      "quote": "Uptake rose three-fold [roe2021] {M1}.",
+      "finding": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]",
+      "basis": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]",
+      "suggestion": "核对正文引用标记与文后参考文献列表：补齐真实文献条目或更正引用编号/作者年份，勿编造文献。",
+      "defect_class": "factual_conflict"
+    },
+    {
+      "id": "S002",
+      "rule": "pd.abstract_result_conflict",
+      "category": "事实核验",
+      "finding_type": "factual_error",
+      "finding_type_zh": "事实错误",
+      "type": "factual_error",
+      "severity": "high",
+      "severity_zh": "高",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": null,
+        "page": null
+      },
+      "locator": "paper_draft, value=9.0",
+      "quote": "The coating raised uptake 9-fold.",
+      "finding": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]",
+      "basis": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]",
+      "suggestion": "对照正文结果表与统计输出核对摘要数值，统一两处报告值并保留合理舍入。",
+      "defect_class": "numeric_inconsistency"
+    },
+    {
+      "id": "S003",
+      "rule": "pd.reference_no_doi",
+      "category": "引用支持",
+      "finding_type": "norm_issue",
+      "finding_type_zh": "规范问题",
+      "type": "norm_issue",
+      "severity": "low",
+      "severity_zh": "低",
+      "location": {
+        "section": "paper_draft",
+        "paragraph": null,
+        "sentence": null,
+        "page": null
+      },
+      "locator": "paper_draft, key=doe2020",
+      "quote": null,
+      "finding": "a reference that should carry a DOI does not [key=doe2020]",
+      "basis": "a reference that should carry a DOI does not [key=doe2020]",
+      "suggestion": "回到所定位的原句核对判断依据，确认后按稿件实际证据修订。",
+      "defect_class": "reporting_gap"
+    }
+  ],
+  "evidence_and_boundaries": {
+    "manuscript_quotes": [
+      {
+        "id": "S001",
+        "quote": "Uptake rose three-fold [roe2021] {M1}.",
+        "location": {
+          "section": "paper_draft",
+          "paragraph": null,
+          "sentence": 2,
+          "page": null
+        }
+      },
+      {
+        "id": "S002",
+        "quote": "The coating raised uptake 9-fold.",
+        "location": {
+          "section": "paper_draft",
+          "paragraph": null,
+          "sentence": null,
+          "page": null
+        }
+      }
+    ],
+    "material_evidence": [
+      {
+        "id": "S001",
+        "rule": "pd.unknown_source",
+        "basis": "the draft cites a reference that is not in the reference list [sentence=2; key=roe2021]",
+        "value": null
+      },
+      {
+        "id": "S002",
+        "rule": "pd.abstract_result_conflict",
+        "basis": "a number in the abstract disagrees beyond rounding tolerance with the body [value=9.0]",
+        "value": 9.0
+      },
+      {
+        "id": "S003",
+        "rule": "pd.reference_no_doi",
+        "basis": "a reference that should carry a DOI does not [key=doe2020]",
+        "value": null
+      }
+    ],
+    "pending_review": [
+      "S003"
+    ],
+    "not_checked": []
+  },
+  "result_status": {
+    "pass": [],
+    "problems": [
+      "S001",
+      "S002",
+      "S003"
+    ],
+    "pending": [
+      "S003"
+    ],
+    "not_checked": [],
+    "通过": [],
+    "问题": [
+      "S001",
+      "S002",
+      "S003"
+    ],
+    "待复核": [
+      "S003"
+    ],
+    "未检查": [],
+    "status": "blocked",
+    "status_reason": "3 finding(s) from section 'paper_draft': high=2, medium=0, low=1"
+  },
+  "severity_counts": {
+    "high": 2,
+    "medium": 0,
+    "low": 1
+  },
+  "limits": [],
+  "checked": {
+    "section": "paper_draft",
+    "items": 7
+  },
+  "sources": [
+    {
+      "kind": "spec",
+      "section": "paper_draft"
+    }
+  ],
+  "summary": {
+    "section": "paper_draft",
+    "status": "blocked",
+    "high": 2,
+    "medium": 0,
+    "low": 1,
+    "findings": 3
+  },
+  "case_id": "EXAMPLE-ONLY-contract-01"
+}

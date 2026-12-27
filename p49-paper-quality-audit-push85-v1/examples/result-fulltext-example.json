@@ -1,0 +1,3008 @@
+{
+  "schema_version": "paper-quality-audit/push85-v1",
+  "case_id": "EXAMPLE-ONLY-clean-001",
+  "status": "clean",
+  "status_zh": "通过",
+  "summary": {
+    "case_id": "EXAMPLE-ONLY-clean-001",
+    "manuscript_source": "examples\\manuscript-clean-example.txt",
+    "manuscript_version": "synthetic-clean-v1",
+    "manuscript_sha256": "388179bc063c4d4f01d21758e74bf23da187ec21e85307d2add141ab759440a8",
+    "status": "clean",
+    "status_zh": "通过",
+    "grade": "no_major_defect_detected",
+    "coverage_counts": {
+      "total": 6,
+      "pass": 6,
+      "issue": 0,
+      "pending_review": 0,
+      "not_checked": 0,
+      "not_applicable": 0
+    },
+    "six_facets_checked": [
+      "事实核验",
+      "引用支持",
+      "方法设计",
+      "统计报告",
+      "论证链",
+      "学术规范"
+    ],
+    "confirmed_findings_total": 0,
+    "severity_counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "confirmed_by_type_zh": {
+      "事实错误": 0,
+      "证据不足": 0,
+      "规范问题": 0
+    },
+    "suggestions_count": 0,
+    "pending_items_count": 0,
+    "not_checked_count": 0,
+    "most_severe_finding": null,
+    "conclusion": "本次审查覆盖 6 个检查项（含题面声明检查项与六类审查面），其中通过 6 项、发现问题 0 项、待复核 0 项、未检查 0 项（另有 0 项不适用）。共确认 0 项稿件问题（事实错误 0、证据不足 0、规范问题 0；高/中/低严重度 = 0/0/0），另有待复核事项 0 项、建议性意见 0 条。在已核查范围内未确认事实错误或方法/引用缺陷，维持通过结论；未获外部原文或不可读部分已如实列入边界，不作强行判定。"
+  },
+  "overall_assessment": {
+    "grade": "no_major_defect_detected",
+    "grade_zh": "在已检查范围内未发现确认的中/高严重度问题",
+    "basis": "按稿件层面确认发现（不含待复核项与建议性意见）的最高严重度确定：high→blocked/major_revision，medium→review/minor_revision，仅低严重度规范提示或建议→clean/no_major_defect_detected。publication_decision 不作为期刊录用决定给出。",
+    "review_complete": true,
+    "publication_decision": null,
+    "decision_note": "审查结论用于作者修改与复核，不构成期刊接收或拒稿决定。"
+  },
+  "manuscript_version": "synthetic-clean-v1",
+  "manuscript_sha256": "388179bc063c4d4f01d21758e74bf23da187ec21e85307d2add141ab759440a8",
+  "source_scope": "full_article",
+  "audit_report": [],
+  "suggestions": [],
+  "pending_review": [],
+  "findings": [],
+  "facet_matrix": [
+    {
+      "check_id": "F01",
+      "id": "F01",
+      "name": "摘要与正文事实一致性",
+      "check_name": "摘要与正文事实一致性",
+      "declared_in": "case.json",
+      "requirement": "核对摘要主要结局数值与正文/表格是否一致",
+      "category": "事实核验",
+      "category_en": "fact_check",
+      "family": "事实核验",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "rationale": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "checks_examined": [
+        "摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）",
+        "样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）",
+        "百分比—计数复算 2 处",
+        "论断原文逐字回查（全文 89 个正文句/表格行单元）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 6,
+            "page_line": null,
+            "paragraph": 6,
+            "char_start": 535,
+            "char_end": 679,
+            "locator": "行 6 · §Abstract · 句 4",
+            "base_locator": "行 6 · §Abstract",
+            "sentence_in_section": 4
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group)."
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F02",
+      "id": "F02",
+      "name": "引用支持与文献表闭合",
+      "check_name": "引用支持与文献表闭合",
+      "declared_in": "case.json",
+      "requirement": "核对引用在文后列表且文献主张支持论断",
+      "category": "引用支持",
+      "category_en": "citation_support",
+      "family": "引用支持",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "rationale": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "checks_examined": [
+        "文后参考文献解析 5 条（块覆盖率 100%）",
+        "正文引用标记提取 8 处，成功映射文后条目 8 处",
+        "匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 76,
+            "page_line": null,
+            "paragraph": 76,
+            "char_start": 12320,
+            "char_end": 12440,
+            "locator": "行 76 · §References",
+            "base_locator": "行 76 · §References"
+          }
+        },
+        {
+          "quote": "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 77,
+            "page_line": null,
+            "paragraph": 77,
+            "char_start": 12476,
+            "char_end": 12596,
+            "locator": "行 77 · §References",
+            "base_locator": "行 77 · §References"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+        "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F03",
+      "id": "F03",
+      "name": "方法设计与因果口径",
+      "check_name": "方法设计与因果口径",
+      "declared_in": "case.json",
+      "requirement": "核查对照、设计与结论口径是否匹配",
+      "category": "方法设计",
+      "category_en": "method_design",
+      "family": "方法设计",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "rationale": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "checks_examined": [
+        "研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）",
+        "核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 5,
+            "page_line": null,
+            "paragraph": 5,
+            "char_start": 249,
+            "char_end": 440,
+            "locator": "行 5 · §Abstract · 句 2",
+            "base_locator": "行 5 · §Abstract",
+            "sentence_in_section": 2
+          }
+        },
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F04",
+      "id": "F04",
+      "name": "统计报告一致性",
+      "check_name": "统计报告一致性",
+      "declared_in": "case.json",
+      "requirement": "复算 t 与 p 并检查置信区间与显著性一致性",
+      "category": "统计报告",
+      "category_en": "statistical_reporting",
+      "family": "统计报告",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "rationale": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "checks_examined": [
+        "含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）",
+        "置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value",
+          "location": {
+            "section": "results",
+            "heading": "3.3 Secondary outcomes and harms",
+            "page": null,
+            "line": 54,
+            "page_line": null,
+            "paragraph": 54,
+            "char_start": 9359,
+            "char_end": 9450,
+            "locator": "行 54 · §3.3 Secondary outcomes and harms · 句 8",
+            "base_locator": "行 54 · §3.3 Secondary outcomes and harms",
+            "sentence_in_section": 8
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F05",
+      "id": "F05",
+      "name": "论证链与学术规范",
+      "check_name": "论证链与学术规范",
+      "declared_in": "case.json",
+      "requirement": "检查论证闭合、局限性与必要声明",
+      "category": "学术规范",
+      "category_en": "academic_norms",
+      "family": "学术规范",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "rationale": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "checks_examined": [
+        "全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）",
+        "检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        },
+        {
+          "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 30,
+            "page_line": null,
+            "paragraph": 30,
+            "char_start": 6228,
+            "char_end": 6447,
+            "locator": "行 30 · §2.6 Declarations",
+            "base_locator": "行 30 · §2.6 Declarations"
+          }
+        },
+        {
+          "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 31,
+            "page_line": null,
+            "paragraph": 31,
+            "char_start": 6415,
+            "char_end": 6639,
+            "locator": "行 31 · §2.6 Declarations",
+            "base_locator": "行 31 · §2.6 Declarations"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+        "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+        "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "FACET-argument_chain",
+      "id": "FACET-argument_chain",
+      "name": "论证链",
+      "check_name": "论证链",
+      "declared_in": "standard_six",
+      "requirement": "追踪假设—证据—结论链条，检查因果越界、外推过度、结论是否回应研究问题及局限说明。",
+      "category": "论证链",
+      "category_en": "argument_chain",
+      "family": "论证链",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "rationale": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "checks_examined": [
+        "检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）",
+        "研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+          "location": {
+            "section": "discussion",
+            "heading": "4 Discussion",
+            "page": null,
+            "line": 63,
+            "page_line": null,
+            "paragraph": 63,
+            "char_start": 10769,
+            "char_end": 10979,
+            "locator": "行 63 · §4 Discussion",
+            "base_locator": "行 63 · §4 Discussion"
+          }
+        },
+        {
+          "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+          "location": {
+            "section": "introduction",
+            "heading": "1 Introduction",
+            "page": null,
+            "line": 10,
+            "page_line": null,
+            "paragraph": 10,
+            "char_start": 1903,
+            "char_end": 2128,
+            "locator": "行 10 · §1 Introduction · 句 5",
+            "base_locator": "行 10 · §1 Introduction",
+            "sentence_in_section": 5
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+        "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia."
+      ],
+      "quote_verified": true
+    }
+  ],
+  "review_facets": [
+    {
+      "check_id": "F01",
+      "id": "F01",
+      "name": "摘要与正文事实一致性",
+      "check_name": "摘要与正文事实一致性",
+      "declared_in": "case.json",
+      "requirement": "核对摘要主要结局数值与正文/表格是否一致",
+      "category": "事实核验",
+      "category_en": "fact_check",
+      "family": "事实核验",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "rationale": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "checks_examined": [
+        "摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）",
+        "样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）",
+        "百分比—计数复算 2 处",
+        "论断原文逐字回查（全文 89 个正文句/表格行单元）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 6,
+            "page_line": null,
+            "paragraph": 6,
+            "char_start": 535,
+            "char_end": 679,
+            "locator": "行 6 · §Abstract · 句 4",
+            "base_locator": "行 6 · §Abstract",
+            "sentence_in_section": 4
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group)."
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F02",
+      "id": "F02",
+      "name": "引用支持与文献表闭合",
+      "check_name": "引用支持与文献表闭合",
+      "declared_in": "case.json",
+      "requirement": "核对引用在文后列表且文献主张支持论断",
+      "category": "引用支持",
+      "category_en": "citation_support",
+      "family": "引用支持",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "rationale": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "checks_examined": [
+        "文后参考文献解析 5 条（块覆盖率 100%）",
+        "正文引用标记提取 8 处，成功映射文后条目 8 处",
+        "匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 76,
+            "page_line": null,
+            "paragraph": 76,
+            "char_start": 12320,
+            "char_end": 12440,
+            "locator": "行 76 · §References",
+            "base_locator": "行 76 · §References"
+          }
+        },
+        {
+          "quote": "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 77,
+            "page_line": null,
+            "paragraph": 77,
+            "char_start": 12476,
+            "char_end": 12596,
+            "locator": "行 77 · §References",
+            "base_locator": "行 77 · §References"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+        "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F03",
+      "id": "F03",
+      "name": "方法设计与因果口径",
+      "check_name": "方法设计与因果口径",
+      "declared_in": "case.json",
+      "requirement": "核查对照、设计与结论口径是否匹配",
+      "category": "方法设计",
+      "category_en": "method_design",
+      "family": "方法设计",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "rationale": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "checks_examined": [
+        "研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）",
+        "核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 5,
+            "page_line": null,
+            "paragraph": 5,
+            "char_start": 249,
+            "char_end": 440,
+            "locator": "行 5 · §Abstract · 句 2",
+            "base_locator": "行 5 · §Abstract",
+            "sentence_in_section": 2
+          }
+        },
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F04",
+      "id": "F04",
+      "name": "统计报告一致性",
+      "check_name": "统计报告一致性",
+      "declared_in": "case.json",
+      "requirement": "复算 t 与 p 并检查置信区间与显著性一致性",
+      "category": "统计报告",
+      "category_en": "statistical_reporting",
+      "family": "统计报告",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "rationale": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "checks_examined": [
+        "含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）",
+        "置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value",
+          "location": {
+            "section": "results",
+            "heading": "3.3 Secondary outcomes and harms",
+            "page": null,
+            "line": 54,
+            "page_line": null,
+            "paragraph": 54,
+            "char_start": 9359,
+            "char_end": 9450,
+            "locator": "行 54 · §3.3 Secondary outcomes and harms · 句 8",
+            "base_locator": "行 54 · §3.3 Secondary outcomes and harms",
+            "sentence_in_section": 8
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F05",
+      "id": "F05",
+      "name": "论证链与学术规范",
+      "check_name": "论证链与学术规范",
+      "declared_in": "case.json",
+      "requirement": "检查论证闭合、局限性与必要声明",
+      "category": "学术规范",
+      "category_en": "academic_norms",
+      "family": "学术规范",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "rationale": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "checks_examined": [
+        "全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）",
+        "检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        },
+        {
+          "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 30,
+            "page_line": null,
+            "paragraph": 30,
+            "char_start": 6228,
+            "char_end": 6447,
+            "locator": "行 30 · §2.6 Declarations",
+            "base_locator": "行 30 · §2.6 Declarations"
+          }
+        },
+        {
+          "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 31,
+            "page_line": null,
+            "paragraph": 31,
+            "char_start": 6415,
+            "char_end": 6639,
+            "locator": "行 31 · §2.6 Declarations",
+            "base_locator": "行 31 · §2.6 Declarations"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+        "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+        "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "FACET-argument_chain",
+      "id": "FACET-argument_chain",
+      "name": "论证链",
+      "check_name": "论证链",
+      "declared_in": "standard_six",
+      "requirement": "追踪假设—证据—结论链条，检查因果越界、外推过度、结论是否回应研究问题及局限说明。",
+      "category": "论证链",
+      "category_en": "argument_chain",
+      "family": "论证链",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "rationale": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "checks_examined": [
+        "检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）",
+        "研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+          "location": {
+            "section": "discussion",
+            "heading": "4 Discussion",
+            "page": null,
+            "line": 63,
+            "page_line": null,
+            "paragraph": 63,
+            "char_start": 10769,
+            "char_end": 10979,
+            "locator": "行 63 · §4 Discussion",
+            "base_locator": "行 63 · §4 Discussion"
+          }
+        },
+        {
+          "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+          "location": {
+            "section": "introduction",
+            "heading": "1 Introduction",
+            "page": null,
+            "line": 10,
+            "page_line": null,
+            "paragraph": 10,
+            "char_start": 1903,
+            "char_end": 2128,
+            "locator": "行 10 · §1 Introduction · 句 5",
+            "base_locator": "行 10 · §1 Introduction",
+            "sentence_in_section": 5
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+        "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia."
+      ],
+      "quote_verified": true
+    }
+  ],
+  "check_coverage": [
+    {
+      "check_id": "F01",
+      "id": "F01",
+      "name": "摘要与正文事实一致性",
+      "check_name": "摘要与正文事实一致性",
+      "declared_in": "case.json",
+      "requirement": "核对摘要主要结局数值与正文/表格是否一致",
+      "category": "事实核验",
+      "category_en": "fact_check",
+      "family": "事实核验",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "rationale": "已执行以下核查且未发现确认问题：摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）；样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）；百分比—计数复算 2 处。",
+      "checks_examined": [
+        "摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）",
+        "样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）",
+        "百分比—计数复算 2 处",
+        "论断原文逐字回查（全文 89 个正文句/表格行单元）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 6,
+            "page_line": null,
+            "paragraph": 6,
+            "char_start": 535,
+            "char_end": 679,
+            "locator": "行 6 · §Abstract · 句 4",
+            "base_locator": "行 6 · §Abstract",
+            "sentence_in_section": 4
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group)."
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F02",
+      "id": "F02",
+      "name": "引用支持与文献表闭合",
+      "check_name": "引用支持与文献表闭合",
+      "declared_in": "case.json",
+      "requirement": "核对引用在文后列表且文献主张支持论断",
+      "category": "引用支持",
+      "category_en": "citation_support",
+      "family": "引用支持",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "rationale": "已执行以下核查且未发现确认问题：文后参考文献解析 5 条（块覆盖率 100%）；正文引用标记提取 8 处，成功映射文后条目 8 处；匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）。",
+      "checks_examined": [
+        "文后参考文献解析 5 条（块覆盖率 100%）",
+        "正文引用标记提取 8 处，成功映射文后条目 8 处",
+        "匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 76,
+            "page_line": null,
+            "paragraph": 76,
+            "char_start": 12320,
+            "char_end": 12440,
+            "locator": "行 76 · §References",
+            "base_locator": "行 76 · §References"
+          }
+        },
+        {
+          "quote": "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 77,
+            "page_line": null,
+            "paragraph": 77,
+            "char_start": 12476,
+            "char_end": 12596,
+            "locator": "行 77 · §References",
+            "base_locator": "行 77 · §References"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+        "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F03",
+      "id": "F03",
+      "name": "方法设计与因果口径",
+      "check_name": "方法设计与因果口径",
+      "declared_in": "case.json",
+      "requirement": "核查对照、设计与结论口径是否匹配",
+      "category": "方法设计",
+      "category_en": "method_design",
+      "family": "方法设计",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "rationale": "已执行以下核查且未发现确认问题：研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）；核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断。",
+      "checks_examined": [
+        "研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）",
+        "核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 5,
+            "page_line": null,
+            "paragraph": 5,
+            "char_start": 249,
+            "char_end": 440,
+            "locator": "行 5 · §Abstract · 句 2",
+            "base_locator": "行 5 · §Abstract",
+            "sentence_in_section": 2
+          }
+        },
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F04",
+      "id": "F04",
+      "name": "统计报告一致性",
+      "check_name": "统计报告一致性",
+      "declared_in": "case.json",
+      "requirement": "复算 t 与 p 并检查置信区间与显著性一致性",
+      "category": "统计报告",
+      "category_en": "statistical_reporting",
+      "family": "统计报告",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "rationale": "已执行以下核查且未发现确认问题：含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）；置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查。",
+      "checks_examined": [
+        "含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）",
+        "置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value",
+          "location": {
+            "section": "results",
+            "heading": "3.3 Secondary outcomes and harms",
+            "page": null,
+            "line": 54,
+            "page_line": null,
+            "paragraph": 54,
+            "char_start": 9359,
+            "char_end": 9450,
+            "locator": "行 54 · §3.3 Secondary outcomes and harms · 句 8",
+            "base_locator": "行 54 · §3.3 Secondary outcomes and harms",
+            "sentence_in_section": 8
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "F05",
+      "id": "F05",
+      "name": "论证链与学术规范",
+      "check_name": "论证链与学术规范",
+      "declared_in": "case.json",
+      "requirement": "检查论证闭合、局限性与必要声明",
+      "category": "学术规范",
+      "category_en": "academic_norms",
+      "family": "学术规范",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "rationale": "已执行以下核查且未发现确认问题：全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）；检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误。",
+      "checks_examined": [
+        "全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）",
+        "检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        },
+        {
+          "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 30,
+            "page_line": null,
+            "paragraph": 30,
+            "char_start": 6228,
+            "char_end": 6447,
+            "locator": "行 30 · §2.6 Declarations",
+            "base_locator": "行 30 · §2.6 Declarations"
+          }
+        },
+        {
+          "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 31,
+            "page_line": null,
+            "paragraph": 31,
+            "char_start": 6415,
+            "char_end": 6639,
+            "locator": "行 31 · §2.6 Declarations",
+            "base_locator": "行 31 · §2.6 Declarations"
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+        "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+        "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research"
+      ],
+      "quote_verified": true
+    },
+    {
+      "check_id": "FACET-argument_chain",
+      "id": "FACET-argument_chain",
+      "name": "论证链",
+      "check_name": "论证链",
+      "declared_in": "standard_six",
+      "requirement": "追踪假设—证据—结论链条，检查因果越界、外推过度、结论是否回应研究问题及局限说明。",
+      "category": "论证链",
+      "category_en": "argument_chain",
+      "family": "论证链",
+      "status": "pass",
+      "status_zh": "通过",
+      "status_en": "pass",
+      "finding_ids": [],
+      "confirmed_finding_ids": [],
+      "suggestion_ids": [],
+      "pending_item_ids": [],
+      "findings_count": 0,
+      "pending_count": 0,
+      "basis": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "rationale": "已执行以下核查且未发现确认问题：检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）；研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描。",
+      "checks_examined": [
+        "检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）",
+        "研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描"
+      ],
+      "evidence_quotes": [
+        {
+          "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+          "location": {
+            "section": "discussion",
+            "heading": "4 Discussion",
+            "page": null,
+            "line": 63,
+            "page_line": null,
+            "paragraph": 63,
+            "char_start": 10769,
+            "char_end": 10979,
+            "locator": "行 63 · §4 Discussion",
+            "base_locator": "行 63 · §4 Discussion"
+          }
+        },
+        {
+          "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+          "location": {
+            "section": "introduction",
+            "heading": "1 Introduction",
+            "page": null,
+            "line": 10,
+            "page_line": null,
+            "paragraph": 10,
+            "char_start": 1903,
+            "char_end": 2128,
+            "locator": "行 10 · §1 Introduction · 句 5",
+            "base_locator": "行 10 · §1 Introduction",
+            "sentence_in_section": 5
+          }
+        }
+      ],
+      "positive_evidence_quotes": [
+        "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+        "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia."
+      ],
+      "quote_verified": true
+    }
+  ],
+  "six_facets": [
+    {
+      "id": "fact_check",
+      "facet": "事实核验",
+      "name": "事实核验",
+      "category": "事实核验",
+      "category_en": "fact_check",
+      "applicability_note": "核对摘要/正文/表格之间的数值一致性、样本与计数账目、事实性陈述是否有据可查。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "摘要—正文同语境非统计数值比对（摘要提取 4 个数值声明，一致匹配 4 处）",
+        "样本/分组账目核对（随机分组记录 [120]、分析人数记录 [118]）",
+        "百分比—计数复算 2 处",
+        "论断原文逐字回查（全文 89 个正文句/表格行单元）"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 6,
+            "page_line": null,
+            "paragraph": 6,
+            "char_start": 535,
+            "char_end": 679,
+            "locator": "行 6 · §Abstract · 句 4",
+            "base_locator": "行 6 · §Abstract",
+            "sentence_in_section": 4
+          }
+        }
+      ],
+      "basis": "已执行 4 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    },
+    {
+      "id": "citation_support",
+      "facet": "引用支持",
+      "name": "引用支持",
+      "category": "引用支持",
+      "category_en": "citation_support",
+      "applicability_note": "核对正文引用与文后文献表闭合性、引用编号/作者年份有效性，以及文献内容对论断的支持关系。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "文后参考文献解析 5 条（块覆盖率 100%）",
+        "正文引用标记提取 8 处，成功映射文后条目 8 处",
+        "匹配外部/案例所附文献原文或摘要并完成双侧对照的文献 0 条（其余文献外部原文未提供时不臆断不支持）"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 76,
+            "page_line": null,
+            "paragraph": 76,
+            "char_start": 12320,
+            "char_end": 12440,
+            "locator": "行 76 · §References",
+            "base_locator": "行 76 · §References"
+          }
+        },
+        {
+          "quote": "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248",
+          "location": {
+            "section": "references",
+            "heading": "References",
+            "page": null,
+            "line": 77,
+            "page_line": null,
+            "paragraph": 77,
+            "char_start": 12476,
+            "char_end": 12596,
+            "locator": "行 77 · §References",
+            "base_locator": "行 77 · §References"
+          }
+        }
+      ],
+      "basis": "已执行 3 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    },
+    {
+      "id": "method_design",
+      "facet": "方法设计",
+      "name": "方法设计",
+      "category": "方法设计",
+      "category_en": "method_design",
+      "applicability_note": "核对研究设计能否回答问题、对照/抽样/纳排、样本量依据、伦理适用性与方法可复现性。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "研究设计识别为“随机对照试验（随机分配分组）”（来源：manuscript_text）",
+        "核对对照设置/比较条件描述、样本量估算报告（仅对 RCT 提示）、纳排与抽样说明；伦理适用性按人类/动物研究分别判断"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 5,
+            "page_line": null,
+            "paragraph": 5,
+            "char_start": 249,
+            "char_end": 440,
+            "locator": "行 5 · §Abstract · 句 2",
+            "base_locator": "行 5 · §Abstract",
+            "sentence_in_section": 2
+          }
+        },
+        {
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          }
+        }
+      ],
+      "basis": "已执行 2 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    },
+    {
+      "id": "statistical_reporting",
+      "facet": "统计报告",
+      "name": "统计报告",
+      "category": "统计报告",
+      "category_en": "statistical_reporting",
+      "applicability_note": "核对检验统计量与 p 值/置信区间一致性（舍入容差内实算复算）、显著性表述与效应/精度报告完整性。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "含自由度 t 检验表达式检查 3 处，p 复算记录 3 次（覆盖统计量与自由度舍入区间及末位容差）",
+        "置信区间包含点估计检验 6 处，显著性声明与 p/CI 冲突扫描，F/χ² 表达式抽查"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value",
+          "location": {
+            "section": "results",
+            "heading": "3.3 Secondary outcomes and harms",
+            "page": null,
+            "line": 54,
+            "page_line": null,
+            "paragraph": 54,
+            "char_start": 9359,
+            "char_end": 9450,
+            "locator": "行 54 · §3.3 Secondary outcomes and harms · 句 8",
+            "base_locator": "行 54 · §3.3 Secondary outcomes and harms",
+            "sentence_in_section": 8
+          }
+        }
+      ],
+      "basis": "已执行 2 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    },
+    {
+      "id": "argument_chain",
+      "facet": "论证链",
+      "name": "论证链",
+      "category": "论证链",
+      "category_en": "argument_chain",
+      "applicability_note": "追踪假设—证据—结论链条，检查因果越界、外推过度、结论是否回应研究问题及局限说明。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "检查结论与摘要结论中的因果越界（当前设计 随机对照试验（随机分配分组），因果识别策略未声明）",
+        "研究问题/目的定位=已定位，局限性表述定位=已定位，普遍性强推荐扫描"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+          "location": {
+            "section": "introduction",
+            "heading": "1 Introduction",
+            "page": null,
+            "line": 10,
+            "page_line": null,
+            "paragraph": 10,
+            "char_start": 1903,
+            "char_end": 2128,
+            "locator": "行 10 · §1 Introduction · 句 5",
+            "base_locator": "行 10 · §1 Introduction",
+            "sentence_in_section": 5
+          }
+        },
+        {
+          "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+          "location": {
+            "section": "discussion",
+            "heading": "4 Discussion",
+            "page": null,
+            "line": 63,
+            "page_line": null,
+            "paragraph": 63,
+            "char_start": 10769,
+            "char_end": 10979,
+            "locator": "行 63 · §4 Discussion",
+            "base_locator": "行 63 · §4 Discussion"
+          }
+        }
+      ],
+      "basis": "已执行 2 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    },
+    {
+      "id": "academic_norms",
+      "facet": "学术规范",
+      "name": "学术规范",
+      "category": "学术规范",
+      "category_en": "academic_norms",
+      "applicability_note": "检查数据/代码可用性、伦理、利益冲突、作者贡献、资助声明与结构标题完整性；与实质缺陷分开。",
+      "status": "pass",
+      "status_zh": "通过",
+      "confirmed_finding_count": 0,
+      "finding_ids": [],
+      "pending_count": 0,
+      "checks_examined": [
+        "全文检索数据可用性、代码可用性、伦理审批/知情同意、利益冲突、资助与作者贡献声明（按适用性与全文范围判断）",
+        "检查全文标题结构（支持编号、Markdown、LaTeX、别名与合并标题），报告缺口统一归为规范问题而非实质错误"
+      ],
+      "positive_evidence": [
+        {
+          "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 30,
+            "page_line": null,
+            "paragraph": 30,
+            "char_start": 6228,
+            "char_end": 6447,
+            "locator": "行 30 · §2.6 Declarations",
+            "base_locator": "行 30 · §2.6 Declarations"
+          }
+        },
+        {
+          "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 31,
+            "page_line": null,
+            "paragraph": 31,
+            "char_start": 6415,
+            "char_end": 6639,
+            "locator": "行 31 · §2.6 Declarations",
+            "base_locator": "行 31 · §2.6 Declarations"
+          }
+        }
+      ],
+      "basis": "已执行 2 类核查；确认问题 0 项，待复核事项 0 项。本审查面已完成核查，未发现确认缺陷。"
+    }
+  ],
+  "dimension_reviews": [
+    {
+      "dimension": "problem_importance",
+      "dimension_zh": "问题重要性",
+      "category": "论证链",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [
+        {
+          "aspect": "研究问题/目的明确性",
+          "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+          "location": {
+            "section": "introduction",
+            "heading": "1 Introduction",
+            "page": null,
+            "line": 10,
+            "page_line": null,
+            "paragraph": 10,
+            "char_start": 1903,
+            "char_end": 2128,
+            "locator": "行 10 · §1 Introduction · 句 5",
+            "base_locator": "行 10 · §1 Introduction",
+            "sentence_in_section": 5
+          },
+          "basis": "在原文中定位到明确的研究目的/问题陈述。"
+        }
+      ],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "innovation",
+      "dimension_zh": "创新性",
+      "category": "论证链",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "design",
+      "dimension_zh": "研究设计",
+      "category": "方法设计",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "data",
+      "dimension_zh": "数据质量",
+      "category": "事实核验",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [
+        {
+          "aspect": "样本账目核对",
+          "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 6,
+            "page_line": null,
+            "paragraph": 6,
+            "char_start": 535,
+            "char_end": 679,
+            "locator": "行 6 · §Abstract · 句 4",
+            "base_locator": "行 6 · §Abstract",
+            "sentence_in_section": 4
+          },
+          "basis": "定位到随机分组人数记录 [120]、分析人数记录 [118]；已完成分组加总与分析≤入组核对。"
+        }
+      ],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "analysis",
+      "dimension_zh": "分析方法",
+      "category": "统计报告",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "results",
+      "dimension_zh": "结果报告",
+      "category": "统计报告",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "argumentation",
+      "dimension_zh": "论证链",
+      "category": "论证链",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [
+        {
+          "aspect": "局限性说明",
+          "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+          "location": {
+            "section": "discussion",
+            "heading": "4 Discussion",
+            "page": null,
+            "line": 63,
+            "page_line": null,
+            "paragraph": 63,
+            "char_start": 10769,
+            "char_end": 10979,
+            "locator": "行 63 · §4 Discussion",
+            "base_locator": "行 63 · §4 Discussion"
+          },
+          "basis": "在原文中定位到明确的局限性或外推边界表述。"
+        }
+      ],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "writing",
+      "dimension_zh": "写作与结构",
+      "category": "学术规范",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "citations",
+      "dimension_zh": "引用支持",
+      "category": "引用支持",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "reproducibility",
+      "dimension_zh": "可复现性",
+      "category": "学术规范",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [
+        {
+          "aspect": "数据可用性声明",
+          "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 30,
+            "page_line": null,
+            "paragraph": 30,
+            "char_start": 6228,
+            "char_end": 6447,
+            "locator": "行 30 · §2.6 Declarations",
+            "base_locator": "行 30 · §2.6 Declarations"
+          },
+          "basis": "已在稿件原文中逐字定位到数据可用性声明。"
+        },
+        {
+          "aspect": "代码可用性声明",
+          "quote": "intervals. Analyses used R version 4.3.1 and the prespecified script archived with the code repository. 2.6 Declarations Ethics approval and consent to participate: The institutional ethics committee approved the protocol",
+          "location": {
+            "section": "methods",
+            "heading": "2.5 Statistical analysis",
+            "page": null,
+            "line": 26,
+            "page_line": null,
+            "paragraph": 26,
+            "char_start": 5926,
+            "char_end": 6148,
+            "locator": "行 26 · §2.5 Statistical analysis",
+            "base_locator": "行 26 · §2.5 Statistical analysis"
+          },
+          "basis": "已在稿件原文中逐字定位到代码可用性声明。"
+        }
+      ],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    },
+    {
+      "dimension": "ethics_compliance",
+      "dimension_zh": "伦理与合规",
+      "category": "学术规范",
+      "reviewer_rating": "adequate",
+      "rationale": "已结合确定性全文规则与原文证据核查该维度，未发现确认的实质缺陷；证据边界见 limits 与 evidence_and_boundaries。",
+      "positive_evidence": [
+        {
+          "aspect": "对照设置说明",
+          "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+          "location": {
+            "section": "abstract",
+            "heading": "Abstract",
+            "page": null,
+            "line": 5,
+            "page_line": null,
+            "paragraph": 5,
+            "char_start": 249,
+            "char_end": 440,
+            "locator": "行 5 · §Abstract · 句 2",
+            "base_locator": "行 5 · §Abstract",
+            "sentence_in_section": 2
+          },
+          "basis": "方法与摘要中明确定位到对照/比较条件说明。"
+        },
+        {
+          "aspect": "伦理审批/知情同意声明",
+          "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+          "location": {
+            "section": "methods",
+            "heading": "2.1 Study design and participants",
+            "page": null,
+            "line": 14,
+            "page_line": null,
+            "paragraph": 14,
+            "char_start": 2900,
+            "char_end": 3118,
+            "locator": "行 14 · §2.1 Study design and participants",
+            "base_locator": "行 14 · §2.1 Study design and participants"
+          },
+          "basis": "已在稿件原文中逐字定位到伦理审批/知情同意声明。"
+        },
+        {
+          "aspect": "利益冲突声明",
+          "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 31,
+            "page_line": null,
+            "paragraph": 31,
+            "char_start": 6415,
+            "char_end": 6639,
+            "locator": "行 31 · §2.6 Declarations",
+            "base_locator": "行 31 · §2.6 Declarations"
+          },
+          "basis": "已在稿件原文中逐字定位到利益冲突声明。"
+        },
+        {
+          "aspect": "资助声明",
+          "quote": "Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research Fund (grant NHRF-2022-041). The funder had no role in study design",
+          "location": {
+            "section": "declaration",
+            "heading": "2.6 Declarations",
+            "page": null,
+            "line": 32,
+            "page_line": null,
+            "paragraph": 32,
+            "char_start": 6495,
+            "char_end": 6706,
+            "locator": "行 32 · §2.6 Declarations",
+            "base_locator": "行 32 · §2.6 Declarations"
+          },
+          "basis": "已在稿件原文中逐字定位到资助声明。"
+        }
+      ],
+      "submitted_issues": [],
+      "mechanical_finding_ids": [],
+      "finding_ids": [],
+      "highest_manuscript_severity": null,
+      "status": "no_major_defect_detected"
+    }
+  ],
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "confirmed_by_type": {
+    "事实错误": 0,
+    "证据不足": 0,
+    "规范问题": 0
+  },
+  "review_process_severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "evidence_and_boundaries": {
+    "manuscript_quotes": [],
+    "related_source_quotes": [],
+    "material_evidence": [
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 5",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 6",
+        "inputs": {
+          "t": 3.8,
+          "df": 115.2,
+          "reported_p": "= 0.00023",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.000223708521,
+          "two_sided_p_max": 0.00023804713
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 6",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+        "inputs": {
+          "t": 3.87,
+          "df": 114.0,
+          "reported_p": "< 0.001",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.0001738751,
+          "two_sided_p_max": 0.00018623595
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+        "inputs": {
+          "t": 3.8,
+          "df": 115.2,
+          "reported_p": "= 0.00023",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.000223708521,
+          "two_sided_p_max": 0.00023804713
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 22",
+        "inputs": {
+          "estimate": 4.0,
+          "ci_low": 1.9,
+          "ci_high": 6.1,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 44 · §3.3 Secondary outcomes and harms · 句 24",
+        "inputs": {
+          "estimate": -4.5,
+          "ci_low": -7.2,
+          "ci_high": -1.8,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "arm_sum_accounting",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 4",
+        "inputs": {
+          "arm_counts": [
+            60,
+            60
+          ],
+          "stated_total": 120
+        },
+        "computed": {
+          "arm_sum": 120,
+          "difference": 0
+        }
+      },
+      {
+        "type": "arm_sum_accounting",
+        "status": "consistent",
+        "source_locator": "行 38 · §3.1 Participant flow and baseline charac · 句 14",
+        "inputs": {
+          "arm_counts": [
+            60,
+            60
+          ],
+          "stated_total": 120
+        },
+        "computed": {
+          "arm_sum": 120,
+          "difference": 0
+        }
+      },
+      {
+        "type": "percent_from_count_table_cell",
+        "status": "consistent",
+        "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+        "inputs": {
+          "cell": "34 (56.7%)",
+          "column_index": 1,
+          "count": 34,
+          "denominator_from_header": 60,
+          "reported_pct": 56.7,
+          "tolerance_pct_points": 0.12
+        },
+        "computed": {
+          "computed_pct": 56.6667
+        }
+      },
+      {
+        "type": "percent_from_count_table_cell",
+        "status": "consistent",
+        "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+        "inputs": {
+          "cell": "35 (58.3%)",
+          "column_index": 2,
+          "count": 35,
+          "denominator_from_header": 60,
+          "reported_pct": 58.3,
+          "tolerance_pct_points": 0.12
+        },
+        "computed": {
+          "computed_pct": 58.3333
+        }
+      }
+    ],
+    "recomputations": [
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 5",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 6",
+        "inputs": {
+          "t": 3.8,
+          "df": 115.2,
+          "reported_p": "= 0.00023",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.000223708521,
+          "two_sided_p_max": 0.00023804713
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 6",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+        "inputs": {
+          "t": 3.87,
+          "df": 114.0,
+          "reported_p": "< 0.001",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.0001738751,
+          "two_sided_p_max": 0.00018623595
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "student_t_p",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+        "inputs": {
+          "t": 3.8,
+          "df": 115.2,
+          "reported_p": "= 0.00023",
+          "alpha": 0.05
+        },
+        "computed": {
+          "two_sided_p_min": 0.000223708521,
+          "two_sided_p_max": 0.00023804713
+        },
+        "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+        "inputs": {
+          "estimate": 4.1,
+          "ci_low": 2.0,
+          "ci_high": 6.2,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 41 · §3.2 Primary outcome · 句 22",
+        "inputs": {
+          "estimate": 4.0,
+          "ci_low": 1.9,
+          "ci_high": 6.1,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "ci_contains_estimate",
+        "status": "consistent",
+        "source_locator": "行 44 · §3.3 Secondary outcomes and harms · 句 24",
+        "inputs": {
+          "estimate": -4.5,
+          "ci_low": -7.2,
+          "ci_high": -1.8,
+          "tolerance": 0.1
+        }
+      },
+      {
+        "type": "arm_sum_accounting",
+        "status": "consistent",
+        "source_locator": "行 6 · §Abstract · 句 4",
+        "inputs": {
+          "arm_counts": [
+            60,
+            60
+          ],
+          "stated_total": 120
+        },
+        "computed": {
+          "arm_sum": 120,
+          "difference": 0
+        }
+      },
+      {
+        "type": "arm_sum_accounting",
+        "status": "consistent",
+        "source_locator": "行 38 · §3.1 Participant flow and baseline charac · 句 14",
+        "inputs": {
+          "arm_counts": [
+            60,
+            60
+          ],
+          "stated_total": 120
+        },
+        "computed": {
+          "arm_sum": 120,
+          "difference": 0
+        }
+      },
+      {
+        "type": "percent_from_count_table_cell",
+        "status": "consistent",
+        "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+        "inputs": {
+          "cell": "34 (56.7%)",
+          "column_index": 1,
+          "count": 34,
+          "denominator_from_header": 60,
+          "reported_pct": 56.7,
+          "tolerance_pct_points": 0.12
+        },
+        "computed": {
+          "computed_pct": 56.6667
+        }
+      },
+      {
+        "type": "percent_from_count_table_cell",
+        "status": "consistent",
+        "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+        "inputs": {
+          "cell": "35 (58.3%)",
+          "column_index": 2,
+          "count": 35,
+          "denominator_from_header": 60,
+          "reported_pct": 58.3,
+          "tolerance_pct_points": 0.12
+        },
+        "computed": {
+          "computed_pct": 58.3333
+        }
+      }
+    ],
+    "positive_evidence": [
+      {
+        "aspect": "统计检验复算",
+        "basis": "共对 3 处含自由度的 t 检验表达式完成提取，记录有效 p 复算 3 次；置信区间包含性检查 6 处（详见 recomputations）。"
+      },
+      {
+        "aspect": "样本账目核对",
+        "quote": "Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group).",
+        "location": {
+          "section": "abstract",
+          "heading": "Abstract",
+          "page": null,
+          "line": 6,
+          "page_line": null,
+          "paragraph": 6,
+          "char_start": 535,
+          "char_end": 679,
+          "locator": "行 6 · §Abstract · 句 4",
+          "base_locator": "行 6 · §Abstract",
+          "sentence_in_section": 4
+        },
+        "basis": "定位到随机分组人数记录 [120]、分析人数记录 [118]；已完成分组加总与分析≤入组核对。"
+      },
+      {
+        "aspect": "摘要—正文数值核对",
+        "basis": "摘要中提取到 4 个非统计豁免的带语境数值声明，其中与正文同语境且舍入一致的声明 4 处；其余未匹配项仅在满足唯一语境与内部一致条件时才报告。"
+      },
+      {
+        "aspect": "引用可解析性与文献表闭合核对",
+        "basis": "解析文后参考文献 5 条，正文引用提及 8 处；其中 8 处可映射到文后条目，确认缺失条目引用的独立标签 0 个；0 条文献匹配到输入中提供的原文/摘要或案例文献记录并完成内容对照。"
+      },
+      {
+        "aspect": "对照设置说明",
+        "quote": "Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia.",
+        "location": {
+          "section": "abstract",
+          "heading": "Abstract",
+          "page": null,
+          "line": 5,
+          "page_line": null,
+          "paragraph": 5,
+          "char_start": 249,
+          "char_end": 440,
+          "locator": "行 5 · §Abstract · 句 2",
+          "base_locator": "行 5 · §Abstract",
+          "sentence_in_section": 2
+        },
+        "basis": "方法与摘要中明确定位到对照/比较条件说明。"
+      },
+      {
+        "aspect": "伦理审批/知情同意声明",
+        "quote": "episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered",
+        "location": {
+          "section": "methods",
+          "heading": "2.1 Study design and participants",
+          "page": null,
+          "line": 14,
+          "page_line": null,
+          "paragraph": 14,
+          "char_start": 2900,
+          "char_end": 3118,
+          "locator": "行 14 · §2.1 Study design and participants",
+          "base_locator": "行 14 · §2.1 Study design and participants"
+        },
+        "basis": "已在稿件原文中逐字定位到伦理审批/知情同意声明。"
+      },
+      {
+        "aspect": "数据可用性声明",
+        "quote": "for publication: Not applicable; no identifiable individual data are reported. Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https:",
+        "location": {
+          "section": "declaration",
+          "heading": "2.6 Declarations",
+          "page": null,
+          "line": 30,
+          "page_line": null,
+          "paragraph": 30,
+          "char_start": 6228,
+          "char_end": 6447,
+          "locator": "行 30 · §2.6 Declarations",
+          "base_locator": "行 30 · §2.6 Declarations"
+        },
+        "basis": "已在稿件原文中逐字定位到数据可用性声明。"
+      },
+      {
+        "aspect": "代码可用性声明",
+        "quote": "intervals. Analyses used R version 4.3.1 and the prespecified script archived with the code repository. 2.6 Declarations Ethics approval and consent to participate: The institutional ethics committee approved the protocol",
+        "location": {
+          "section": "methods",
+          "heading": "2.5 Statistical analysis",
+          "page": null,
+          "line": 26,
+          "page_line": null,
+          "paragraph": 26,
+          "char_start": 5926,
+          "char_end": 6148,
+          "locator": "行 26 · §2.5 Statistical analysis",
+          "base_locator": "行 26 · §2.5 Statistical analysis"
+        },
+        "basis": "已在稿件原文中逐字定位到代码可用性声明。"
+      },
+      {
+        "aspect": "利益冲突声明",
+        "quote": "in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0). Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research",
+        "location": {
+          "section": "declaration",
+          "heading": "2.6 Declarations",
+          "page": null,
+          "line": 31,
+          "page_line": null,
+          "paragraph": 31,
+          "char_start": 6415,
+          "char_end": 6639,
+          "locator": "行 31 · §2.6 Declarations",
+          "base_locator": "行 31 · §2.6 Declarations"
+        },
+        "basis": "已在稿件原文中逐字定位到利益冲突声明。"
+      },
+      {
+        "aspect": "资助声明",
+        "quote": "Competing interests: The authors declare that they have no competing interests. Funding: This work was supported by the National Health Research Fund (grant NHRF-2022-041). The funder had no role in study design",
+        "location": {
+          "section": "declaration",
+          "heading": "2.6 Declarations",
+          "page": null,
+          "line": 32,
+          "page_line": null,
+          "paragraph": 32,
+          "char_start": 6495,
+          "char_end": 6706,
+          "locator": "行 32 · §2.6 Declarations",
+          "base_locator": "行 32 · §2.6 Declarations"
+        },
+        "basis": "已在稿件原文中逐字定位到资助声明。"
+      },
+      {
+        "aspect": "作者贡献声明",
+        "quote": "had no role in study design, data collection, analysis, or manuscript writing. Authors' contributions: L.Z. and M.W. conceived and designed the study; L.Z., H.S., and R.K. acquired and analysed the data; L.Z. drafted the",
+        "location": {
+          "section": "declaration",
+          "heading": "2.6 Declarations",
+          "page": null,
+          "line": 33,
+          "page_line": null,
+          "paragraph": 33,
+          "char_start": 6679,
+          "char_end": 6899,
+          "locator": "行 33 · §2.6 Declarations",
+          "base_locator": "行 33 · §2.6 Declarations"
+        },
+        "basis": "已在稿件原文中逐字定位到作者贡献声明。"
+      },
+      {
+        "aspect": "局限性说明",
+        "quote": "difference, although participant expectancy cannot be fully excluded. Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow",
+        "location": {
+          "section": "discussion",
+          "heading": "4 Discussion",
+          "page": null,
+          "line": 63,
+          "page_line": null,
+          "paragraph": 63,
+          "char_start": 10769,
+          "char_end": 10979,
+          "locator": "行 63 · §4 Discussion",
+          "base_locator": "行 63 · §4 Discussion"
+        },
+        "basis": "在原文中定位到明确的局限性或外推边界表述。"
+      },
+      {
+        "aspect": "研究问题/目的明确性",
+        "quote": "We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia.",
+        "location": {
+          "section": "introduction",
+          "heading": "1 Introduction",
+          "page": null,
+          "line": 10,
+          "page_line": null,
+          "paragraph": 10,
+          "char_start": 1903,
+          "char_end": 2128,
+          "locator": "行 10 · §1 Introduction · 句 5",
+          "base_locator": "行 10 · §1 Introduction",
+          "sentence_in_section": 5
+        },
+        "basis": "在原文中定位到明确的研究目的/问题陈述。"
+      }
+    ],
+    "citation_checks_summary": {
+      "total_citation_links_recorded": 8,
+      "location": "result.citation_checks",
+      "note": "每条记录含正文原句引文、文后参考文献条目引文、定位与支持核验状态；未提供文献原文的外部文献不臆断不支持。"
+    },
+    "pending_review": [],
+    "not_checked": [],
+    "not_checked_details": [],
+    "dismissed_candidates": [],
+    "assumptions_and_boundaries": [
+      "未报告不等于做错：凡属未报告/未检索到的内容均按规范问题（reporting_gap/norm_issue）或建议呈现，绝不表述为研究未做该方法或未获批准的事实。",
+      "统计量（p、t/F 与自由度、n、置信区间上下限与置信水平、SD/SE、效应量 r/R²/d/OR/HR、α）不参与单位缺失或图值包含检查；复算比较采用末位舍入/截断区间容差。",
+      "引文支持核验分层：引用编号/作者年份与文后列表闭合性为确定性核验；论断是否被文献支持在获得文献原文/摘要或案例文献记录时做文本对照并保留双侧引文，仅有题名而重合不足时只列待复核。",
+      "图内像素、扫描页无文字层部分与未提供的原始数据集不在自动判定范围内；相关页码或文件已在 sources/limits 中列明，需环境 OCR 或图表工具进一步核查。",
+      "本报告不是期刊录用/拒稿决定；publication_decision 固定为 null。"
+    ]
+  },
+  "result_status": {
+    "status": "clean",
+    "status_zh": "通过",
+    "status_reason": "本次审查覆盖 6 个检查项（含题面声明检查项与六类审查面），其中通过 6 项、发现问题 0 项、待复核 0 项、未检查 0 项（另有 0 项不适用）。共确认 0 项稿件问题（事实错误 0、证据不足 0、规范问题 0；高/中/低严重度 = 0/0/0），另有待复核事项 0 项、建议性意见 0 条。在已核查范围内未确认事实错误或方法/引用缺陷，维持通过结论；未获外部原文或不可读部分已如实列入边界，不作强行判定。",
+    "bucket_unit": "check_id（检查项标识）；confirmed_finding_ids / pending_finding_ids 给出对应发现编号",
+    "pass": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "FACET-argument_chain"
+    ],
+    "problems": [],
+    "pending": [],
+    "not_checked": [],
+    "not_applicable": [],
+    "通过": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "FACET-argument_chain"
+    ],
+    "问题": [],
+    "待复核": [],
+    "未检查": [],
+    "不适用": [],
+    "problem_items": [],
+    "pass_names": [
+      "摘要与正文事实一致性",
+      "引用支持与文献表闭合",
+      "方法设计与因果口径",
+      "统计报告一致性",
+      "论证链与学术规范",
+      "论证链"
+    ],
+    "problem_names": [],
+    "pending_names": [],
+    "not_checked_names": [],
+    "confirmed_finding_ids": [],
+    "pending_finding_ids": [],
+    "suggestion_ids": []
+  },
+  "citation_checks": [
+    {
+      "citation": "Smith 2019",
+      "kind": "author_year",
+      "manuscript_quote": "Insomnia symptoms affect daytime functioning and quality of life in working-age adults (Smith et al., 2019).",
+      "manuscript_location": {
+        "section": "introduction",
+        "heading": "1 Introduction",
+        "page": null,
+        "line": 10,
+        "page_line": null,
+        "paragraph": 10,
+        "char_start": 1301,
+        "char_end": 1409,
+        "locator": "行 10 · §1 Introduction · 句 1",
+        "base_locator": "行 10 · §1 Introduction",
+        "sentence_in_section": 1
+      },
+      "locator": "行 10 · §1 Introduction · 句 1",
+      "reference_number": null,
+      "reference_key": "Smith 2019",
+      "reference_entry_quote": "Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 76,
+        "page_line": null,
+        "paragraph": 76,
+        "char_start": 12320,
+        "char_end": 12440,
+        "locator": "行 76 · §References",
+        "base_locator": "行 76 · §References"
+      },
+      "reference_locator": "参考文献条目 #1",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Johnson 2020",
+      "kind": "author_year",
+      "manuscript_quote": "Cognitive behavioural therapy for insomnia is effective, but access to trained therapists remains limited in primary care (Johnson and Lee, 2020).",
+      "manuscript_location": {
+        "section": "introduction",
+        "heading": "1 Introduction",
+        "page": null,
+        "line": 10,
+        "page_line": null,
+        "paragraph": 10,
+        "char_start": 1410,
+        "char_end": 1556,
+        "locator": "行 10 · §1 Introduction · 句 2",
+        "base_locator": "行 10 · §1 Introduction",
+        "sentence_in_section": 2
+      },
+      "locator": "行 10 · §1 Introduction · 句 2",
+      "reference_number": null,
+      "reference_key": "Johnson 2020",
+      "reference_entry_quote": "Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 77,
+        "page_line": null,
+        "paragraph": 77,
+        "char_start": 12476,
+        "char_end": 12596,
+        "locator": "行 77 · §References",
+        "base_locator": "行 77 · §References"
+      },
+      "reference_locator": "参考文献条目 #2",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Garcia 2021",
+      "kind": "author_year",
+      "manuscript_quote": "Brief behavioural and sleep hygiene interventions are widely delivered, yet trials using objective actigraphy outcomes and active comparators are heterogeneous (Garcia et al., 2021).",
+      "manuscript_location": {
+        "section": "introduction",
+        "heading": "1 Introduction",
+        "page": null,
+        "line": 10,
+        "page_line": null,
+        "paragraph": 10,
+        "char_start": 1557,
+        "char_end": 1739,
+        "locator": "行 10 · §1 Introduction · 句 3",
+        "base_locator": "行 10 · §1 Introduction",
+        "sentence_in_section": 3
+      },
+      "locator": "行 10 · §1 Introduction · 句 3",
+      "reference_number": null,
+      "reference_key": "Garcia 2021",
+      "reference_entry_quote": "Garcia P, Martinez L, Anderson R. Sleep hygiene education compared with waiting list controls: randomized evidence. Behav Sleep Med. 2021;19(3):310-322. doi:10.1080/15402002.2020.1812345",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 78,
+        "page_line": null,
+        "paragraph": 78,
+        "char_start": 12641,
+        "char_end": 12761,
+        "locator": "行 78 · §References",
+        "base_locator": "行 78 · §References"
+      },
+      "reference_locator": "参考文献条目 #3",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Chen 2022",
+      "kind": "author_year",
+      "manuscript_quote": "Prior randomized studies report sleep efficiency gains of 2 to 5 percentage points for brief behavioural sleep programmes (Chen et al., 2022; Patel et al., 2023).",
+      "manuscript_location": {
+        "section": "introduction",
+        "heading": "1 Introduction",
+        "page": null,
+        "line": 10,
+        "page_line": null,
+        "paragraph": 10,
+        "char_start": 1740,
+        "char_end": 1902,
+        "locator": "行 10 · §1 Introduction · 句 4",
+        "base_locator": "行 10 · §1 Introduction",
+        "sentence_in_section": 4
+      },
+      "locator": "行 10 · §1 Introduction · 句 4",
+      "reference_number": null,
+      "reference_key": "Chen 2022",
+      "reference_entry_quote": "Chen Y, Wang H, Liu J. Actigraphic outcomes in brief cognitive-behavioural sleep interventions. J Clin Sleep Med. 2022;18(6):1523-1532. doi:10.5664/jcsm.9940",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 79,
+        "page_line": null,
+        "paragraph": 79,
+        "char_start": 12828,
+        "char_end": 12948,
+        "locator": "行 79 · §References",
+        "base_locator": "行 79 · §References"
+      },
+      "reference_locator": "参考文献条目 #4",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Patel 2023",
+      "kind": "author_year",
+      "manuscript_quote": "Prior randomized studies report sleep efficiency gains of 2 to 5 percentage points for brief behavioural sleep programmes (Chen et al., 2022; Patel et al., 2023).",
+      "manuscript_location": {
+        "section": "introduction",
+        "heading": "1 Introduction",
+        "page": null,
+        "line": 10,
+        "page_line": null,
+        "paragraph": 10,
+        "char_start": 1740,
+        "char_end": 1902,
+        "locator": "行 10 · §1 Introduction · 句 4",
+        "base_locator": "行 10 · §1 Introduction",
+        "sentence_in_section": 4
+      },
+      "locator": "行 10 · §1 Introduction · 句 4",
+      "reference_number": null,
+      "reference_key": "Patel 2023",
+      "reference_entry_quote": "Patel S, Kumar A, Singh R. Effect sizes of structured sleep hygiene programmes: a meta-analytic update. Sleep Health. 2023;9(2):145-154. doi:10.1016/j.sleh.2022.11.004",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 80,
+        "page_line": null,
+        "paragraph": 80,
+        "char_start": 12986,
+        "char_end": 13106,
+        "locator": "行 80 · §References",
+        "base_locator": "行 80 · §References"
+      },
+      "reference_locator": "参考文献条目 #5",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Chen 2022",
+      "kind": "author_year",
+      "manuscript_quote": "The magnitude of the effect falls within the range reported by earlier behavioural sleep trials (Chen et al., 2022; Patel et al., 2023) and is consistent with the direction hypothesized in our introduction.",
+      "manuscript_location": {
+        "section": "discussion",
+        "heading": "4 Discussion",
+        "page": null,
+        "line": 63,
+        "page_line": null,
+        "paragraph": 63,
+        "char_start": 10176,
+        "char_end": 10382,
+        "locator": "行 63 · §4 Discussion · 句 2",
+        "base_locator": "行 63 · §4 Discussion",
+        "sentence_in_section": 2
+      },
+      "locator": "行 63 · §4 Discussion · 句 2",
+      "reference_number": null,
+      "reference_key": "Chen 2022",
+      "reference_entry_quote": "Chen Y, Wang H, Liu J. Actigraphic outcomes in brief cognitive-behavioural sleep interventions. J Clin Sleep Med. 2022;18(6):1523-1532. doi:10.5664/jcsm.9940",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 79,
+        "page_line": null,
+        "paragraph": 79,
+        "char_start": 12828,
+        "char_end": 12948,
+        "locator": "行 79 · §References",
+        "base_locator": "行 79 · §References"
+      },
+      "reference_locator": "参考文献条目 #4",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Patel 2023",
+      "kind": "author_year",
+      "manuscript_quote": "The magnitude of the effect falls within the range reported by earlier behavioural sleep trials (Chen et al., 2022; Patel et al., 2023) and is consistent with the direction hypothesized in our introduction.",
+      "manuscript_location": {
+        "section": "discussion",
+        "heading": "4 Discussion",
+        "page": null,
+        "line": 63,
+        "page_line": null,
+        "paragraph": 63,
+        "char_start": 10176,
+        "char_end": 10382,
+        "locator": "行 63 · §4 Discussion · 句 2",
+        "base_locator": "行 63 · §4 Discussion",
+        "sentence_in_section": 2
+      },
+      "locator": "行 63 · §4 Discussion · 句 2",
+      "reference_number": null,
+      "reference_key": "Patel 2023",
+      "reference_entry_quote": "Patel S, Kumar A, Singh R. Effect sizes of structured sleep hygiene programmes: a meta-analytic update. Sleep Health. 2023;9(2):145-154. doi:10.1016/j.sleh.2022.11.004",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 80,
+        "page_line": null,
+        "paragraph": 80,
+        "char_start": 12986,
+        "char_end": 13106,
+        "locator": "行 80 · §References",
+        "base_locator": "行 80 · §References"
+      },
+      "reference_locator": "参考文献条目 #5",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    },
+    {
+      "citation": "Garcia 2021",
+      "kind": "author_year",
+      "manuscript_quote": "Compared with trials that used a no-treatment waiting list as comparator (Garcia et al., 2021), the active comparator with matched contact time strengthens the interpretation that specific programme components contributed to the observed difference, although participant expectancy cannot be fully excluded.",
+      "manuscript_location": {
+        "section": "discussion",
+        "heading": "4 Discussion",
+        "page": null,
+        "line": 63,
+        "page_line": null,
+        "paragraph": 63,
+        "char_start": 10531,
+        "char_end": 10838,
+        "locator": "行 63 · §4 Discussion · 句 4",
+        "base_locator": "行 63 · §4 Discussion",
+        "sentence_in_section": 4
+      },
+      "locator": "行 63 · §4 Discussion · 句 4",
+      "reference_number": null,
+      "reference_key": "Garcia 2021",
+      "reference_entry_quote": "Garcia P, Martinez L, Anderson R. Sleep hygiene education compared with waiting list controls: randomized evidence. Behav Sleep Med. 2021;19(3):310-322. doi:10.1080/15402002.2020.1812345",
+      "reference_entry_location": {
+        "section": "references",
+        "heading": "References",
+        "page": null,
+        "line": 78,
+        "page_line": null,
+        "paragraph": 78,
+        "char_start": 12641,
+        "char_end": 12761,
+        "locator": "行 78 · §References",
+        "base_locator": "行 78 · §References"
+      },
+      "reference_locator": "参考文献条目 #3",
+      "resolution": "resolved",
+      "support_status": "bibliographic_match_confirmed_external_source_not_supplied",
+      "support_basis": "引用与文后文献条目匹配成功；该文献原文/摘要未随输入提供，不对论断支持关系下错误结论（外部文献支持关系列为审查边界）。"
+    }
+  ],
+  "recomputations": [
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 6 · §Abstract · 句 5",
+      "inputs": {
+        "estimate": 4.1,
+        "ci_low": 2.0,
+        "ci_high": 6.2,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "student_t_p",
+      "status": "consistent",
+      "source_locator": "行 6 · §Abstract · 句 6",
+      "inputs": {
+        "t": 3.8,
+        "df": 115.2,
+        "reported_p": "= 0.00023",
+        "alpha": 0.05
+      },
+      "computed": {
+        "two_sided_p_min": 0.000223708521,
+        "two_sided_p_max": 0.00023804713
+      },
+      "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+    },
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 6 · §Abstract · 句 6",
+      "inputs": {
+        "estimate": 4.1,
+        "ci_low": 2.0,
+        "ci_high": 6.2,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "student_t_p",
+      "status": "consistent",
+      "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+      "inputs": {
+        "t": 3.87,
+        "df": 114.0,
+        "reported_p": "< 0.001",
+        "alpha": 0.05
+      },
+      "computed": {
+        "two_sided_p_min": 0.0001738751,
+        "two_sided_p_max": 0.00018623595
+      },
+      "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+    },
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 41 · §3.2 Primary outcome · 句 20",
+      "inputs": {
+        "estimate": 4.1,
+        "ci_low": 2.0,
+        "ci_high": 6.2,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "student_t_p",
+      "status": "consistent",
+      "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+      "inputs": {
+        "t": 3.8,
+        "df": 115.2,
+        "reported_p": "= 0.00023",
+        "alpha": 0.05
+      },
+      "computed": {
+        "two_sided_p_min": 0.000223708521,
+        "two_sided_p_max": 0.00023804713
+      },
+      "tolerance_rule": "test statistic and df rounding intervals plus +/-1 ulp on printed p"
+    },
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 41 · §3.2 Primary outcome · 句 21",
+      "inputs": {
+        "estimate": 4.1,
+        "ci_low": 2.0,
+        "ci_high": 6.2,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 41 · §3.2 Primary outcome · 句 22",
+      "inputs": {
+        "estimate": 4.0,
+        "ci_low": 1.9,
+        "ci_high": 6.1,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "ci_contains_estimate",
+      "status": "consistent",
+      "source_locator": "行 44 · §3.3 Secondary outcomes and harms · 句 24",
+      "inputs": {
+        "estimate": -4.5,
+        "ci_low": -7.2,
+        "ci_high": -1.8,
+        "tolerance": 0.1
+      }
+    },
+    {
+      "type": "arm_sum_accounting",
+      "status": "consistent",
+      "source_locator": "行 6 · §Abstract · 句 4",
+      "inputs": {
+        "arm_counts": [
+          60,
+          60
+        ],
+        "stated_total": 120
+      },
+      "computed": {
+        "arm_sum": 120,
+        "difference": 0
+      }
+    },
+    {
+      "type": "arm_sum_accounting",
+      "status": "consistent",
+      "source_locator": "行 38 · §3.1 Participant flow and baseline charac · 句 14",
+      "inputs": {
+        "arm_counts": [
+          60,
+          60
+        ],
+        "stated_total": 120
+      },
+      "computed": {
+        "arm_sum": 120,
+        "difference": 0
+      }
+    },
+    {
+      "type": "percent_from_count_table_cell",
+      "status": "consistent",
+      "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+      "inputs": {
+        "cell": "34 (56.7%)",
+        "column_index": 1,
+        "count": 34,
+        "denominator_from_header": 60,
+        "reported_pct": 56.7,
+        "tolerance_pct_points": 0.12
+      },
+      "computed": {
+        "computed_pct": 56.6667
+      }
+    },
+    {
+      "type": "percent_from_count_table_cell",
+      "status": "consistent",
+      "source_locator": "行 49 · §3.3 Secondary outcomes and harms",
+      "inputs": {
+        "cell": "35 (58.3%)",
+        "column_index": 2,
+        "count": 35,
+        "denominator_from_header": 60,
+        "reported_pct": 58.3,
+        "tolerance_pct_points": 0.12
+      },
+      "computed": {
+        "computed_pct": 58.3333
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "examples\\manuscript-clean-example.txt",
+      "role": "manuscript",
+      "method": "plain_text",
+      "pages": null,
+      "characters": 13153,
+      "sha256": "388179bc063c4d4f01d21758e74bf23da187ec21e85307d2add141ab759440a8",
+      "empty_or_low_text_pages": []
+    }
+  ],
+  "checked": {
+    "manuscript_characters": 13153,
+    "manuscript_sentences_units": 89,
+    "pages": null,
+    "references_parsed": 5,
+    "declared_checks_count": 5,
+    "coverage_rows": 6,
+    "six_facets_covered": 6,
+    "stat_summary": {
+      "t_stats_examined": 3,
+      "p_recomputations_recorded": 3,
+      "ci_checks": 6,
+      "cross_section_significance_conflicts": 0
+    },
+    "sample_summary": {
+      "randomized_values": [
+        120
+      ],
+      "analysed_values": [
+        118
+      ],
+      "recruited_values": [],
+      "arm_sum_checks": 2,
+      "percent_checks": 2
+    },
+    "citation_summary": {
+      "references_parsed": 5,
+      "reference_block_parse_coverage": 0.995,
+      "reference_heading_found": true,
+      "citations_found": 8,
+      "citation_mentions_resolved": 8,
+      "unique_dangling_labels": 0,
+      "uncited_reference_entries": 0,
+      "reference_sources_matched": 0
+    },
+    "reviewer_notes": {
+      "added": 0,
+      "auto_aligned": 0,
+      "pending_unverified": 0,
+      "merged_into_existing": 0,
+      "skipped_invalid": 0
+    },
+    "stages_completed": [
+      "statistics_p_ci_significance",
+      "sample_and_percent_accounting",
+      "abstract_body_numeric_consistency",
+      "citations_and_support",
+      "methods_and_argument_chain",
+      "academic_norms_and_structure"
+    ],
+    "stages_failed": []
+  },
+  "limits": [
+    "审查员补充条目处理：新增 0、引文自动对齐 0、合并入已有 0、引文未核实转待复核 0、格式不符忽略 0。"
+  ],
+  "change_records": [
+    {
+      "step": 1,
+      "action": "partial_deliverable_written_first",
+      "detail": "result.json 与 review_report.md 已在解析稿件前落盘"
+    },
+    {
+      "step": 2,
+      "action": "reviewer_notes_incorporated",
+      "detail": {
+        "added": 0,
+        "auto_aligned": 0,
+        "pending_unverified": 0,
+        "merged_into_existing": 0,
+        "skipped_invalid": 0
+      }
+    },
+    {
+      "action": "reviewer_notes_merged",
+      "summary": {
+        "added": 0,
+        "auto_aligned": 0,
+        "pending_unverified": 0,
+        "merged_into_existing": 0,
+        "skipped_invalid": 0
+      },
+      "dismissed_deterministic_candidates": 0
+    },
+    {
+      "step": 2,
+      "action": "deterministic_checks_done",
+      "detail": "完成阶段 6 个，产出确定性发现 0 条"
+    },
+    {
+      "step": 3,
+      "action": "evidence_quotes_and_contract_validated",
+      "detail": "所有确认发现引文通过逐字回查，output_contract 字段逐项填充"
+    },
+    {
+      "step": 2,
+      "action": "manuscript_extracted_and_indexed",
+      "detail": "解析 89 个正文句/条目单元、5 条参考文献"
+    },
+    {
+      "step": 3,
+      "action": "deterministic_fulltext_checks_completed",
+      "detail": "完成统计复算、摘要—正文数值比对、样本账目、引用闭合与支持对照、方法因果与规范检查"
+    },
+    {
+      "step": 4,
+      "action": "coverage_matrix_and_contract_filled",
+      "detail": "覆盖矩阵 6 行；确认发现 0、待复核 0、建议 0"
+    }
+  ],
+  "review_receipt": {
+    "engine": "paper-quality-audit/push85-v1",
+    "deterministic": true,
+    "manuscript_sha256": "388179bc063c4d4f01d21758e74bf23da187ec21e85307d2add141ab759440a8",
+    "quote_validation": "所有确认发现的 quote 均通过空白归一化逐字子串核验（source_verified=true）；审查员补充引文经弹性匹配自动对齐，未对齐者转入 pending_review。",
+    "six_review_categories": [
+      "事实核验",
+      "引用支持",
+      "方法设计",
+      "统计报告",
+      "论证链",
+      "学术规范"
+    ],
+    "case_id": "EXAMPLE-ONLY-clean-001"
+  }
+}

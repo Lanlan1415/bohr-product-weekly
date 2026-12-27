@@ -1,0 +1,41 @@
+{
+  "example_only": true,
+  "notice": "EXAMPLE ONLY 合成接口示例，不是组织方正式案例，也不含任何预置答案。",
+  "case_id": "EXAMPLE-ONLY-clean-001",
+  "manuscript_version": "synthetic-clean-v1",
+  "source_scope": "full_article",
+  "output_contract": {
+    "audit_report": "array",
+    "evidence_and_boundaries": "object",
+    "result_status": "object",
+    "facet_matrix": "array",
+    "manuscript_version": "string"
+  },
+  "review_facets": [
+    {
+      "id": "F01",
+      "name": "摘要与正文事实一致性",
+      "requirement": "核对摘要主要结局数值与正文/表格是否一致"
+    },
+    {
+      "id": "F02",
+      "name": "引用支持与文献表闭合",
+      "requirement": "核对引用在文后列表且文献主张支持论断"
+    },
+    {
+      "id": "F03",
+      "name": "方法设计与因果口径",
+      "requirement": "核查对照、设计与结论口径是否匹配"
+    },
+    {
+      "id": "F04",
+      "name": "统计报告一致性",
+      "requirement": "复算 t 与 p 并检查置信区间与显著性一致性"
+    },
+    {
+      "id": "F05",
+      "name": "论证链与学术规范",
+      "requirement": "检查论证闭合、局限性与必要声明"
+    }
+  ]
+}

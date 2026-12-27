@@ -1,0 +1,80 @@
+Effects of a Structured Sleep Hygiene Programme on Sleep Efficiency in Adults with Mild Insomnia: A Randomized Controlled Trial
+
+Abstract
+Background: Mild insomnia impairs daytime function, and scalable non-pharmacological interventions are needed.
+Methods: We conducted a two-arm parallel randomized controlled trial comparing a 4-week structured sleep hygiene programme with an active sleep-education control in adults with mild insomnia. The primary outcome was sleep efficiency measured by wrist actigraphy over 14 days at week 4.
+Results: A total of 120 participants were randomized (60 intervention, 60 control) and 118 were included in the primary analysis (59 per group). Mean sleep efficiency at week 4 was 84.2% (SD 5.6) in the intervention group and 80.1% (SD 6.1) in the control group, with an adjusted mean difference of 4.1 percentage points (95% CI 2.0 to 6.2; p < 0.001; Cohen's d = 0.70). The unadjusted Welch sensitivity analysis gave mean difference 4.1 percentage points (95% CI 2.0 to 6.2; t(115.2) = 3.80, p = 0.00023). No serious adverse events were reported.
+Conclusions: In adults with mild insomnia, a 4-week structured sleep hygiene programme increased objectively measured sleep efficiency compared with active sleep education over the 4-week trial period.
+
+1 Introduction
+Insomnia symptoms affect daytime functioning and quality of life in working-age adults (Smith et al., 2019). Cognitive behavioural therapy for insomnia is effective, but access to trained therapists remains limited in primary care (Johnson and Lee, 2020). Brief behavioural and sleep hygiene interventions are widely delivered, yet trials using objective actigraphy outcomes and active comparators are heterogeneous (Garcia et al., 2021). Prior randomized studies report sleep efficiency gains of 2 to 5 percentage points for brief behavioural sleep programmes (Chen et al., 2022; Patel et al., 2023). We therefore conducted a two-arm randomized controlled trial to compare a 4-week structured sleep hygiene programme with an active sleep-education control on objectively measured sleep efficiency in adults with mild insomnia. We hypothesized that the programme would improve sleep efficiency relative to active control over 4 weeks, and we examined sleep-onset latency and insomnia severity as secondary outcomes.
+
+2 Methods
+2.1 Study design and participants
+This single-centre, two-arm, parallel-group randomized controlled trial was conducted at an urban community clinic between March 2023 and November 2023. Eligible participants were adults aged 25 to 65 years with mild insomnia symptoms defined as an Insomnia Severity Index (ISI) score of 8 to 14 and habitual sleep efficiency below 85% on 7-day baseline actigraphy. We excluded individuals with shift work, untreated obstructive sleep apnoea (apnoea-hypopnoea index of 15 or more events per hour on screening), a current major depressive episode, or current hypnotic medication use. All participants provided written informed consent. The study protocol was approved by the institutional ethics committee (approval EC-2022-118) and the trial was registered before enrolment (ClinicalTrials.gov NCT05512345).
+
+2.2 Randomization and blinding
+An independent statistician generated the allocation sequence in a 1:1 ratio using computer-generated permuted blocks of four, stratified by baseline sleep efficiency (<80% vs 80% or higher). Allocation was concealed in sequentially numbered, opaque, sealed envelopes opened by a research coordinator after baseline assessment. Participants were not blinded to allocation because of the behavioural nature of the intervention; actigraphy analysts and the statistician conducting the primary analysis were blinded to group assignment.
+
+2.3 Interventions
+Participants in the intervention group attended four weekly 45-minute group sessions led by two trained sleep psychologists following a manualized protocol covering stimulus control, consistent wake time, morning light exposure, and relaxation practice. Participants in the control group received four weekly 45-minute general sleep-education sessions with identical contact time and therapist attention, without stimulus-control scheduling. Both groups continued usual care. Treatment fidelity was checked in a random 20% sample of sessions using a 12-item checklist, with 96% adherence across audited sessions.
+
+2.4 Outcomes and sample size
+The primary outcome was mean sleep efficiency (total sleep time divided by time in bed, expressed as a percentage) averaged over 14 consecutive days at week 4, measured with a wrist actigraph (ActiGraph wGT3X-BT, firmware 1.9). Secondary outcomes included sleep-onset latency in minutes and ISI total score. Sample size was calculated from an expected between-group difference of 3.5 percentage points and SD of 6.0 (standardized effect size 0.58): with two-sided alpha of 0.05 and 80% power, exact noncentral-t calculation required 48 participants per group (power 0.81 at 48 per group); allowing for 15% attrition, the target sample was 60 per group (120 total), and all 120 planned participants were randomized.
+
+2.5 Statistical analysis
+Analyses followed the intention-to-treat principle for randomized participants with week-4 outcome data. Baseline characteristics were summarized as means with SD or counts with percentages. The primary comparison used analysis of covariance (ANCOVA) adjusting for baseline sleep efficiency and stratification group, reporting the adjusted mean difference with a 95% confidence interval and a two-sided p-value. Cohen's d was computed using the pooled baseline SD. A Welch two-sample t-test without covariate adjustment and multiple imputation (20 imputations by predictive mean matching) served as sensitivity analyses. Two-sided p < 0.05 was considered statistically significant for the primary outcome; secondary outcomes were interpreted with emphasis on effect sizes and confidence intervals. Analyses used R version 4.3.1 and the prespecified script archived with the code repository.
+
+2.6 Declarations
+Ethics approval and consent to participate: The institutional ethics committee approved the protocol (EC-2022-118), and all participants provided written informed consent.
+Consent for publication: Not applicable; no identifiable individual data are reported.
+Availability of data and materials: Deidentified participant-level data and the analysis code are available in a public repository at https://doi.org/10.5281/zenodo.7654321 (version 1.0).
+Competing interests: The authors declare that they have no competing interests.
+Funding: This work was supported by the National Health Research Fund (grant NHRF-2022-041). The funder had no role in study design, data collection, analysis, or manuscript writing.
+Authors' contributions: L.Z. and M.W. conceived and designed the study; L.Z., H.S., and R.K. acquired and analysed the data; L.Z. drafted the manuscript; all authors critically revised and approved the final manuscript.
+
+3 Results
+3.1 Participant flow and baseline characteristics
+Of 176 individuals screened, 56 were ineligible or declined participation, and 120 were randomized (60 to intervention and 60 to control). One participant in each group withdrew before week 4, leaving 59 participants per group (118 analysed overall, 98.3%) in the primary analysis (Figure 1). Baseline characteristics were similar between groups (Table 1). Mean age was 44.3 years (SD 10.2) in the intervention group and 43.9 years (SD 10.5) in the control group. Baseline sleep efficiency was 77.6% (SD 5.9) in the intervention group and 77.8% (SD 6.0) in the control group.
+
+3.2 Primary outcome
+At week 4, mean sleep efficiency was 84.2% (SD 5.6) in the intervention group (n = 59) and 80.1% (SD 6.1) in the control group (n = 59). Adjusting for baseline sleep efficiency and stratification group, the adjusted mean difference was 4.1 percentage points (95% CI 2.0 to 6.2; t(114) = 3.87, p < 0.001; Cohen's d = 0.70) (Table 2, Figure 2). In the unadjusted Welch sensitivity analysis, the mean difference was 4.1 percentage points (95% CI 2.0 to 6.2; t(115.2) = 3.80, p = 0.00023). Multiple imputation gave a similar adjusted difference of 4.0 percentage points (95% CI 1.9 to 6.1). Baseline sleep efficiency correlated moderately with week-4 sleep efficiency across all analysed participants (r = 0.46, 95% CI 0.30 to 0.59, p < 0.001, R² = 0.21).
+
+3.3 Secondary outcomes and harms
+Mean sleep-onset latency at week 4 was 20.1 min (SD 6.7) in the intervention group and 24.6 min (SD 7.4) in the control group, with an adjusted between-group difference of -4.5 min (95% CI -7.2 to -1.8; p < 0.001). Week-4 ISI scores were 7.8 (SD 3.1) and 10.2 (SD 3.6), respectively (adjusted mean difference -2.4 points, 95% CI -3.6 to -1.2; p < 0.001). No serious adverse events were reported during the 4-week intervention period. Mean session attendance was 3.6 of 4 sessions in the intervention group and 3.5 of 4 sessions in the control group.
+
+Table 1. Baseline characteristics of randomized participants
+Characteristic | Intervention (n = 60) | Control (n = 60)
+Age, years, mean (SD) | 44.3 (10.2) | 43.9 (10.5)
+Female sex, n (%) | 34 (56.7%) | 35 (58.3%)
+Baseline sleep efficiency, %, mean (SD) | 77.6 (5.9) | 77.8 (6.0)
+Baseline ISI score, mean (SD) | 11.8 (1.6) | 11.9 (1.5)
+
+Table 2. Primary and secondary outcomes at week 4
+Outcome | Intervention (n = 59) | Control (n = 59) | Adjusted difference (95% CI) | p value
+Sleep efficiency, % | 84.2 (5.6) | 80.1 (6.1) | 4.1 (2.0 to 6.2) | <0.001
+Sleep-onset latency, min | 20.1 (6.7) | 24.6 (7.4) | -4.5 (-7.2 to -1.8) | <0.001
+ISI total score | 7.8 (3.1) | 10.2 (3.6) | -2.4 (-3.6 to -1.2) | <0.001
+
+Figure 1. Participant flow through screening, randomization, and 4-week follow-up (120 randomized; 118 analysed).
+Figure 2. Mean sleep efficiency at week 4 by group; error bars indicate 95% confidence intervals.
+
+4 Discussion
+In this randomized trial of 120 adults with mild insomnia, a 4-week structured sleep hygiene programme increased objectively measured sleep efficiency by 4.1 percentage points relative to an active sleep-education control, and the 95% confidence interval excluded zero. The magnitude of the effect falls within the range reported by earlier behavioural sleep trials (Chen et al., 2022; Patel et al., 2023) and is consistent with the direction hypothesized in our introduction. Secondary outcomes moved in the same direction, with shorter sleep-onset latency and lower ISI scores, and no serious adverse events were recorded. Compared with trials that used a no-treatment waiting list as comparator (Garcia et al., 2021), the active comparator with matched contact time strengthens the interpretation that specific programme components contributed to the observed difference, although participant expectancy cannot be fully excluded.
+
+Several limitations should be considered. First, participants and session leaders could not be blinded to group allocation, which may allow performance or expectancy effects, although actigraphy assessment and blinded statistical analysis reduce measurement bias. Second, outcome measurement was restricted to 4 weeks after randomization, so durability beyond 4 weeks is unknown. Third, recruitment occurred at one community clinic and excluded shift workers and people with untreated sleep apnoea, limiting generalizability to those groups. Fourth, two participants withdrew before week 4 and were not included in the complete-case primary analysis; however, multiple imputation under a missing-at-random assumption yielded a nearly identical estimate. Fifth, multiple secondary outcomes were examined without multiplicity adjustment and should therefore be interpreted as supportive rather than confirmatory.
+
+5 Conclusion
+Among adults with mild insomnia, a 4-week structured sleep hygiene programme increased objectively measured sleep efficiency compared with active sleep education over the 4-week trial period. Studies with longer follow-up in more diverse clinical settings are warranted to establish durability and broader applicability.
+
+Data availability
+Deidentified participant-level data and the analysis code are available at https://doi.org/10.5281/zenodo.7654321.
+Code availability
+Analysis code is available at https://doi.org/10.5281/zenodo.7654321.
+
+References
+Smith A, Brown B, Taylor C. Prevalence and daytime correlates of insomnia symptoms in working adults. J Sleep Res. 2019;28(4):e12781. doi:10.1111/jsr.12781
+Johnson M, Lee K. Brief behavioural interventions for insomnia: a systematic review and meta-analysis. Sleep Med Rev. 2020;50:101248. doi:10.1016/j.smrv.2020.101248
+Garcia P, Martinez L, Anderson R. Sleep hygiene education compared with waiting list controls: randomized evidence. Behav Sleep Med. 2021;19(3):310-322. doi:10.1080/15402002.2020.1812345
+Chen Y, Wang H, Liu J. Actigraphic outcomes in brief cognitive-behavioural sleep interventions. J Clin Sleep Med. 2022;18(6):1523-1532. doi:10.5664/jcsm.9940
+Patel S, Kumar A, Singh R. Effect sizes of structured sleep hygiene programmes: a meta-analytic update. Sleep Health. 2023;9(2):145-154. doi:10.1016/j.sleh.2022.11.004
