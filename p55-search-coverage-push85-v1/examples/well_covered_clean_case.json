@@ -1,0 +1,152 @@
+{
+  "case_id": "EXAMPLE-ONLY-clean-well-covered-v3",
+  "section": "coverage",
+  "provenance": "EXAMPLE ONLY synthetic fixture with invented DOIs; not an organizer case or answer.",
+  "research_question": "Irreversible electroporation outcomes in pancreatic cancer",
+  "reference_set": [
+    {
+      "ref_id": "ref-alpha",
+      "doi": "https://doi.org/10.1000/CLEAN-ALPHA",
+      "title": "Irreversible electroporation for pancreatic cancer: a prospective cohort",
+      "author": "Suzuki et al.",
+      "year": 2021,
+      "reference_source": "Europe PMC",
+      "inclusion_reason": "Prospective clinical cohort"
+    },
+    {
+      "ref_id": "ref-alpha-dup",
+      "doi": "10.1000/clean-alpha",
+      "title": "Irreversible electroporation for pancreatic cancer: a prospective cohort",
+      "author": "Suzuki et al.",
+      "year": 2021,
+      "reference_source": "Crossref",
+      "inclusion_reason": "Duplicate export of same reference"
+    },
+    {
+      "ref_id": "ref-beta",
+      "doi": "10.1000/clean-beta",
+      "title": "Nanoknife ablation of the pancreas: a multicentre registry",
+      "author": "Chen et al.",
+      "year": 2022,
+      "reference_source": "Europe PMC"
+    },
+    {
+      "ref_id": "ref-noft",
+      "doi": "10.1000/clean-noft",
+      "title": "Murine irreversible electroporation ablation dosimetry",
+      "author": "Silva et al.",
+      "year": 2019,
+      "reference_source": "Europe PMC",
+      "availability": "no_full_text",
+      "inclusion_reason": "Metadata indexed although full text not accessible"
+    },
+    {
+      "ref_id": "ref-retracted",
+      "doi": "10.1000/clean-retr",
+      "title": "Early irreversible electroporation pilot (later retracted)",
+      "author": "Patel et al.",
+      "year": 2018,
+      "reference_source": "Crossref",
+      "retracted": true,
+      "inclusion_reason": "Retained in frozen denominator with retraction flag"
+    }
+  ],
+  "documents": [
+    {
+      "DOI": "10.1000/clean-alpha",
+      "title": ["Irreversible electroporation for pancreatic cancer", "a prospective cohort"],
+      "author": [{"family": "Suzuki", "given": "T"}],
+      "issued": {"date-parts": [[2021, 4, 1]]},
+      "type": "journal-article",
+      "reference-count": 40,
+      "abstract": "<jats:p>Prospective cohort of irreversible electroporation for pancreatic cancer.</jats:p>",
+      "id": "cr-alpha",
+      "source": "Crossref"
+    },
+    {
+      "resultType": "core",
+      "id": "34567890",
+      "pmid": "34567890",
+      "source": "MED",
+      "doi": "10.1000/clean-beta",
+      "title": "Nanoknife ablation of the pancreas: a multicentre registry",
+      "authorString": "Chen L, Smith J",
+      "pubYear": "2022",
+      "isRetracted": "N",
+      "abstractText": "Multicentre registry of nanoknife electroporation ablation."
+    },
+    {
+      "resultType": "core",
+      "id": "34567890",
+      "pmid": "34567890",
+      "source": "MED",
+      "doi": "10.1000/clean-beta",
+      "title": "Nanoknife ablation of the pancreas: a multicentre registry",
+      "authorString": "Chen L, Smith J",
+      "pubYear": "2022",
+      "isRetracted": "N",
+      "abstractText": "Second export of the same Europe PMC record."
+    },
+    {
+      "pmid": "31000001",
+      "source": "MED",
+      "doi": "10.1000/clean-noft",
+      "title": "Murine irreversible electroporation ablation dosimetry",
+      "authorString": "Silva R",
+      "pubYear": "2019",
+      "isRetracted": "N",
+      "abstractText": "Animal dosimetry study."
+    },
+    {
+      "DOI": "10.1000/clean-retr",
+      "title": "Early irreversible electroporation pilot (later retracted)",
+      "author": [{"family": "Patel"}],
+      "issued": {"date-parts": [[2018]]},
+      "retracted": true,
+      "abstract": "Retracted pilot metadata record.",
+      "id": "cr-retr",
+      "source": "Crossref"
+    },
+    {
+      "id": "cand-distractor-liver",
+      "doi": "10.1000/clean-rf",
+      "title": "Radiofrequency ablation of liver tumours",
+      "year": 2021,
+      "abstract": "Thermal radiofrequency ablation without electroporation."
+    }
+  ],
+  "iterations": [
+    {
+      "query_id": "q-baseline-epmc",
+      "query": "(electroporation OR nanoknife) AND (pancreatic OR pancreas OR murine)",
+      "source": "Europe PMC",
+      "fields": ["Title/Abstract"],
+      "date_from": "2015-01-01",
+      "date_to": "2025-12-31",
+      "date_searched": "2025-03-01",
+      "returned_ids": ["34567890", "31000001"]
+    },
+    {
+      "query_id": "q-baseline-crossref",
+      "query": "electroporation pancreatic",
+      "source": "Crossref",
+      "fields": ["Title", "Abstract"],
+      "date_from": "2015-01-01",
+      "date_to": "2025-12-31",
+      "date_searched": "2025-03-01",
+      "returned_ids": ["cr-alpha", "cr-retr"]
+    }
+  ],
+  "review_facets": [
+    {"id": "F1", "question": "参考集构建是否去重并保留撤稿/无全文记录于分母？"},
+    {"id": "F2", "text": "参考集覆盖率是多少，分子分母是否来自冻结参考集？"},
+    {"id": "F3", "check_item": "是否存在参考集漏检或遗漏归因问题？"},
+    {"id": "F4", "question": "补检与残余遗漏状态是否如实说明？"}
+  ],
+  "output_contract": [
+    "case_id", "status", "summary", "coverage_metrics", "coverage_matrix",
+    "missed_references", "miss_classification", "supplementary_search",
+    "candidate_set", "evidence_ledger", "checklist_coverage",
+    "检索结果", "证据记录", "状态说明", "uncertainty", "change_records"
+  ]
+}

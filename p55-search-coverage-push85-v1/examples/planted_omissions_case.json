@@ -1,0 +1,154 @@
+{
+  "case_id": "EXAMPLE-ONLY-planted-omissions-v3",
+  "section": "coverage",
+  "provenance": "EXAMPLE ONLY synthetic fixture with invented DOIs and deliberate query omissions for testing attribution.",
+  "research_question": "Irreversible electroporation ablation in pancreatic tumours",
+  "term_table": [
+    {"id": "concept-electroporation", "terms": ["electroporation", "irreversible electroporation", "nanoknife", "电穿孔"]}
+  ],
+  "reference_set": [
+    {
+      "ref_id": "ref-win",
+      "doi": "10.3000/win",
+      "title": "Early irreversible electroporation phantom dosimetry",
+      "author": "Park et al.",
+      "year": 2014,
+      "reference_source": "Europe PMC",
+      "inclusion_reason": "Foundational dosimetry paper before baseline date window"
+    },
+    {
+      "ref_id": "ref-syn",
+      "doi": "10.3000/syn",
+      "title": "Nanoknife ablation of hepatic lesions",
+      "author": "Ito et al.",
+      "year": 2021,
+      "reference_source": "Europe PMC",
+      "inclusion_reason": "Uses device synonym nanoknife instead of electroporation in title"
+    },
+    {
+      "ref_id": "ref-field",
+      "doi": "10.3000/fld",
+      "title": "Pancreatic survival cohort outcomes",
+      "author": "Kim et al.",
+      "year": 2022,
+      "reference_source": "Europe PMC",
+      "abstract": "In this cohort, irreversible electroporation ablation was applied to 42 pancreatic lesions with survival follow-up."
+    },
+    {
+      "ref_id": "ref-source",
+      "doi": "10.3000/src",
+      "title": "Electroporation thermal margin imaging study",
+      "author": "Garcia et al.",
+      "year": 2021,
+      "reference_source": "Scopus",
+      "inclusion_reason": "Known paper indexed in specialist source Scopus"
+    },
+    {
+      "ref_id": "ref-pag",
+      "doi": "10.3000/pag",
+      "title": "Electroporation multicentre outcomes and dosimetry",
+      "author": "Rossi et al.",
+      "year": 2023,
+      "reference_source": "Europe PMC"
+    },
+    {
+      "ref_id": "ref-id-amb",
+      "title": "Electroporation probe geometry comparison",
+      "inclusion_reason": "Reference record lacking DOI/year so near-title candidate needs adjudication"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d-alpha-cand",
+      "doi": "10.3000/alpha",
+      "title": "Irreversible electroporation clinical overview",
+      "author": "Brown",
+      "year": 2021,
+      "abstract": "Overview of irreversible electroporation."
+    },
+    {
+      "id": "d-near",
+      "title": "Electroporation probe geometry comparison",
+      "abstract": "Near-title candidate without year or author metadata."
+    }
+  ],
+  "supplementary_documents": [
+    {
+      "id": "d-win",
+      "doi": "10.3000/win",
+      "title": "Early irreversible electroporation phantom dosimetry",
+      "author": "Park et al.",
+      "year": 2014,
+      "retrieval_round": "supplementary",
+      "abstract": "Phantom dosimetry of irreversible electroporation from 2014."
+    },
+    {
+      "id": "d-syn",
+      "doi": "10.3000/syn",
+      "title": "Nanoknife ablation of hepatic lesions",
+      "author": "Ito et al.",
+      "year": 2021,
+      "retrieval_round": "supplementary",
+      "abstract": "Nanoknife device ablation of hepatic lesions."
+    }
+  ],
+  "iterations": [
+    {
+      "query_id": "q-base-title",
+      "query": "electroporation AND pancreatic",
+      "source": "Europe PMC",
+      "fields": ["Title"],
+      "date_from": "2019-01-01",
+      "date_to": "2024-12-31",
+      "date_searched": "2025-03-01",
+      "result_count": 340,
+      "returned_ids": ["d-alpha-cand"]
+    },
+    {
+      "query_id": "q-supp-window",
+      "query": "electroporation",
+      "source": "Europe PMC",
+      "fields": ["Title", "Abstract"],
+      "date_from": "2010-01-01",
+      "date_to": "2024-12-31",
+      "date_searched": "2025-03-02",
+      "supplementary": true,
+      "returned_ids": ["d-win"]
+    },
+    {
+      "query_id": "q-supp-syn",
+      "query": "nanoknife",
+      "source": "Europe PMC",
+      "fields": ["Title", "Abstract"],
+      "date_from": "2019-01-01",
+      "date_to": "2024-12-31",
+      "date_searched": "2025-03-02",
+      "supplementary": true,
+      "returned_ids": ["d-syn"]
+    },
+    {
+      "query_id": "q-supp-spin",
+      "query": "electroporation OR irreversible electroporation",
+      "source": "Europe PMC",
+      "fields": ["Title"],
+      "date_from": "2019-01-01",
+      "date_to": "2024-12-31",
+      "date_searched": "2025-03-03",
+      "supplementary": true,
+      "returned_ids": ["d-alpha-cand"],
+      "claimed_marginal_gain": 5
+    }
+  ],
+  "review_facets": [
+    "参考集冻结与已知集分母是否独立于检索结果？",
+    "逐条核对参考集未命中文献并按原因分类",
+    "补充检索是否真正降低遗漏，残余遗漏是否有解释？",
+    "同义词未覆盖、检索字段限制、时间窗截断与来源库未检索分别出现在哪些参考上？"
+  ],
+  "output_contract": [
+    "case_id", "status", "summary", "coverage_metrics", "coverage_matrix",
+    "missed_references", "miss_classification", "supplementary_search",
+    "candidate_set", "checklist_coverage", "检索结果", "证据记录", "状态说明",
+    "uncertainty", "limits", "change_records"
+  ]
+}
