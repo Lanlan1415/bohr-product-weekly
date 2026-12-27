@@ -1,0 +1,22 @@
+{
+  "_note": "EXAMPLE ONLY - synthetic input demonstrating case.json fast-path interface; not a formal test case or prepared answer.",
+  "case_id": "EXAMPLE-ONLY-methods-001",
+  "manuscript_path": "case-manuscript-example.txt",
+  "manuscript_version": "example-v1",
+  "review_facets": [
+    "研究设计", "变量定义", "统计方法", "样本量与检验效能", "结果报告",
+    "事实核验", "引用支持", "方法设计", "统计报告", "论证链", "学术规范"
+  ],
+  "checklist": [
+    {"id": "EX-Q1", "question": "样本量依据与单主要终点多重比较声明是否清楚"}
+  ],
+  "output_contract": {
+    "audit_report": "array of typed findings with location/severity/basis/suggestion",
+    "evidence_and_boundaries": "manuscript quotes, pending items and boundaries",
+    "result_status": "pass / problems / pending / not_checked and status reason",
+    "facet_coverage": "coverage matrix for five facets and six review aspects",
+    "manuscript_version": "string",
+    "reviewer_summary_note": "string",
+    "case_id": "string"
+  }
+}

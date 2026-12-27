@@ -1,0 +1,38 @@
+EXAMPLE ONLY — synthetic manuscript for interface demonstration; not a formal test case.
+
+Title: Morning Light Exposure and Sleep Efficiency in a Pilot Randomised Trial
+
+1 Introduction
+Light exposure timing can influence circadian rhythms. A small earlier trial reported a modest effect on sleep efficiency [1].
+
+2 Methods
+2.1 Design and randomisation
+We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded).
+Twenty-four participants were assigned 1:1 by a computer-generated sequence with sealed envelopes to morning light or usual care.
+The primary outcome was sleep efficiency (%) measured by actigraphy over 7 nights at week 4. The exposure is group allocation and covariates were pre-specified age and baseline sleep efficiency.
+
+2.2 Sample size
+Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision.
+
+2.3 Statistical analysis
+Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value.
+As a single primary outcome, no multiplicity adjustment was needed; secondary sleep-onset latency was labelled exploratory. Missing actigraphy nights (<5%) were handled per prespecified wear-time rules with complete-case analysis. No outliers were excluded post hoc.
+
+3 Results
+Twenty-four participants completed actigraphy (12 per group). Sleep efficiency was 86.4 ± 4.2% in the light group and 82.1 ± 5.1% in usual care.
+The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92). A subgroup descriptive contrast gave t = 1.45 with p = 0.16 for descriptive comparison only.
+All comparisons are descriptive beyond the primary estimate.
+
+4 Discussion
+Sleep efficiency differed modestly between groups in this small pilot sample (Table 1), consistent with a direction reported previously [1].
+This association in a small open-label pilot is hypothesis-generating rather than confirmatory. Limitations include small sample size, open-label participant knowledge and single-site recruitment.
+
+Declarations
+Ethics approval was granted by the institutional review board and written informed consent was obtained from all participants.
+Data availability: deidentified summary data are available from the corresponding author on reasonable request.
+Funding: internal pilot grant. Conflict of interest: none declared.
+
+References
+[1] Example Author A, Example Author B. Light and sleep efficiency. Example Journal of Chronobiology. 2021;10:11-19.
+
+Table 1. Sleep efficiency at week 4.

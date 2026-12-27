@@ -1,0 +1,17 @@
+[
+  {"kind": "facet", "facet": "研究设计", "status": "pass", "note": "开放标签但终点评估者盲法已明示，密封信封分配，设计与主要终点匹配。", "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded)."},
+  {"kind": "facet", "facet": "变量定义", "status": "pass", "note": "暴露（分组分配）、结局（7 晚体动记录仪睡眠效率百分比）与协变量（年龄、基线睡眠效率）定义清楚。"},
+  {"kind": "facet", "facet": "统计方法", "status": "pass", "note": "连续结局采用双侧 Welch t 检验并报告差值 CI 与精确 p；单一主要终点无需多重校正，次要结局已标探索性。"},
+  {"kind": "facet", "facet": "样本量与检验效能", "status": "pass", "note": "给出 Cohen's d=0.60、双侧 α=0.05、把握度 0.80 的先验设定，并如实说明 24 例属可行性精度定位；未夸大效能。"},
+  {"kind": "facet", "facet": "结果报告", "status": "pass", "note": "均值±SD、均值差、95% CI、精确 p、Cohen's d 均已报告且相互吻合。", "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92)."},
+  {"kind": "facet", "facet": "事实核验", "status": "pass", "note": "摘要统计量独立复算 Welch t/df/p/CI/d 与正文报告值在舍入区间内一致；文内 t 与 p 一致。"},
+  {"kind": "facet", "facet": "引用支持", "status": "pass", "note": "正文引用 [1] 在参考文献列表中存在且编号对应。"},
+  {"kind": "facet", "facet": "方法设计", "status": "pass", "note": "先导可行性随机试验定位清楚，未把开放标签当作盲法隐瞒。"},
+  {"kind": "facet", "facet": "统计报告", "status": "pass", "note": "主要统计量与区间完整；探索性亚组 t 未重复写 df 作为候选单独说明。"},
+  {"kind": "facet", "facet": "论证链", "status": "pass", "note": "讨论明确写明 hypothesis-generating rather than confirmatory，因果/确证措辞克制，局限具体。"},
+  {"kind": "facet", "facet": "学术规范", "status": "pass", "note": "伦理批准、知情同意、数据可用性、基金与利益冲突声明均齐全。"},
+  {"kind": "facet", "item_id": "EX-Q1", "status": "pass", "note": "样本量依据（d=0.60、α=0.05、power=0.80）与单主要终点无需校正声明均明确。"},
+  {"kind": "candidate", "id": "C01", "verdict": "dismiss", "reason": "该句自述为纯描述性亚组补充对比、不承担确证推断；已核对统计报告面无方法错误，排除低优先级 df 候选。"},
+  {"kind": "check", "type": "welch_t", "name": "Sleep efficiency primary contrast", "mean1": 86.4, "sd1": 4.2, "n1": 12, "mean2": 82.1, "sd2": 5.1, "n2": 12, "reported_p": 0.035, "reported_statistic": 2.25, "reported_df": 21.2, "reported_ci": [0.34, 8.26], "reported_effect_size": 0.92},
+  {"kind": "contract", "key": "reviewer_summary_note", "value": "示例：先导随机试验主要结局报告自洽，未发现高/中严重度方法缺陷；开放标签小样本已在讨论中限定外推。"}
+]

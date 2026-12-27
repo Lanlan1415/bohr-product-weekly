@@ -1,0 +1,1435 @@
+{
+  "_note": "EXAMPLE ONLY - real local output of running statsrun.py --case examples/case-example.json --review examples/review-example.json on synthetic example files. Not a formal case result.",
+  "summary": {
+    "status": "clean",
+    "status_zh": "通过（已检查范围内未发现高/中严重度问题）",
+    "grade": "no_major_defect_detected",
+    "facets_total": 12,
+    "facet_counts": {
+      "pass": 12,
+      "issue": 0,
+      "pending_review": 0,
+      "not_checked": 0,
+      "not_applicable": 0
+    },
+    "five_facets_checked": 5,
+    "six_aspects_covered": 6,
+    "facet_status": {
+      "research_design": "pass",
+      "variable_definition": "pass",
+      "statistical_method": "pass",
+      "sample_size_power": "pass",
+      "result_reporting": "pass",
+      "fact_check": "pass",
+      "citation_support": "pass",
+      "method_design": "pass",
+      "statistical_reporting": "pass",
+      "argument_chain": "pass",
+      "academic_norms": "pass",
+      "case_item:EX-Q1": "pass"
+    },
+    "findings_total": 0,
+    "severity_counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "type_counts": {
+      "事实错误": 0,
+      "证据不足": 0,
+      "规范问题": 0,
+      "建议": 0
+    },
+    "review_process_findings": 0,
+    "most_severe": null,
+    "pending_review": 0,
+    "not_checked_facets": [],
+    "recomputed": {
+      "test_statistic_p_pairs": 1,
+      "test_statistic_p_consistent": 1,
+      "ci_p_pairs": 1,
+      "ci_p_consistent": 1,
+      "count_percent_pairs": 0,
+      "count_percent_consistent": 0,
+      "numeric_citations_listed": 1,
+      "numeric_citations_cited": 1,
+      "cross_references_mentioned": 1,
+      "p_values_found": 2
+    },
+    "statistical_recalculations": 1,
+    "contract_fields": {
+      "filled": [
+        "audit_report",
+        "evidence_and_boundaries",
+        "result_status",
+        "facet_coverage",
+        "manuscript_version",
+        "reviewer_summary_note",
+        "case_id"
+      ],
+      "null": [],
+      "missing": []
+    },
+    "headline_zh": "审查状态 clean；检查面 12 个：通过 12、问题 0、待复核 0、未检查 0、不适用 0；稿件发现 0 条（高 0 / 中 0 / 低 0），待复核事项 0 项"
+  },
+  "case_id": "EXAMPLE-ONLY-methods-001",
+  "status": "clean",
+  "overall_assessment": {
+    "grade": "no_major_defect_detected",
+    "publication_decision": null,
+    "basis": "结论只基于已核验原文引文与确定性复算；事实错误/证据不足/规范问题/建议分型，未报告与未检查分开列出"
+  },
+  "audit_report": [],
+  "evidence_and_boundaries": {
+    "manuscript_quotes": [
+      {
+        "facet": "research_design",
+        "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded).",
+        "location": {
+          "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded).",
+          "quote_verified": true,
+          "line": 11,
+          "section": "2.1 Design and randomisation",
+          "file": "case-manuscript-example.txt"
+        }
+      },
+      {
+        "facet": "result_reporting",
+        "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92).",
+        "location": {
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92).",
+          "quote_verified": true,
+          "line": 24,
+          "section": "3 Results",
+          "file": "case-manuscript-example.txt"
+        }
+      }
+    ],
+    "field_evidence": [
+      {
+        "dimension": "design_question_match",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "independent_units",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "randomization_blinding",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "sample_size_power",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "missing_data",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "outliers",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "distributions_variance",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "model_choice",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "multiplicity",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "effect_size_ci",
+        "input_status": "assessed",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "p_value_interpretation",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "correlation_causation",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "sensitivity_robustness",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      },
+      {
+        "dimension": "reproducibility",
+        "input_status": "not_assessable",
+        "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+      }
+    ],
+    "pending_review": [],
+    "pending_review_items": [],
+    "not_checked": [
+      "design_question_match",
+      "independent_units",
+      "randomization_blinding",
+      "sample_size_power",
+      "missing_data",
+      "outliers",
+      "distributions_variance",
+      "multiplicity",
+      "p_value_interpretation",
+      "correlation_causation",
+      "sensitivity_robustness",
+      "reproducibility"
+    ],
+    "not_computable": [],
+    "dismissed_candidates": [
+      {
+        "id": "C01",
+        "kind": "test_without_df",
+        "reason": "该句自述为纯描述性亚组补充对比、不承担确证推断；已核对统计报告面无方法错误，排除低优先级 df 候选。",
+        "original_reason": "低优先级报告完整性提示（非方法错误）：该 t 统计量句内及前后相邻段落/表注中均未检索到自由度数值或 df/自由度 说明。若自由度在补充材料或未提取表体中已给出，请直接排除本候选。",
+        "quote": "A subgroup descriptive contrast gave t = 1.45 with p = 0.16 for descriptive comparison only.",
+        "line": 24,
+        "section": "3 Results"
+      }
+    ],
+    "variables": [],
+    "facet_evidence": {
+      "research_design": [
+        {
+          "line": 4,
+          "section": "",
+          "quote": "Title: Morning Light Exposure and Sleep Efficiency in a Pilot Randomised Trial"
+        },
+        {
+          "line": 7,
+          "section": "1 Introduction",
+          "quote": "A small earlier trial reported a modest effect on sleep efficiency [1]."
+        },
+        {
+          "line": 10,
+          "section": "2.1 Design and randomisation",
+          "quote": "2.1 Design and randomisation"
+        }
+      ],
+      "variable_definition": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The primary outcome was sleep efficiency (%) measured by actigraphy over 7 nights at week 4."
+        }
+      ],
+      "statistical_method": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The exposure is group allocation and covariates were pre-specified age and baseline sleep efficiency."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "As a single primary outcome, no multiplicity adjustment was needed; secondary sleep-onset latency was labelled exploratory."
+        }
+      ],
+      "sample_size_power": [
+        {
+          "line": 15,
+          "section": "2.2 Sample size",
+          "quote": "2.2 Sample size"
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "No outliers were excluded post hoc."
+        }
+      ],
+      "result_reporting": [
+        {
+          "line": 12,
+          "section": "2.1 Design and randomisation",
+          "quote": "Twenty-four participants were assigned 1:1 by a computer-generated sequence with sealed envelopes to morning light or usual care."
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        }
+      ],
+      "fact_check": [
+        {
+          "line": 23,
+          "section": "3 Results",
+          "quote": "Sleep efficiency was 86.4 ± 4.2% in the light group and 82.1 ± 5.1% in usual care."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92)."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "A subgroup descriptive contrast gave t = 1.45 with p = 0.16 for descriptive comparison only."
+        }
+      ],
+      "citation_support": [
+        {
+          "line": 7,
+          "section": "1 Introduction",
+          "quote": "A small earlier trial reported a modest effect on sleep efficiency [1]."
+        },
+        {
+          "line": 28,
+          "section": "4 Discussion",
+          "quote": "Sleep efficiency differed modestly between groups in this small pilot sample (Table 1), consistent with a direction reported previously [1]."
+        }
+      ],
+      "method_design": [
+        {
+          "line": 4,
+          "section": "",
+          "quote": "Title: Morning Light Exposure and Sleep Efficiency in a Pilot Randomised Trial"
+        },
+        {
+          "line": 10,
+          "section": "2.1 Design and randomisation",
+          "quote": "2.1 Design and randomisation"
+        },
+        {
+          "line": 11,
+          "section": "2.1 Design and randomisation",
+          "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded)."
+        }
+      ],
+      "statistical_reporting": [
+        {
+          "line": 12,
+          "section": "2.1 Design and randomisation",
+          "quote": "Twenty-four participants were assigned 1:1 by a computer-generated sequence with sealed envelopes to morning light or usual care."
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        }
+      ],
+      "argument_chain": [
+        {
+          "line": 2,
+          "section": "",
+          "quote": "EXAMPLE ONLY - synthetic manuscript for interface demonstration; not a formal test case."
+        },
+        {
+          "line": 28,
+          "section": "4 Discussion",
+          "quote": "Sleep efficiency differed modestly between groups in this small pilot sample (Table 1), consistent with a direction reported previously [1]."
+        },
+        {
+          "line": 29,
+          "section": "4 Discussion",
+          "quote": "This association in a small open-label pilot is hypothesis-generating rather than confirmatory."
+        }
+      ],
+      "academic_norms": [
+        {
+          "line": 31,
+          "section": "Declarations",
+          "quote": "Declarations"
+        },
+        {
+          "line": 32,
+          "section": "Declarations",
+          "quote": "Ethics approval was granted by the institutional review board and written informed consent was obtained from all participants."
+        },
+        {
+          "line": 33,
+          "section": "Declarations",
+          "quote": "Data availability: deidentified summary data are available from the corresponding author on reasonable request."
+        }
+      ],
+      "case_item:EX-Q1": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The exposure is group allocation and covariates were pre-specified age and baseline sleep efficiency."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "As a single primary outcome, no multiplicity adjustment was needed; secondary sleep-onset latency was labelled exploratory."
+        }
+      ]
+    },
+    "not_checked_labels": [],
+    "not_checked_facets": [],
+    "boundaries": {
+      "materials_missing": [],
+      "cannot_determine": [],
+      "execution_failures": []
+    }
+  },
+  "result_status": {
+    "status": "clean",
+    "status_reason": "status=clean：稿件发现 0 条（高 0、中 0、低 0）；待复核事项 0 项、审查面待复核 0 个、未检查 0 个（见 result_status 与 pending_review_items）；材料缺失 0 项、执行异常 0 项。未报告不等于做错。",
+    "pass": [
+      "研究设计",
+      "变量定义",
+      "统计方法",
+      "样本量与检验效能",
+      "结果报告",
+      "事实核验",
+      "引用支持",
+      "方法设计",
+      "统计报告",
+      "论证链",
+      "学术规范",
+      "样本量依据与单主要终点多重比较声明是否清楚"
+    ],
+    "pass_ids": [
+      "research_design",
+      "variable_definition",
+      "statistical_method",
+      "sample_size_power",
+      "result_reporting",
+      "fact_check",
+      "citation_support",
+      "method_design",
+      "statistical_reporting",
+      "argument_chain",
+      "academic_norms",
+      "case_item:EX-Q1"
+    ],
+    "pass_labels": [
+      "研究设计",
+      "变量定义",
+      "统计方法",
+      "样本量与检验效能",
+      "结果报告",
+      "事实核验",
+      "引用支持",
+      "方法设计",
+      "统计报告",
+      "论证链",
+      "学术规范",
+      "样本量依据与单主要终点多重比较声明是否清楚"
+    ],
+    "problems": [],
+    "problem_labels": [],
+    "pending": [],
+    "pending_labels": [],
+    "not_checked": [],
+    "not_checked_ids": [],
+    "not_checked_labels": [],
+    "process_notes": []
+  },
+  "facet_coverage": [
+    {
+      "facet": "research_design",
+      "label": "研究设计",
+      "label_zh": "研究设计",
+      "label_en": "Research design",
+      "group": "five_facets",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "设计类型与问题匹配、对照设置、随机化/分配、盲法、主要终点是否事先明确",
+      "case_items": [
+        "研究设计"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "quote",
+          "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded).",
+          "line": 11,
+          "section": "2.1 Design and randomisation",
+          "file": "case-manuscript-example.txt"
+        },
+        {
+          "kind": "reviewer_note",
+          "note": "开放标签但终点评估者盲法已明示，密封信封分配，设计与主要终点匹配。"
+        }
+      ],
+      "note": "开放标签但终点评估者盲法已明示，密封信封分配，设计与主要终点匹配。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 4,
+          "section": "",
+          "quote": "Title: Morning Light Exposure and Sleep Efficiency in a Pilot Randomised Trial"
+        },
+        {
+          "line": 7,
+          "section": "1 Introduction",
+          "quote": "A small earlier trial reported a modest effect on sleep efficiency [1]."
+        },
+        {
+          "line": 10,
+          "section": "2.1 Design and randomisation",
+          "quote": "2.1 Design and randomisation"
+        },
+        {
+          "line": 11,
+          "section": "2.1 Design and randomisation",
+          "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded)."
+        }
+      ]
+    },
+    {
+      "facet": "variable_definition",
+      "label": "变量定义",
+      "label_zh": "变量定义",
+      "label_en": "Variable definition",
+      "group": "five_facets",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "暴露/结局/协变量的定义、测量方式、编码、切点依据、变量类型与模型是否匹配",
+      "case_items": [
+        "变量定义"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "暴露（分组分配）、结局（7 晚体动记录仪睡眠效率百分比）与协变量（年龄、基线睡眠效率）定义清楚。"
+        }
+      ],
+      "note": "暴露（分组分配）、结局（7 晚体动记录仪睡眠效率百分比）与协变量（年龄、基线睡眠效率）定义清楚。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The primary outcome was sleep efficiency (%) measured by actigraphy over 7 nights at week 4."
+        }
+      ]
+    },
+    {
+      "facet": "statistical_method",
+      "label": "统计方法",
+      "label_zh": "统计方法",
+      "label_en": "Statistical methods",
+      "group": "five_facets",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "检验/模型与数据结构、分布假设、独立性/伪重复、多重比较是否匹配",
+      "case_items": [
+        "统计方法",
+        "样本量依据与单主要终点多重比较声明是否清楚"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "连续结局采用双侧 Welch t 检验并报告差值 CI 与精确 p；单一主要终点无需多重校正，次要结局已标探索性。"
+        }
+      ],
+      "note": "连续结局采用双侧 Welch t 检验并报告差值 CI 与精确 p；单一主要终点无需多重校正，次要结局已标探索性。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The exposure is group allocation and covariates were pre-specified age and baseline sleep efficiency."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "As a single primary outcome, no multiplicity adjustment was needed; secondary sleep-onset latency was labelled exploratory."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "Missing actigraphy nights (<5%) were handled per prespecified wear-time rules with complete-case analysis."
+        }
+      ]
+    },
+    {
+      "facet": "sample_size_power",
+      "label": "样本量与检验效能",
+      "label_zh": "样本量与检验效能",
+      "label_en": "Sample size and statistical power",
+      "group": "five_facets",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "样本量依据、效应量来源、α 与把握度、入组/分析/失访账目",
+      "case_items": [
+        "样本量与检验效能"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "给出 Cohen's d=0.60、双侧 α=0.05、把握度 0.80 的先验设定，并如实说明 24 例属可行性精度定位；未夸大效能。"
+        }
+      ],
+      "note": "给出 Cohen's d=0.60、双侧 α=0.05、把握度 0.80 的先验设定，并如实说明 24 例属可行性精度定位；未夸大效能。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 15,
+          "section": "2.2 Sample size",
+          "quote": "2.2 Sample size"
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "No outliers were excluded post hoc."
+        },
+        {
+          "line": 29,
+          "section": "4 Discussion",
+          "quote": "Limitations include small sample size, open-label participant knowledge and single-site recruitment."
+        }
+      ]
+    },
+    {
+      "facet": "result_reporting",
+      "label": "结果报告",
+      "label_zh": "结果报告",
+      "label_en": "Result reporting",
+      "group": "five_facets",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "效应量与 CI、精确 p 值、统计量与自由度、图表与正文数值一致、因果措辞",
+      "case_items": [
+        "结果报告"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "quote",
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92).",
+          "line": 24,
+          "section": "3 Results",
+          "file": "case-manuscript-example.txt"
+        },
+        {
+          "kind": "reviewer_note",
+          "note": "均值±SD、均值差、95% CI、精确 p、Cohen's d 均已报告且相互吻合。"
+        }
+      ],
+      "note": "均值±SD、均值差、95% CI、精确 p、Cohen's d 均已报告且相互吻合。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 12,
+          "section": "2.1 Design and randomisation",
+          "quote": "Twenty-four participants were assigned 1:1 by a computer-generated sequence with sealed envelopes to morning light or usual care."
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92)."
+        }
+      ]
+    },
+    {
+      "facet": "fact_check",
+      "label": "事实核验",
+      "label_zh": "事实核验",
+      "label_en": "Fact verification",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "数值与统计量能否重算吻合、引用编号与交叉引用是否真实对应",
+      "case_items": [
+        "事实核验"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "摘要统计量独立复算 Welch t/df/p/CI/d 与正文报告值在舍入区间内一致；文内 t 与 p 一致。"
+        }
+      ],
+      "note": "摘要统计量独立复算 Welch t/df/p/CI/d 与正文报告值在舍入区间内一致；文内 t 与 p 一致。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 23,
+          "section": "3 Results",
+          "quote": "Sleep efficiency was 86.4 ± 4.2% in the light group and 82.1 ± 5.1% in usual care."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92)."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "A subgroup descriptive contrast gave t = 1.45 with p = 0.16 for descriptive comparison only."
+        }
+      ]
+    },
+    {
+      "facet": "citation_support",
+      "label": "引用支持",
+      "label_zh": "引用支持",
+      "label_en": "Citation support",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "引文是否真实列于参考文献、被引内容是否支持论断",
+      "case_items": [
+        "引用支持"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "正文引用 [1] 在参考文献列表中存在且编号对应。"
+        }
+      ],
+      "note": "正文引用 [1] 在参考文献列表中存在且编号对应。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 7,
+          "section": "1 Introduction",
+          "quote": "A small earlier trial reported a modest effect on sleep efficiency [1]."
+        },
+        {
+          "line": 28,
+          "section": "4 Discussion",
+          "quote": "Sleep efficiency differed modestly between groups in this small pilot sample (Table 1), consistent with a direction reported previously [1]."
+        }
+      ]
+    },
+    {
+      "facet": "method_design",
+      "label": "方法设计",
+      "label_zh": "方法设计",
+      "label_en": "Methodology and design",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "研究设计—变量—样本量链路是否支撑所回答的问题",
+      "case_items": [
+        "方法设计"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "先导可行性随机试验定位清楚，未把开放标签当作盲法隐瞒。"
+        }
+      ],
+      "note": "先导可行性随机试验定位清楚，未把开放标签当作盲法隐瞒。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 4,
+          "section": "",
+          "quote": "Title: Morning Light Exposure and Sleep Efficiency in a Pilot Randomised Trial"
+        },
+        {
+          "line": 10,
+          "section": "2.1 Design and randomisation",
+          "quote": "2.1 Design and randomisation"
+        },
+        {
+          "line": 11,
+          "section": "2.1 Design and randomisation",
+          "quote": "We performed a single-centre, randomised, open-label parallel pilot trial with a blinded sleep-lab assessor (assessor-blinded)."
+        },
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The primary outcome was sleep efficiency (%) measured by actigraphy over 7 nights at week 4."
+        }
+      ]
+    },
+    {
+      "facet": "statistical_reporting",
+      "label": "统计报告",
+      "label_zh": "统计报告",
+      "label_en": "Statistical reporting",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "统计报告是否完整、一致、可重算",
+      "case_items": [
+        "统计报告"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "主要统计量与区间完整；探索性亚组 t 未重复写 df 作为候选单独说明。"
+        }
+      ],
+      "note": "主要统计量与区间完整；探索性亚组 t 未重复写 df 作为候选单独说明。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 12,
+          "section": "2.1 Design and randomisation",
+          "quote": "Twenty-four participants were assigned 1:1 by a computer-generated sequence with sealed envelopes to morning light or usual care."
+        },
+        {
+          "line": 16,
+          "section": "2.2 Sample size",
+          "quote": "Sample size was based on a pilot effect size Cohen's d = 0.60, two-sided alpha = 0.05 and power = 0.80; 24 participants were recruited for feasibility precision."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 24,
+          "section": "3 Results",
+          "quote": "The mean difference was 4.30 percentage points (95% CI 0.34 to 8.26, t(21.2) = 2.25, p = 0.035, Cohen's d = 0.92)."
+        }
+      ]
+    },
+    {
+      "facet": "argument_chain",
+      "label": "论证链",
+      "label_zh": "论证链",
+      "label_en": "Argumentation chain",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "结论是否由结果支撑、因果措辞与设计是否相称、局限是否交代",
+      "case_items": [
+        "论证链"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "讨论明确写明 hypothesis-generating rather than confirmatory，因果/确证措辞克制，局限具体。"
+        }
+      ],
+      "note": "讨论明确写明 hypothesis-generating rather than confirmatory，因果/确证措辞克制，局限具体。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 2,
+          "section": "",
+          "quote": "EXAMPLE ONLY - synthetic manuscript for interface demonstration; not a formal test case."
+        },
+        {
+          "line": 28,
+          "section": "4 Discussion",
+          "quote": "Sleep efficiency differed modestly between groups in this small pilot sample (Table 1), consistent with a direction reported previously [1]."
+        },
+        {
+          "line": 29,
+          "section": "4 Discussion",
+          "quote": "This association in a small open-label pilot is hypothesis-generating rather than confirmatory."
+        },
+        {
+          "line": 29,
+          "section": "4 Discussion",
+          "quote": "Limitations include small sample size, open-label participant knowledge and single-site recruitment."
+        }
+      ]
+    },
+    {
+      "facet": "academic_norms",
+      "label": "学术规范",
+      "label_zh": "学术规范",
+      "label_en": "Academic norms",
+      "group": "six_aspects",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "伦理/知情同意/注册/数据可用/资助/利益冲突等声明与报告规范",
+      "case_items": [
+        "学术规范"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "伦理批准、知情同意、数据可用性、基金与利益冲突声明均齐全。"
+        }
+      ],
+      "note": "伦理批准、知情同意、数据可用性、基金与利益冲突声明均齐全。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 31,
+          "section": "Declarations",
+          "quote": "Declarations"
+        },
+        {
+          "line": 32,
+          "section": "Declarations",
+          "quote": "Ethics approval was granted by the institutional review board and written informed consent was obtained from all participants."
+        },
+        {
+          "line": 33,
+          "section": "Declarations",
+          "quote": "Data availability: deidentified summary data are available from the corresponding author on reasonable request."
+        },
+        {
+          "line": 34,
+          "section": "Declarations",
+          "quote": "Funding: internal pilot grant."
+        }
+      ]
+    },
+    {
+      "facet": "case_item:EX-Q1",
+      "label": "样本量依据与单主要终点多重比较声明是否清楚",
+      "label_zh": "样本量依据与单主要终点多重比较声明是否清楚",
+      "label_en": "Statistical methods",
+      "group": "case_declared",
+      "finding_ids": [],
+      "highest_severity": null,
+      "what_to_check": "检验/模型与数据结构、分布假设、独立性/伪重复、多重比较是否匹配",
+      "case_items": [
+        "样本量依据与单主要终点多重比较声明是否清楚"
+      ],
+      "status": "pass",
+      "evidence": [
+        {
+          "kind": "reviewer_note",
+          "note": "样本量依据（d=0.60、α=0.05、power=0.80）与单主要终点无需校正声明均明确。"
+        }
+      ],
+      "note": "样本量依据（d=0.60、α=0.05、power=0.80）与单主要终点无需校正声明均明确。",
+      "status_zh": "通过",
+      "candidate_excerpts": [
+        {
+          "line": 13,
+          "section": "2.1 Design and randomisation",
+          "quote": "The exposure is group allocation and covariates were pre-specified age and baseline sleep efficiency."
+        },
+        {
+          "line": 19,
+          "section": "2.3 Statistical analysis",
+          "quote": "Sleep efficiency (continuous percentage) was compared with a two-sample Welch t-test and reported as mean difference with 95% confidence interval and exact two-sided p value."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "As a single primary outcome, no multiplicity adjustment was needed; secondary sleep-onset latency was labelled exploratory."
+        },
+        {
+          "line": 20,
+          "section": "2.3 Statistical analysis",
+          "quote": "Missing actigraphy nights (<5%) were handled per prespecified wear-time rules with complete-case analysis."
+        }
+      ]
+    }
+  ],
+  "manuscript_version": "example-v1",
+  "reviewer_summary_note": "示例：先导随机试验主要结局报告自洽，未发现高/中严重度方法缺陷；开放标签小样本已在讨论中限定外推。",
+  "checklist_coverage": [
+    {
+      "item_id": "D01",
+      "item_text": "研究设计",
+      "source_key": "review_facets",
+      "mapped_facet": "research_design",
+      "mapped_facet_label": "研究设计",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "开放标签但终点评估者盲法已明示，密封信封分配，设计与主要终点匹配。"
+    },
+    {
+      "item_id": "D02",
+      "item_text": "变量定义",
+      "source_key": "review_facets",
+      "mapped_facet": "variable_definition",
+      "mapped_facet_label": "变量定义",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "暴露（分组分配）、结局（7 晚体动记录仪睡眠效率百分比）与协变量（年龄、基线睡眠效率）定义清楚。"
+    },
+    {
+      "item_id": "D03",
+      "item_text": "统计方法",
+      "source_key": "review_facets",
+      "mapped_facet": "statistical_method",
+      "mapped_facet_label": "统计方法",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "连续结局采用双侧 Welch t 检验并报告差值 CI 与精确 p；单一主要终点无需多重校正，次要结局已标探索性。"
+    },
+    {
+      "item_id": "D04",
+      "item_text": "样本量与检验效能",
+      "source_key": "review_facets",
+      "mapped_facet": "sample_size_power",
+      "mapped_facet_label": "样本量与检验效能",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "给出 Cohen's d=0.60、双侧 α=0.05、把握度 0.80 的先验设定，并如实说明 24 例属可行性精度定位；未夸大效能。"
+    },
+    {
+      "item_id": "D05",
+      "item_text": "结果报告",
+      "source_key": "review_facets",
+      "mapped_facet": "result_reporting",
+      "mapped_facet_label": "结果报告",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "均值±SD、均值差、95% CI、精确 p、Cohen's d 均已报告且相互吻合。"
+    },
+    {
+      "item_id": "D06",
+      "item_text": "事实核验",
+      "source_key": "review_facets",
+      "mapped_facet": "fact_check",
+      "mapped_facet_label": "事实核验",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "摘要统计量独立复算 Welch t/df/p/CI/d 与正文报告值在舍入区间内一致；文内 t 与 p 一致。"
+    },
+    {
+      "item_id": "D07",
+      "item_text": "引用支持",
+      "source_key": "review_facets",
+      "mapped_facet": "citation_support",
+      "mapped_facet_label": "引用支持",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "正文引用 [1] 在参考文献列表中存在且编号对应。"
+    },
+    {
+      "item_id": "D08",
+      "item_text": "方法设计",
+      "source_key": "review_facets",
+      "mapped_facet": "method_design",
+      "mapped_facet_label": "方法设计",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "先导可行性随机试验定位清楚，未把开放标签当作盲法隐瞒。"
+    },
+    {
+      "item_id": "D09",
+      "item_text": "统计报告",
+      "source_key": "review_facets",
+      "mapped_facet": "statistical_reporting",
+      "mapped_facet_label": "统计报告",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "主要统计量与区间完整；探索性亚组 t 未重复写 df 作为候选单独说明。"
+    },
+    {
+      "item_id": "D10",
+      "item_text": "论证链",
+      "source_key": "review_facets",
+      "mapped_facet": "argument_chain",
+      "mapped_facet_label": "论证链",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "讨论明确写明 hypothesis-generating rather than confirmatory，因果/确证措辞克制，局限具体。"
+    },
+    {
+      "item_id": "D11",
+      "item_text": "学术规范",
+      "source_key": "review_facets",
+      "mapped_facet": "academic_norms",
+      "mapped_facet_label": "学术规范",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "伦理批准、知情同意、数据可用性、基金与利益冲突声明均齐全。"
+    },
+    {
+      "item_id": "EX-Q1",
+      "item_text": "样本量依据与单主要终点多重比较声明是否清楚",
+      "source_key": "checklist",
+      "mapped_facet": "case_item:EX-Q1",
+      "mapped_facet_label": "样本量依据与单主要终点多重比较声明是否清楚",
+      "status": "pass",
+      "status_zh": "通过",
+      "finding_ids": [],
+      "note": "样本量依据（d=0.60、α=0.05、power=0.80）与单主要终点无需校正声明均明确。"
+    }
+  ],
+  "method_dimensions": [
+    {
+      "dimension": "design_question_match",
+      "dimension_zh": "设计—问题匹配",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "independent_units",
+      "dimension_zh": "独立单位与伪重复",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "randomization_blinding",
+      "dimension_zh": "随机化与盲法",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "sample_size_power",
+      "dimension_zh": "样本量与功效",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "missing_data",
+      "dimension_zh": "缺失数据",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "outliers",
+      "dimension_zh": "异常值",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "distributions_variance",
+      "dimension_zh": "分布与方差假设",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "model_choice",
+      "dimension_zh": "模型选择",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "multiplicity",
+      "dimension_zh": "多重比较",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "effect_size_ci",
+      "dimension_zh": "效应量与置信区间",
+      "input_status": "assessed",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "no_defect_detected_in_supplied_scope",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "p_value_interpretation",
+      "dimension_zh": "p值解释",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "correlation_causation",
+      "dimension_zh": "相关与因果",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "sensitivity_robustness",
+      "dimension_zh": "敏感性/稳健性",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    },
+    {
+      "dimension": "reproducibility",
+      "dimension_zh": "复现",
+      "input_status": "not_assessable",
+      "applicability": "applicable",
+      "applicability_rationale": null,
+      "status": "not_assessable_from_supplied_materials",
+      "finding_ids": [],
+      "highest_severity": null,
+      "note": "No supplied evidence is not evidence that the paper satisfied this facet.",
+      "applicable_reporting_standard": "SAMPL-style statistical reporting where applicable; a reporting checklist does not validate the design"
+    }
+  ],
+  "statistical_recalculations": [
+    {
+      "computable": true,
+      "test": "welch_independent_t",
+      "mean_difference": 4.300000000000011,
+      "standard_error": 1.9072231122760652,
+      "statistic": 2.254586771900234,
+      "df": 21.21976922509165,
+      "p_value": 0.03484566060338103,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        0.336212160894656,
+        8.263787839105367
+      ],
+      "cohens_d": 0.92043119533071,
+      "hedges_g": 0.8886921885951684,
+      "hedges_correction": 0.9655172413793104,
+      "inputs": {
+        "mean1": 86.4,
+        "sd1": 4.2,
+        "n1": 12,
+        "mean2": 82.1,
+        "sd2": 5.1,
+        "n2": 12,
+        "equal_var": false
+      },
+      "name": "Sleep efficiency primary contrast",
+      "type": "independent_t",
+      "source_locator": null,
+      "reported_within_rounding": true
+    }
+  ],
+  "findings": [],
+  "sources": [
+    "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\github_export\\p50-method-stats-audit-push85-v1\\examples\\case-manuscript-example.txt"
+  ],
+  "checked": {
+    "dimensions": 14,
+    "dimensions_with_inputs": 2,
+    "recalculations": 1,
+    "legacy_sections": [],
+    "scan": {
+      "test_statistic_p_pairs": 1,
+      "test_statistic_p_consistent": 1,
+      "ci_p_pairs": 1,
+      "ci_p_consistent": 1,
+      "count_percent_pairs": 0,
+      "count_percent_consistent": 0,
+      "numeric_citations_listed": 1,
+      "numeric_citations_cited": 1,
+      "cross_references_mentioned": 1,
+      "p_values_found": 2
+    },
+    "manuscript_chars": 2758,
+    "files_read": [
+      {
+        "label": "case-manuscript-example.txt",
+        "path": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\github_export\\p50-method-stats-audit-push85-v1\\examples\\case-manuscript-example.txt",
+        "chars": 2717,
+        "ocr": false,
+        "readable": true
+      }
+    ],
+    "task_md_read": null,
+    "declared_items_total": 12,
+    "declared_source_keys": [
+      "checklist",
+      "review_facets"
+    ],
+    "review_overlay": "C:\\Users\\lanlan\\.zcode\\workspace\\1af5c7ed-669c-418e-b4a0-ea894ffa677f\\github_export\\p50-method-stats-audit-push85-v1\\examples\\review-example.json",
+    "candidates": {
+      "generated": 1,
+      "unconfirmed": 0,
+      "confirmed": 0,
+      "dismissed": 1
+    },
+    "unknown_candidate_ids": [],
+    "unrecognised_candidate_verdicts": [],
+    "legacy_sections_run": []
+  },
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "review_process_severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "schema_version": "method-statistics-review/v2",
+  "limits": [
+    "Normal-power results are approximations, not exact noncentral-t power; exact noncentral-t values (when computable) are shown alongside and their method difference is never treated as an author error.",
+    "JB, Levene, BP/RESET and VIF are diagnostic signals, not standalone proof of method invalidity.",
+    "Non-computable values indicate missing inputs and are not method errors; unreported items are reporting gaps or pending review, never proof of non-performance."
+  ],
+  "review_receipt": {
+    "engine": "method-statistics-review/v2",
+    "deterministic_order": true,
+    "calculation_engine": "statscore standard-library formulas (+ optional exact noncentral-t via statsmodels/scipy)",
+    "dimensions": [
+      "design_question_match",
+      "independent_units",
+      "randomization_blinding",
+      "sample_size_power",
+      "missing_data",
+      "outliers",
+      "distributions_variance",
+      "model_choice",
+      "multiplicity",
+      "effect_size_ci",
+      "p_value_interpretation",
+      "correlation_causation",
+      "sensitivity_robustness",
+      "reproducibility"
+    ],
+    "reporting_guideline_role": "reporting completeness only"
+  },
+  "recomputations": [
+    {
+      "computable": true,
+      "test": "welch_independent_t",
+      "mean_difference": 4.300000000000011,
+      "standard_error": 1.9072231122760652,
+      "statistic": 2.254586771900234,
+      "df": 21.21976922509165,
+      "p_value": 0.03484566060338103,
+      "alternative": "two-sided",
+      "confidence": 0.95,
+      "mean_difference_ci": [
+        0.336212160894656,
+        8.263787839105367
+      ],
+      "cohens_d": 0.92043119533071,
+      "hedges_g": 0.8886921885951684,
+      "hedges_correction": 0.9655172413793104,
+      "inputs": {
+        "mean1": 86.4,
+        "sd1": 4.2,
+        "n1": 12,
+        "mean2": 82.1,
+        "sd2": 5.1,
+        "n2": 12,
+        "equal_var": false
+      },
+      "name": "Sleep efficiency primary contrast",
+      "type": "independent_t",
+      "source_locator": null,
+      "reported_within_rounding": true
+    }
+  ]
+}
