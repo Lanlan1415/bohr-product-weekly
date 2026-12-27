@@ -1,0 +1,53 @@
+{
+  "_note": "EXAMPLE ONLY. Shape of the agent-authored findings file passed with --manual. Each quote must be verbatim from the manuscript; a quote that cannot be found is kept as a pending item, never as a problem.",
+  "findings": [
+    {
+      "rule": "claims.conclusion_overclaims",
+      "facet": "claims_logic",
+      "finding_type": "insufficient_evidence",
+      "severity": "medium",
+      "location": "Conclusions",
+      "quote": "The model can support discharge planning in hospitals.",
+      "basis": "The conclusion states a use in hospitals, but the study is a single-region retrospective cohort and the abstract itself calls for prospective validation; the evidence shown cannot carry the stronger claim.",
+      "suggestion": "Hedge the conclusion to match the evidence, e.g. 'The model may support discharge planning after prospective validation.'",
+      "basis_documents": [
+        {
+          "document": "ICMJE Recommendations (updated January 2026)",
+          "anchor": "IV.A.3.f Discussion"
+        }
+      ]
+    },
+    {
+      "rule": "stats.imputation_unreported",
+      "facet": "methods_reporting",
+      "finding_type": "suggestion",
+      "severity": "low",
+      "location": "Statistical analysis",
+      "quote": "Missing values were imputed with median imputation.",
+      "basis": "Median imputation is stated, but the proportion of missing values per variable is not; readers cannot judge the sensitivity of the estimates.",
+      "suggestion": "Report the fraction of missing values per variable and, if material, a sensitivity analysis."
+    }
+  ],
+  "checklist_results": [
+    {
+      "item_id": "F7",
+      "status": "problem",
+      "summary": "The conclusion overstates what the retrospective single-region design can support (see claims.conclusion_overclaims)."
+    },
+    {
+      "text": "Whether the conclusions are supported by the results",
+      "status": "problem",
+      "summary": "Same issue as F7.",
+      "quote": "The model can support discharge planning in hospitals."
+    }
+  ],
+  "not_checked": [
+    {
+      "item": "data_image_integrity",
+      "reason": "no original image files were supplied; only the extracted text was reviewed"
+    }
+  ],
+  "limits": [
+    "Claim-citation fit (引而不证) was judged by the agent from the cited titles available in the text; the cited sources themselves were not supplied."
+  ]
+}

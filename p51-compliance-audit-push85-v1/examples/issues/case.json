@@ -1,0 +1,47 @@
+{
+  "_note": "EXAMPLE ONLY. Synthetic interface example for the full-text route (several deliberate issues, no formal case). The manuscript text is inline; author_guidelines.txt sits next to this file and is referenced from materials[].",
+  "case_id": "example-issues-01",
+  "output_contract": {
+    "review_report": {},
+    "evidence": {},
+    "result_status": {},
+    "coverage": {}
+  },
+  "review_facets": [
+    {
+      "id": "F1",
+      "text": "Ethics approval and informed consent statements"
+    },
+    {
+      "id": "F2",
+      "text": "Conflict of interest and funding declarations"
+    },
+    {
+      "id": "F3",
+      "text": "Check the reference list for missing or inconsistent entries"
+    },
+    {
+      "id": "F4",
+      "text": "Third-party figure permissions"
+    },
+    {
+      "id": "F5",
+      "text": "是否泄露患者可直接识别信息"
+    },
+    {
+      "id": "F6",
+      "text": "Journal word, figure and abstract limits from the supplied guidelines"
+    },
+    {
+      "id": "F7",
+      "text": "Whether the conclusions are supported by the results"
+    }
+  ],
+  "manuscript_text": "Machine-learning prediction of readmission risk in older adults\n\nABSTRACT\n\nBackground: Readmission after hospital discharge is common. We assessed whether a gradient-boosted model improves prediction.\nMethods: We retrospectively analysed 12,430 admissions. Variables included age, comorbidity count, and length of stay. The model was evaluated with area under the curve.\nResults: The model achieved an AUC of 0.81 (95% CI 0.79-0.83). Calibration was acceptable.\nConclusions: A machine-learning model can support discharge planning. Further prospective validation is needed.\n\nINTRODUCTION\n\nReadmission within 30 days is a common quality metric [1]. Prior models used logistic regression with limited variables [2,3]. We hypothesised that gradient boosting would improve discrimination.\n\nMETHODS\n\nStudy design and population\n\nWe conducted a retrospective cohort study using electronic health record data from three hospitals between 2018 and 2022. Patients aged 65 years or older were eligible. The study was approved by the Regional Health Research Ethics Committee (approval 2018-114).\n\nStatistical analysis\n\nContinuous variables were compared with the t-test. Missing values were imputed with median imputation. Model performance was summarised by the AUC. Analyses were performed in Python 3.10 with scikit-learn 1.2. We used GPT-4 to edit the manuscript for grammar.\n\nRESULTS\n\nCohort characteristics\n\nThe cohort comprised 12,430 admissions. Mean age was 74.3 years (SD 6.8). The exported cohort table contains Patient ID: P-10493.\n\nModel performance\n\nThe final model included 23 variables and achieved an AUC of 0.81 (95% CI 0.79-0.83), compared with 0.74 for logistic regression (p < 0.001) (Figure 2). The calibration plot is shown in Figure 3. Figure 2 was adapted from Lee et al.\n\nDISCUSSION\n\nIn this cohort, gradient boosting modestly improved discrimination over logistic regression, consistent with earlier reports [4, 9]. Limitations include the single-region setting.\n\nCONCLUSIONS\n\nThe model can support discharge planning in hospitals.\n\nAcknowledgements\n\nThe authors thank the hospital informatics teams.\n\nFunding\n\nThis work was supported by the National Institute for Health Research (grant NIHR-12345).\n\nAuthor contributions\n\nJ.S. and K.L. conceived the study, analysed the data and approved the final manuscript.\n\nData availability\n\nThe data that support the findings of this study are available from the corresponding author upon reasonable request.\n\nReferences\n\n1. Smith J, Lee K. Readmission prediction. J Hosp Med. 2019;14:22-7.\n2. Nguyen T, Patel R. Logistic models for readmission. BMJ. 2020;368:l1200.\n4. Okafor A, et al. Boosting methods in clinical prediction. Lancet Digit Health. 2021;3:e300-10.\n5. Nguyen T, Patel R. Logistic models for readmission. BMJ. 2020;368:l1200.\n",
+  "materials": [
+    {
+      "role": "guideline",
+      "path": "author_guidelines.txt"
+    }
+  ]
+}
