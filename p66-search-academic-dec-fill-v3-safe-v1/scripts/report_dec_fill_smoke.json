@@ -1,0 +1,81 @@
+{
+  "schema_version": "p66-v3-cold-contract-smoke/v1",
+  "official_score": false,
+  "example_only": true,
+  "checks": [
+    {
+      "check": "cold_cli_example_exit3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "case_id_preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "output_contract_echo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all_contract_fields_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "dedup_three_rows_two_works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "quote_locators_exact_field_slices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "remote_not_faked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "two_runs_byte_identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "single_json_stdout_no_traceback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "failure_state_structured_contract",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "empty_result_honest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "original_v1_package_unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_package_cache",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "resource_limits",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "totals": {
+    "passed": 14,
+    "of": 14
+  }
+}
